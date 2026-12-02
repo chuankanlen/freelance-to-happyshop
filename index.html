@@ -501,22 +501,10 @@
                       <p class="mt-1.5 text-center text-[11px] font-semibold text-blue-600">แตะที่รูป QR เพื่อขยายเต็มจอสำหรับสแกน</p>
                     </div>
 
-                    <!-- Clear Warning Box When Real QR Image Has Not Been Uploaded Yet -->
+                    <!-- Clean White Box When QR Image Is Not Yet Set -->
                     <div id="modalBank1QrMissingBox" class="px-3 py-3 text-center">
-                      <div class="rounded-xl border-2 border-dashed border-amber-300 bg-amber-50/90 p-3 space-y-2">
-                        <div class="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-600">
-                          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-                          </svg>
-                        </div>
-                        <p class="text-xs font-bold text-amber-900">ยังไม่ได้อัปโหลดรูป QR Code จริง</p>
-                        <p class="text-[11px] leading-relaxed text-amber-800">
-                          กรุณาอัปโหลดรูป QR ของบัญชีนี้ในหน้าหลังบ้าน (Admin) เพื่อให้ลูกค้าสแกนจ่ายได้จริง หรือโอนผ่านบัญชีที่ 2 ด้านข้าง
-                        </p>
-                        <button type="button" onclick="event.stopPropagation(); openQrSetupGuideModal();"
-                                class="inline-flex items-center justify-center rounded-lg bg-amber-600 px-3 py-1.5 text-[11px] font-semibold text-white shadow-2xs transition hover:bg-amber-700">
-                          วิธีใส่รูป QR จริง
-                        </button>
+                      <div class="flex min-h-[150px] flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-4">
+                        <p class="text-xs sm:text-sm font-medium text-slate-500">รอระบบ QR code</p>
                       </div>
                     </div>
 
@@ -564,12 +552,14 @@
                 <!-- QR Mode View for Account 2 -->
                 <div id="modalBank2QrView" class="hidden space-y-1.5 pt-0.5">
                   <p id="modalBank2QrLabel" class="text-xs font-bold text-slate-900">สแกน QR ช่องทางที่ 2</p>
-                  <div onclick="event.stopPropagation(); selectBankAccount(2); openQrLightbox(2);"
+                  <div id="modalBank2QrImgWrapper" onclick="event.stopPropagation(); selectBankAccount(2); openQrLightbox(2);"
                        class="flex cursor-zoom-in items-center justify-center rounded-lg border border-slate-200 bg-white p-2">
                     <img id="modalBank2QrImg" src="" alt="QR Code บัญชีที่ 2"
                          class="max-h-56 w-auto rounded-md object-contain" />
                   </div>
-                  <p id="modalBank2QrEmpty" class="hidden text-center text-[11px] text-amber-700">ยังไม่ได้ตั้งค่ารูป QR บัญชีที่ 2 ในหน้าแอดมิน</p>
+                  <div id="modalBank2QrEmpty" class="hidden flex min-h-[120px] items-center justify-center rounded-xl border border-slate-200 bg-white p-4 text-center">
+                    <p class="text-xs font-medium text-slate-500">รอระบบ QR code</p>
+                  </div>
                   <p id="modalBank2QrSub" class="truncate text-[11px] text-slate-600"></p>
                 </div>
               </div>
@@ -1498,14 +1488,18 @@
           } else {
             document.getElementById('modalBank2QrLabel').textContent = b.qrLabel || 'สแกน QR ช่องทางที่ 2';
             document.getElementById('modalBank2QrSub').textContent = b.qrSub || '';
+            const imgWrapper = document.getElementById('modalBank2QrImgWrapper');
             const img = document.getElementById('modalBank2QrImg');
             const empty = document.getElementById('modalBank2QrEmpty');
             if (b.qrImage) {
               img.src = b.qrImage;
+              if (imgWrapper) imgWrapper.classList.remove('hidden');
               img.classList.remove('hidden');
               empty.classList.add('hidden');
               if (zoomBtn) zoomBtn.classList.remove('hidden');
             } else {
+              img.src = '';
+              if (imgWrapper) imgWrapper.classList.add('hidden');
               img.classList.add('hidden');
               empty.classList.remove('hidden');
               if (zoomBtn) zoomBtn.classList.add('hidden');
@@ -1526,7 +1520,7 @@
     function openQrLightbox(num) {
       const b = shopConfig.banks[num];
       if (!b || !b.qrImage) {
-        showToast('ยังไม่ได้อัปโหลดรูป QR Code สำหรับบัญชีนี้');
+        showToast('รอระบบ QR code');
         return;
       }
       document.getElementById('lightboxTitle').textContent = `QR Code บัญชีที่ ${num} — ${b.qrSub || b.holder || ''}`;
@@ -1534,14 +1528,6 @@
       imgEl.src = b.qrImage;
       imgEl.classList.remove('hidden');
       document.getElementById('slipLightboxModal').classList.remove('hidden');
-    }
-
-    function openQrSetupGuideModal() {
-      document.getElementById('qrSetupGuideModal').classList.remove('hidden');
-    }
-
-    function closeQrSetupGuideModal() {
-      document.getElementById('qrSetupGuideModal').classList.add('hidden');
     }
 
     function selectBankAccount(num) {
