@@ -3,1018 +3,362 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freelance &amp; Happy Shop - ระบบแจ้งโอนเงินและบันทึกออเดอร์</title>
+  <title>Freelance & Happy Shop - ระบบแจ้งโอนเงินและบันทึกออเดอร์</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Prompt -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
-    // ตั้งค่าฟอนต์หลัก Prompt ให้กับ Tailwind CSS
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Prompt"', 'sans-serif']
+            sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"IBM Plex Sans Thai"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            }
           }
         }
       }
-    };
+    }
   </script>
 
   <style>
-    /* ===================================================================== */
-    /* MINIMAL COLORFUL BACKGROUNDS (พื้นหลังสีมินิมอลนวลตา 4 โทน)             */
-    /* ===================================================================== */
     body {
-      font-family: 'Prompt', sans-serif;
-      color: #0f172a;
-      background-color: #f8fafc;
-      /* โทน 1 (ค่าเริ่มต้น): ฟ้า-มิ้นต์ มินิมอล + ลายจุดบางๆ */
-      background-image:
-        radial-gradient(at 10% 10%, rgba(37, 99, 235, 0.085) 0px, transparent 52%),
-        radial-gradient(at 90% 15%, rgba(16, 185, 129, 0.085) 0px, transparent 52%),
-        radial-gradient(at 50% 92%, rgba(56, 189, 248, 0.075) 0px, transparent 55%),
-        radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-      background-attachment: fixed;
-      transition: background 0.35s ease;
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
     }
-
-    /* โทน 2: พีช-ครีม มินิมอล */
-    body.bg-peach {
-      background-color: #fffbf7;
-      background-image:
-        radial-gradient(at 12% 12%, rgba(251, 146, 60, 0.095) 0px, transparent 52%),
-        radial-gradient(at 88% 18%, rgba(244, 114, 182, 0.08) 0px, transparent 52%),
-        radial-gradient(at 50% 90%, rgba(250, 204, 21, 0.08) 0px, transparent 55%),
-        radial-gradient(#e7e5e4 0.85px, transparent 0.85px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-    }
-
-    /* โทน 3: ลาเวนเดอร์-พาสเทล มินิมอล */
-    body.bg-lavender {
-      background-color: #faf9ff;
-      background-image:
-        radial-gradient(at 12% 12%, rgba(139, 92, 246, 0.09) 0px, transparent 52%),
-        radial-gradient(at 88% 15%, rgba(99, 102, 241, 0.075) 0px, transparent 52%),
-        radial-gradient(at 50% 92%, rgba(236, 72, 153, 0.06) 0px, transparent 55%),
-        radial-gradient(#ddd6fe 0.85px, transparent 0.85px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-    }
-
-    /* โทน 4: ขาวคลีน มินิมอล */
-    body.bg-clean {
-      background-color: #f8fafc;
-      background-image: none;
-    }
-
-    .tier-card {
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(6px);
-      border: 1px solid #e2e8f0;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .tier-card:hover {
-      border-color: #2563eb;
-      transform: translateY(-3px);
-      box-shadow: 0 16px 32px -12px rgba(37, 99, 235, 0.16);
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-up {
-      animation: fadeUp 0.2s ease-out forwards;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .font-jakarta {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-blue-700">
 
-  <!-- ===================================================================== -->
-  <!-- CUSTOMER VIEW (หน้าลูกค้า - ไม่มีปุ่มแอดมินแสดงให้เห็น)                   -->
-  <!-- ===================================================================== -->
-  <div id="customerView" class="flex-1 flex flex-col">
-
-    <!-- Header -->
-    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
-        <!-- Secret 5-click trigger on logo -->
-        <div id="secretLogoTrigger" class="flex cursor-pointer select-none items-center gap-3 group" title="Freelance & Happy Shop">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white shadow-sm transition-transform group-hover:scale-105">
-            FH
-          </div>
-          <div>
-            <h1 id="headerShopName" class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
-              Freelance &amp; Happy Shop
-            </h1>
-            <p id="headerShopTagline" class="text-xs text-slate-500">
-              ระบบแจ้งโอนเงินและบันทึกออเดอร์งานออกแบบและตัดต่อหลังตกลงรายละเอียดในแชท
-            </p>
-          </div>
+  <!-- ==================== 1. HEADER สำหรับหน้าลูกค้า ==================== -->
+  <header id="customer-header" class="bg-white/95 backdrop-blur-xs border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <!-- โลโก้สี่เหลี่ยมมนสีน้ำเงิน FH (คลิก 3 ครั้งเพื่อเปิดหน้าล็อกอินแอดมิน) -->
+        <div onclick="handleLogoSecretClick()" title="Freelance & Happy Shop"
+          class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#2563EB] text-white font-jakarta font-extrabold text-lg sm:text-xl flex items-center justify-center shadow-xs shrink-0 select-none cursor-pointer active:scale-95 transition">
+          FH
         </div>
-
-        <div class="hidden sm:flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-medium text-emerald-700">
-          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span>แจ้งโอนเงิน &amp; แนบสลิป (FLH)</span>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-bold text-[#0F172A] tracking-tight leading-tight">
+            Freelance &amp; Happy Shop
+          </h1>
+          <p class="text-xs sm:text-[13px] text-[#64748B] mt-0.5 leading-snug">
+            ระบบแจ้งโอนเงินและบันทึกออเดอร์หลังตกลงรายละเอียดในแชทส่วนตัว
+          </p>
         </div>
       </div>
-    </header>
 
-    <!-- Main Content -->
-    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 space-y-10">
+      <!-- ป้ายสถานะมุมขวา (ไม่มีปุ่มหลังบ้านให้ลูกค้าเห็น) -->
+      <div class="self-start sm:self-center shrink-0">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          แจ้งโอนเงิน &amp; แนบสลิป (FLH)
+        </span>
+      </div>
+    </div>
+  </header>
 
-      <!-- Workflow Steps Banner (ไม่มีปุ่มติดต่อด้านบน) -->
-      <section class="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur-xs">
-        <div class="space-y-4">
-          <div>
-            <span class="inline-block rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-              ขั้นตอนการสั่งซื้อและแจ้งโอน
-            </span>
-            <h2 id="bannerTitle" class="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">
-              ทักแชทตกลงรายละเอียดงานออกแบบและตัดต่อก่อนโอนเงินและแนบสลิป
-            </h2>
-            <p id="bannerDesc" class="mt-1 text-sm leading-relaxed text-slate-600">
-              กรุณาพูดคุยตกลงรายละเอียดงานและแพ็กเกจกับแอดมินทาง LINE หรือ Telegram ก่อน จากนั้นจึงเลือกแพ็กเกจ โอนเข้าบัญชีที่กำหนด และแนบสลิปเพื่อรับรหัสออเดอร์ FLH-XXXXXX ส่งกลับในแชท
-            </p>
+  <!-- ==================== 2. หน้าหลักสำหรับลูกค้า (Hero ขั้นตอน + แพ็กเกจ 6 รายการ) ==================== -->
+  <main id="customer-view" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-8">
+    
+    <!-- การ์ดขั้นตอนการสั่งซื้อและแจ้งโอน -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-[0_2px_16px_rgba(15,23,42,0.03)] space-y-6">
+      <div class="space-y-2.5">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-xs font-semibold">
+          ขั้นตอนการสั่งซื้อและแจ้งโอน
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A] leading-snug tracking-tight">
+          ทักแชทตกลงรายละเอียดงานออกแบบและตัดต่อก่อนโอนเงินและแนบสลิป
+        </h2>
+        <p class="text-xs sm:text-sm text-[#64748B] leading-relaxed max-w-4xl">
+          กรุณาพูดคุยตกลงรายละเอียดงานและแพ็กเกจกับแอดมินทาง LINE หรือ Telegram ก่อน จากนั้นจึงเลือกแพ็กเกจ โอนเข้าบัญชีที่กำหนด และแนบสลิปเพื่อรับรหัสออเดอร์ FLH-XXXXXX ส่งกลับในแชท
+        </p>
+      </div>
+
+      <!-- กล่องขั้นตอน 3 สเต็ป -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4 pt-1">
+        <div class="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/80 p-4 space-y-1.5">
+          <div class="text-xs sm:text-sm font-bold text-[#2563EB]">
+            1. ทักแชทตกลงรายละเอียด
           </div>
-
-          <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
-            <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
-              <p class="text-xs font-bold text-blue-700">1. ทักแชทตกลงรายละเอียด</p>
-              <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                ติดต่อ LINE หรือ Telegram ด้านล่างเพื่อคุยรายละเอียดงานออกแบบและตัดต่อก่อนโอน
-              </p>
-            </div>
-            <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
-              <p class="text-xs font-bold text-blue-700">2. เลือกแพ็กเกจ &amp; โอน 2 บัญชี</p>
-              <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                เลือกแพ็กเกจด้านล่าง เลือกบัญชีที่ 1 หรือ 2 และแนบสลิปการโอนเงิน
-              </p>
-            </div>
-            <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
-              <p class="text-xs font-bold text-emerald-700">3. รับรหัส FLH ส่งกลับแชท</p>
-              <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                คัดลอกใบสรุปรายการ (FLH-XXXXXX) ส่งกลับให้แอดมินในแชทเพื่อยืนยัน
-              </p>
-            </div>
-          </div>
+          <p class="text-xs text-[#64748B] leading-relaxed">
+            ติดต่อ LINE หรือ Telegram ด้านล่างเพื่อคุยรายละเอียดงานออกแบบและตัดต่อก่อนโอน
+          </p>
         </div>
-      </section>
 
-      <!-- 6 Fixed-Price Design & Video Editing Packages Grid -->
-      <section class="space-y-5">
-        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">แพ็กเกจออกแบบและตัดต่อ (6 รายการ)</h3>
-            <p class="text-xs sm:text-sm text-slate-500">เลือกแพ็กเกจที่ตกลงในแชท เพื่อดูช่องทางโอนเงิน 2 บัญชีและแนบสลิป</p>
+        <div class="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/80 p-4 space-y-1.5">
+          <div class="text-xs sm:text-sm font-bold text-[#2563EB]">
+            2. เลือกแพ็กเกจ &amp; โอน 2 บัญชี
           </div>
-          <span class="self-start sm:self-auto rounded-full border border-slate-200 bg-white/90 px-3.5 py-1 text-xs font-medium text-slate-600">
-            โอน 2 บัญชี • กรุณาแนบสลิป
+          <p class="text-xs text-[#64748B] leading-relaxed">
+            เลือกแพ็กเกจด้านล่าง เลือกบัญชีที่ 1 หรือ 2 และแนบสลิปการโอนเงิน
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200/80 bg-[#F8FAFC]/80 p-4 space-y-1.5">
+          <div class="text-xs sm:text-sm font-bold text-[#059669]">
+            3. รับรหัส FLH ส่งกลับแชท
+          </div>
+          <p class="text-xs text-[#64748B] leading-relaxed">
+            คัดลอกใบสรุปรายการ (FLH-XXXXXX) ส่งกลับให้แอดมินในแชทเพื่อยืนยัน
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ส่วนรายการแพ็กเกจ 6 รายการ (Grid 2 คอลัมน์) -->
+    <section class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight">
+            แพ็กเกจออกแบบและตัดต่อ (6 รายการ)
+          </h3>
+          <p class="text-xs sm:text-sm text-[#64748B] mt-0.5">
+            เลือกแพ็กเกจที่ตกลงในแชท เพื่อดูช่องทางโอนเงิน 2 บัญชีและแนบสลิป
+          </p>
+        </div>
+        <div class="self-start sm:self-auto">
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-medium shadow-2xs">
+            โอน 2 บัญชี &bull; กรุณาแนบสลิป
           </span>
         </div>
-
-        <div id="tiersGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Initial HTML cards (synced by renderPriceTiers()) -->
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 1</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ เริ่มต้น</h4>
-              <p class="text-xs leading-relaxed text-slate-500">ปรับแก้รูปภาพ ป้ายแบนเนอร์เบื้องต้น หรือตัดต่อคลิปสั้นพื้นฐานตามตกลงในแชท</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">1,000</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(1)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 2</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ ทั่วไป</h4>
-              <p class="text-xs leading-relaxed text-slate-500">ออกแบบโปสเตอร์ โพสต์โซเชียล หรือตัดต่อคลิปคอนเทนต์ทั่วไปพร้อมใส่เพลงและข้อความ</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">1,500</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(2)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 3</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ ระดับกลาง</h4>
-              <p class="text-xs leading-relaxed text-slate-500">ออกแบบชุดกราฟิกโปรโมท ริชเมนู หรือตัดต่อวิดีโอพร้อมซับไตเติล ซาวด์และเอฟเฟกต์</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">2,000</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(3)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 4</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ มืออาชีพ</h4>
-              <p class="text-xs leading-relaxed text-slate-500">ออกแบบโลโก้/CI แบรนด์ดิ้ง หรือตัดต่อวิดีโอรีวิวและคอนเทนต์ระดับโปรแบบจัดเต็ม</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">2,500</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(4)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 5</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ พรีเมียม</h4>
-              <p class="text-xs leading-relaxed text-slate-500">งานโปรเจกต์ดีไซน์ครบวงจร หรือตัดต่อวิดีโอโฆษณา โมชันกราฟิกและพรีเซนเทชัน</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">3,000</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(5)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 6</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ เหมาจ่าย / VIP</h4>
-              <p class="text-xs leading-relaxed text-slate-500">งานสั่งทำพิเศษ โปรเจกต์ใหญ่ หรือดูแลออกแบบและตัดต่อรายเดือนตามตกลงในแชท</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">5,000</span>
-                  <span class="text-sm font-bold text-slate-600">บาท ขึ้นไป</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(6)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Bottom Contact Section (ช่องทางติดต่อร้านค้าอยู่ด้านล่างสุดของหน้า) -->
-      <section class="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur-xs">
-        <div class="mx-auto max-w-2xl space-y-5">
-          <div class="text-center">
-            <span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-              ช่องทางติดต่อร้านค้า
-            </span>
-            <h3 class="mt-2 text-lg font-bold text-slate-900 sm:text-xl">ทักแชทสอบถามหรือส่งรหัสออเดอร์ได้ที่นี่</h3>
-            <p class="mt-1 text-xs text-slate-500">ติดต่อแอดมินผ่าน LINE หรือ Telegram เท่านั้น</p>
-          </div>
-
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <!-- LINE Card -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-4 space-y-2.5">
-              <div class="flex items-stretch gap-2">
-                <a id="lineContactBtn" href="https://lin.ee/rWvB7Vt" target="_blank" rel="noopener noreferrer"
-                   class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#06C755] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:brightness-95">
-                  <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24">
-                    <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-                  </svg>
-                  <span>ทักแชท LINE</span>
-                </a>
-                <button type="button" onclick="copyContact('line')"
-                        class="shrink-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
-                  คัดลอก ID
-                </button>
-              </div>
-              <p class="text-center text-xs font-medium text-slate-600">
-                LINE ID: <span id="lineIdDisplay" class="font-bold text-emerald-700 select-all">@618jbdwh</span>
-              </p>
-            </div>
-
-            <!-- Telegram Card -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-4 space-y-2.5">
-              <div class="flex items-stretch gap-2">
-                <a id="telegramContactBtn" href="https://web.telegram.org/k/#@citypty" target="_blank" rel="noopener noreferrer"
-                   class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:brightness-95">
-                  <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24">
-                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                  </svg>
-                  <span>ทักแชท Telegram</span>
-                </a>
-                <button type="button" onclick="copyContact('telegram')"
-                        class="shrink-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
-                  คัดลอก ID
-                </button>
-              </div>
-              <p class="text-center text-xs font-medium text-slate-600">
-                Telegram: <span id="telegramIdDisplay" class="font-bold text-sky-700 select-all">@citypty</span>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="mt-auto border-t border-slate-200/80 bg-white/90 backdrop-blur py-6">
-      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
-        <p id="footerShopName">&copy; 2026 Freelance &amp; Happy Shop. สงวนลิขสิทธิ์ทั้งหมด</p>
-        <p>ระบบแจ้งโอนเงินและบันทึกออเดอร์</p>
       </div>
-    </footer>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: 2 BANK ACCOUNTS, SLIP UPLOAD ("กรุณาแนบสลิป") & RECEIPT     -->
-  <!-- ===================================================================== -->
-  <div id="transferModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-xs">
-    <div class="flex min-h-screen items-center justify-center px-4 py-6 sm:py-10">
-      <div class="relative w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl animate-fade-up sm:p-7">
-        <button type="button" onclick="closeTransferModal()" aria-label="ปิดหน้าต่าง"
-                class="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900">
-          ✕
-        </button>
+      <div id="customer-packages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- การ์ดแพ็กเกจทั้ง 6 รายการสร้างด้วย JavaScript -->
+      </div>
+    </section>
 
-        <!-- Step 1: Bank Selection & Slip Form (เลือกบัญชี + แนบสลิปเท่านั้น) -->
-        <div id="transferFormPanel" class="space-y-5">
-          <div class="pr-8">
-            <span id="modalTierBadge" class="inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
-              รายการที่ 1
-            </span>
-            <h3 id="modalTierPrice" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-blue-600 tabular-nums">
-              1,000 บาท
-            </h3>
-            <p class="mt-0.5 text-xs text-slate-500">
-              เลือกบัญชีที่โอนเข้า และกรุณาแนบสลิปก่อนกดยืนยันรายการ
-            </p>
-          </div>
+  </main>
 
-          <!-- 2 Selectable Bank Accounts -->
-          <div class="space-y-3">
-            <label class="block text-xs font-semibold text-slate-700">
-              เลือกช่องทางชำระเงินที่โอนเข้า (มี 2 ช่องทาง)
-            </label>
-            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 items-start">
-              <!-- Account 1: Thai QR Payment / PromptPay -->
-              <div id="bankCard1" onclick="selectBankAccount(1)"
-                   class="cursor-pointer rounded-xl border-2 border-blue-600 bg-blue-50/50 p-3.5 transition space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span id="bankPill1" class="rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                    บัญชีที่ 1 (สแกน QR)
-                  </span>
-                  <button type="button" id="copyBankBtn1" onclick="event.stopPropagation(); copyBankNumber(1)"
-                          class="hidden rounded-md border border-blue-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-blue-700 hover:bg-blue-100">
-                    คัดลอกเลข บช
-                  </button>
-                  <button type="button" id="zoomQrBtn1" onclick="event.stopPropagation(); openQrLightbox(1)"
-                          class="hidden rounded-md border border-blue-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-blue-700 hover:bg-blue-100">
-                    ขยาย QR 🔍
-                  </button>
-                </div>
-
-                <!-- Bank Mode View for Account 1 -->
-                <div id="modalBank1BankView" class="hidden space-y-0.5">
-                  <p id="modalBank1Name" class="pt-0.5 text-xs font-bold text-slate-900">THAI QR PAYMENT (พร้อมเพย์)</p>
-                  <p id="modalBank1Number" class="text-sm font-bold tracking-wide text-blue-700">140-*********-912</p>
-                  <p id="modalBank1Holder" class="truncate text-[11px] text-slate-600">ชื่อบัญชี: ธีรวัฒน์ กงเพชร</p>
-                </div>
-
-                <!-- QR Mode View for Account 1 -->
-                <div id="modalBank1QrView" class="space-y-2 pt-0.5">
-                  <div class="mx-auto w-full max-w-[270px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                    <!-- Dark Navy Header (#112d55) -->
-                    <div class="flex items-center justify-center gap-2 bg-[#112d55] px-3 py-2 text-white">
-                      <svg class="h-5 w-5 shrink-0" viewBox="0 0 36 36" fill="none">
-                        <rect x="3" y="3" width="12" height="12" rx="2" stroke="#ffffff" stroke-width="2.5"/>
-                        <rect x="7" y="7" width="4" height="4" fill="#ffffff"/>
-                        <rect x="21" y="3" width="12" height="12" rx="2" stroke="#ffffff" stroke-width="2.5"/>
-                        <rect x="25" y="7" width="4" height="4" fill="#ffffff"/>
-                        <rect x="3" y="21" width="12" height="12" rx="2" stroke="#ffffff" stroke-width="2.5"/>
-                        <rect x="7" y="25" width="4" height="4" fill="#ffffff"/>
-                        <path d="M21 21H27V27H21V21Z" fill="#38bdf8"/>
-                        <path d="M26 26L34 33H24L26 26Z" fill="#10b981"/>
-                      </svg>
-                      <div class="text-left leading-none">
-                        <p class="text-[11px] font-extrabold tracking-wider">THAI QR</p>
-                        <p class="text-[9px] font-semibold tracking-widest text-sky-200">PAYMENT</p>
-                      </div>
-                    </div>
-
-                    <!-- PromptPay Badge -->
-                    <div class="px-3 pt-2.5 pb-1 text-center">
-                      <div class="mx-auto inline-flex items-center border border-[#112d55] bg-white text-[10px] font-extrabold">
-                        <span class="px-1.5 py-0.5 text-[#112d55]">Prompt</span>
-                        <span class="bg-[#112d55] px-1.5 py-0.5 text-white">Pay</span>
-                        <span class="px-1.5 py-0.5 text-[9px] font-bold text-[#112d55]">พร้อมเพย์</span>
-                      </div>
-                    </div>
-
-                    <!-- Uploaded Real QR Image Display -->
-                    <div id="modalBank1QrImgWrapper" onclick="event.stopPropagation(); selectBankAccount(1); openQrLightbox(1);"
-                         title="แตะเพื่อขยายรูป QR เต็มจอ"
-                         class="hidden cursor-zoom-in px-3 py-2 transition hover:opacity-95">
-                      <img id="modalBank1QrImg" src="" alt="QR Code บัญชีที่ 1"
-                           class="mx-auto max-h-60 w-full rounded-lg object-contain bg-white" />
-                      <p class="mt-1.5 text-center text-[11px] font-semibold text-blue-600">แตะที่รูป QR เพื่อขยายเต็มจอสำหรับสแกน</p>
-                    </div>
-
-                    <!-- Clean White Box When QR Image Is Not Yet Set -->
-                    <div id="modalBank1QrMissingBox" class="px-3 py-3 text-center">
-                      <div class="flex min-h-[150px] flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-4">
-                        <p class="text-xs sm:text-sm font-medium text-slate-500">รอระบบ QR code</p>
-                      </div>
-                    </div>
-
-                    <!-- Account Holder & Masked PromptPay ID -->
-                    <div class="border-t border-slate-100 bg-slate-50/80 px-3 py-2 text-center space-y-0.5">
-                      <p id="modalBank1QrHolder" class="text-xs sm:text-sm font-bold text-slate-900">ธีรวัฒน์ กงเพชร</p>
-                      <p id="modalBank1QrMasked" class="text-[11px] font-medium tracking-wider text-slate-500">140-*********-912</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Account 2: ธนาคารเกียรตินาคินภัทร (KKP) 2065056192 -->
-              <div id="bankCard2" onclick="selectBankAccount(2)"
-                   class="cursor-pointer rounded-xl border border-slate-200 bg-slate-50 p-3.5 transition hover:border-blue-300 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span id="bankPill2" class="rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
-                    บัญชีที่ 2 (โอนเข้าบัญชี)
-                  </span>
-                  <button type="button" id="copyBankBtn2" onclick="event.stopPropagation(); copyBankNumber(2)"
-                          class="rounded-md border border-slate-300 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 shadow-2xs hover:bg-blue-50">
-                    คัดลอกเลข บช
-                  </button>
-                  <button type="button" id="zoomQrBtn2" onclick="event.stopPropagation(); openQrLightbox(2)"
-                          class="hidden rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
-                    ขยาย QR 🔍
-                  </button>
-                </div>
-
-                <!-- Bank Mode View for Account 2 -->
-                <div id="modalBank2BankView" class="rounded-xl border border-slate-200/80 bg-white p-3.5 space-y-1.5">
-                  <div class="flex items-center gap-2">
-                    <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-indigo-900 text-[10px] font-extrabold text-white">
-                      KKP
-                    </span>
-                    <p id="modalBank2Name" class="text-xs font-bold text-slate-900">ธนาคารเกียรตินาคินภัทร (KKP)</p>
-                  </div>
-                  <div class="pt-1">
-                    <p class="text-[10px] text-slate-400">เลขที่บัญชี</p>
-                    <p id="modalBank2Number" class="text-lg font-extrabold tracking-wider text-blue-700 tabular-nums select-all">2065056192</p>
-                  </div>
-                  <p id="modalBank2Holder" class="pt-0.5 text-xs font-semibold text-slate-700">ชื่อบัญชี: ธีรวัฒน์ กงเพชร</p>
-                </div>
-
-                <!-- QR Mode View for Account 2 -->
-                <div id="modalBank2QrView" class="hidden space-y-1.5 pt-0.5">
-                  <p id="modalBank2QrLabel" class="text-xs font-bold text-slate-900">สแกน QR ช่องทางที่ 2</p>
-                  <div id="modalBank2QrImgWrapper" onclick="event.stopPropagation(); selectBankAccount(2); openQrLightbox(2);"
-                       class="flex cursor-zoom-in items-center justify-center rounded-lg border border-slate-200 bg-white p-2">
-                    <img id="modalBank2QrImg" src="" alt="QR Code บัญชีที่ 2"
-                         class="max-h-56 w-auto rounded-md object-contain" />
-                  </div>
-                  <div id="modalBank2QrEmpty" class="hidden flex min-h-[120px] items-center justify-center rounded-xl border border-slate-200 bg-white p-4 text-center">
-                    <p class="text-xs font-medium text-slate-500">รอระบบ QR code</p>
-                  </div>
-                  <p id="modalBank2QrSub" class="truncate text-[11px] text-slate-600"></p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Simplified Transfer & Slip Form (เฉพาะเลือกบัญชี + แนบสลิปเท่านั้น) -->
-          <form id="transferSlipForm" onsubmit="handleOrderSubmit(event)" class="space-y-4">
-            <div>
-              <label for="inputBankChoice" class="mb-1.5 block text-xs font-semibold text-slate-700">บัญชีที่โอนเข้า *</label>
-              <select id="inputBankChoice" onchange="selectBankAccount(Number(this.value))"
-                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none">
-                <option value="1">บัญชีที่ 1 (Thai QR Payment - ธีรวัฒน์ กงเพชร)</option>
-                <option value="2">บัญชีที่ 2 (ธนาคารเกียรตินาคินภัทร 2065056192)</option>
-              </select>
-            </div>
-
-            <!-- Slip Image Upload ("กรุณาแนบสลิป") -->
-            <div>
-              <div class="mb-1.5 flex items-center justify-between">
-                <label class="text-xs font-semibold text-slate-800">
-                  กรุณาแนบสลิป <span class="text-red-600">*</span>
-                </label>
-                <span id="slipUploadStatus" class="text-xs text-slate-400">ยังไม่ได้แนบรูปสลิป</span>
-              </div>
-
-              <label for="inputSlipFile"
-                     class="block w-full cursor-pointer rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center transition hover:border-blue-500">
-                <input type="file" id="inputSlipFile" accept="image/*" class="hidden" onchange="handleSlipFileChange(event)" />
-                <div id="slipPlaceholder" class="space-y-1 py-1">
-                  <svg class="mx-auto h-7 w-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                  </svg>
-                  <p class="text-xs sm:text-sm font-semibold text-slate-700">กรุณาแนบสลิป (แตะเพื่อเลือกรูปภาพ)</p>
-                  <p class="text-xs text-slate-400">รองรับไฟล์รูปภาพ JPG, PNG, WEBP</p>
-                </div>
-                <div id="slipPreviewBox" class="hidden space-y-2">
-                  <img id="slipPreviewImage" src="" alt="ตัวอย่างสลิปการโอนเงิน"
-                       class="mx-auto max-h-44 rounded-lg border border-slate-200 bg-white object-contain p-1" />
-                  <p class="text-xs font-medium text-blue-600">แตะเพื่อเปลี่ยนรูปสลิป</p>
-                </div>
-              </label>
-            </div>
-
-            <button type="submit" id="submitSlipBtn" disabled
-                    class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500">
-              กรุณาแนบสลิปก่อนยืนยันรายการ
-            </button>
-          </form>
+  <!-- ==================== 3. ระบบหลังบ้านแอดมิน (ป้องกันด้วยรหัส PIN 10 หลัก) ==================== -->
+  <section id="admin-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7">
+    
+    <!-- แถบหัวข้อหลังบ้าน + ปุ่มออกจากระบบ -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-[#2563EB] text-white font-jakarta font-extrabold text-base flex items-center justify-center shrink-0">
+          FH
         </div>
-
-        <!-- Step 2: Order Receipt Summary (FLH-XXXXXX) -->
-        <div id="receiptSummaryPanel" class="hidden space-y-4 py-1 text-center">
-          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-xl font-bold text-emerald-600">
-            ✓
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">ระบบหลังบ้าน — Freelance &amp; Happy Shop</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563EB] text-[11px] font-semibold">Admin Backend</span>
           </div>
-
-          <div>
-            <span class="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-              บันทึกสลิปและออเดอร์สำเร็จ
-            </span>
-            <h3 class="mt-1 text-xl font-bold text-slate-900">ใบสรุปรายการแจ้งโอนเงิน</h3>
-            <p class="mt-0.5 text-xs text-slate-500">
-              คัดลอกข้อความสรุปด้านล่างส่งกลับในแชท LINE หรือ Telegram ให้แอดมินได้เลย
-            </p>
-          </div>
-
-          <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-xs sm:text-sm">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-              <span class="text-slate-500">รหัสออเดอร์</span>
-              <span id="receiptOrderId" class="text-base font-bold text-blue-600">FLH-000000</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">ร้านค้า</span>
-              <span id="receiptShopName" class="font-semibold text-slate-800">Freelance &amp; Happy Shop</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="shrink-0 text-slate-500">แพ็กเกจ</span>
-              <span id="receiptTierLabel" class="text-right font-semibold text-slate-800">-</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="shrink-0 text-slate-500">ราคาแพ็กเกจ</span>
-              <span id="receiptPriceLabel" class="text-right font-bold text-blue-600">-</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span class="shrink-0 text-slate-500">บัญชีที่โอน</span>
-              <span id="receiptBankInfo" class="text-right font-semibold text-slate-800">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">เวลา</span>
-              <span id="receiptTimeText" class="text-slate-600">-</span>
-            </div>
-            <div class="flex items-center justify-between border-t border-slate-200 pt-2">
-              <span class="text-slate-500">รูปสลิป</span>
-              <img id="receiptSlipThumb" src="" alt="รูปสลิป"
-                   class="h-14 w-auto rounded-lg border border-slate-300 bg-white object-contain p-0.5" />
-            </div>
-          </div>
-
-          <div class="space-y-2.5">
-            <button type="button" onclick="copyReceiptSummary()"
-                    class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
-              คัดลอกข้อความสรุปเพื่อส่งกลับในแชท
-            </button>
-            <div class="grid grid-cols-2 gap-2.5">
-              <a id="receiptLineBtn" href="https://lin.ee/rWvB7Vt" target="_blank" rel="noopener noreferrer"
-                 class="rounded-xl bg-[#06C755] px-3 py-2.5 text-center text-xs sm:text-sm font-semibold text-white transition hover:brightness-95">
-                เปิดแชท LINE
-              </a>
-              <a id="receiptTgBtn" href="https://web.telegram.org/k/#@citypty" target="_blank" rel="noopener noreferrer"
-                 class="rounded-xl bg-[#229ED9] px-3 py-2.5 text-center text-xs sm:text-sm font-semibold text-white transition hover:brightness-95">
-                เปิดแชท Telegram
-              </a>
-            </div>
-          </div>
+          <p class="text-xs text-slate-500">ตรวจสอบสลิป ยืนยันหรือยกเลิกการอนุมัติ ตั้งค่าบัญชีรับเงิน ช่องทางติดต่อ และจัดการรหัสผ่าน</p>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: HIDDEN ADMIN PIN & ROUTE LINK VIEWER/COPIER                  -->
-  <!-- ===================================================================== -->
-  <div id="adminPinModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-    <div class="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl animate-fade-up space-y-4">
-      <button type="button" onclick="closeAdminPinModal()" aria-label="ปิดหน้าต่าง"
-              class="absolute top-3.5 right-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">
-        ✕
+      <button type="button" onclick="logoutAdmin()"
+        class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition shadow-xs cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+        <span>ออกจากระบบหลังบ้าน</span>
       </button>
+    </div>
 
-      <div class="text-center">
-        <span class="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
-          Admin Access
-        </span>
-        <h3 class="mt-1.5 text-lg font-bold text-slate-900">เข้าสู่ระบบหลังบ้าน</h3>
-        <p class="mt-0.5 text-xs text-slate-500">กรอกรหัส PIN ตัวเลข 10 หลักเพื่อตรวจสลิป ดูสถิติ และตั้งค่าร้าน</p>
-      </div>
-
-      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
-        <input type="password" id="adminPinInput" maxlength="10" minlength="10" pattern="\d{10}" inputmode="numeric" required placeholder="รหัส PIN 10 ตัวเลข"
-               class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-center text-sm sm:text-base font-bold tracking-[0.25em] focus:border-blue-600 focus:bg-white focus:outline-none" />
-        <p id="adminPinError" class="hidden text-center text-xs font-medium text-red-600">รหัส PIN ต้องเป็นตัวเลข 10 หลักและถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
-        <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
-          ยืนยันรหัส PIN
-        </button>
-      </form>
-
-      <!-- Admin Route Link Box (#admin & ?admin=1) -->
-      <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+    <!-- การ์ดสรุปยอดเงิน 3 ช่อง -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <!-- 1. ยอดที่ยืนยันอนุมัติแล้ว -->
+      <div class="bg-[#2563EB] text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-700">ลิงก์เส้นทางหน้า Admin</span>
-          <a id="pinOpenAdminTab" href="https://freelance-to-happyshop-1.vercel.app#admin" target="_blank" rel="noopener noreferrer"
-             class="text-xs font-semibold text-blue-600 hover:underline">
-            เปิดในแท็บใหม่ ↗
-          </a>
+          <span class="text-xs font-medium text-blue-100">ยอดที่ยืนยันอนุมัติแล้ว (บาท)</span>
+          <span class="w-8 h-8 rounded-xl bg-white/15 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          </span>
         </div>
-        <div class="flex items-center gap-2">
-          <input id="pinAdminHashUrl" type="text" readonly value="https://freelance-to-happyshop-1.vercel.app#admin"
-                 class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-600" />
-          <button type="button" onclick="copyAdminRouteUrl('hash')"
-                  class="shrink-0 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-900">
-            คัดลอก
-          </button>
+        <div class="mt-3">
+          <div id="admin-stat-confirmed-total" class="text-2xl sm:text-3xl font-extrabold tracking-tight">0 บาท</div>
+          <p id="admin-stat-confirmed-count" class="text-xs text-blue-100 mt-1">ผ่านการอนุมัติแล้ว 0 รายการ</p>
         </div>
-        <div class="flex items-center gap-2">
-          <input id="pinAdminQueryUrl" type="text" readonly value="https://freelance-to-happyshop-1.vercel.app?admin=1"
-                 class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-600" />
-          <button type="button" onclick="copyAdminRouteUrl('query')"
-                  class="shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
-            คัดลอก (?admin=1)
-          </button>
+      </div>
+
+      <!-- 2. ยอดรอตรวจสอบ -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-500">ยอดรอตรวจสอบ (บาท)</span>
+          <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="admin-stat-pending-total" class="text-2xl sm:text-3xl font-extrabold text-amber-600 tracking-tight">0 บาท</div>
+          <p id="admin-stat-pending-count" class="text-xs text-slate-400 mt-1">รอตรวจสอบสลิป 0 รายการ</p>
+        </div>
+      </div>
+
+      <!-- 3. ยอดรวมทั้งหมด -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-500">ยอดรวมทั้งหมดทุกรายการ (บาท)</span>
+          <span class="w-8 h-8 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="admin-stat-grand-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">0 บาท</div>
+          <p id="admin-stat-total-count" class="text-xs text-slate-400 mt-1">จำนวนออเดอร์ทั้งหมด 0 รายการ</p>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- SLIP & QR LIGHTBOX MODAL (ขยายดูรูปสลิปหรือขยาย QR เต็มจอ)             -->
-  <!-- ===================================================================== -->
-  <div id="slipLightboxModal" onclick="closeSlipLightbox()"
-       class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-xs">
-    <div onclick="event.stopPropagation()" class="relative max-h-[92vh] w-full max-w-sm rounded-2xl bg-white p-4 shadow-2xl text-center space-y-2">
-      <button type="button" onclick="closeSlipLightbox()"
-              class="absolute -top-3 -right-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white shadow hover:bg-slate-700">
-        ✕
-      </button>
-      <p id="lightboxTitle" class="text-xs font-bold text-slate-700">ภาพขยายใหญ่</p>
-      <img id="lightboxSlipImg" src="" alt="ภาพขยายใหญ่" class="mx-auto max-h-[78vh] w-auto rounded-xl object-contain bg-white" />
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- CUSTOM CONFIRM MODAL (กล่องยืนยันแทน confirm() ของเบราว์เซอร์)         -->
-  <!-- ===================================================================== -->
-  <div id="customConfirmModal" onclick="closeCustomConfirmModal()"
-       class="fixed inset-0 z-[65] hidden flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-    <div onclick="event.stopPropagation()" class="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl animate-fade-up space-y-4">
-      <div class="space-y-1.5">
-        <h4 id="customConfirmTitle" class="text-base font-bold text-slate-900">ยืนยันการดำเนินการ</h4>
-        <p id="customConfirmText" class="text-xs leading-relaxed text-slate-600">ต้องการดำเนินการต่อใช่หรือไม่?</p>
-      </div>
-      <div class="flex justify-end gap-2">
-        <button type="button" onclick="closeCustomConfirmModal()"
-                class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-          ยกเลิก
-        </button>
-        <button type="button" id="customConfirmProceedBtn"
-                class="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700">
-          ยืนยัน
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- ADMIN DASHBOARD VIEW (หน้าหลังบ้าน - แสดงเมื่อยืนยัน PIN 10 หลักสำเร็จ)   -->
-  <!-- ===================================================================== -->
-  <div id="adminView" class="hidden min-h-screen flex-col bg-slate-100">
-    <!-- Admin Header -->
-    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-xs">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">
-            ADM
-          </div>
-          <div>
-            <h1 class="text-base font-bold text-slate-900 sm:text-lg">ระบบหลังบ้าน — Freelance &amp; Happy Shop</h1>
-            <p class="text-xs text-slate-500">ตรวจสอบสลิป จัดการออเดอร์ และตั้งค่าบัญชี/QR/แพ็กเกจราคา</p>
-          </div>
+    <!-- ตารางรายการแจ้งโอนเงินของลูกค้า (รองรับกดยืนยันอนุมัติ และกดยกเลิกอนุมัติเผื่อเผลอกดพลาด) -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">รายการแจ้งโอนเงินของลูกค้า</h3>
+          <p class="text-xs text-slate-500 mt-0.5">ตรวจสอบรูปสลิป กด "ยืนยันอนุมัติ" หรือกด "ยกเลิกอนุมัติ" เพื่อย้อนสถานะกลับเป็นรอตรวจสอบได้ทันที</p>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="exitAdminMode()"
-                  class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-            กลับหน้าร้านลูกค้า
+        <!-- ปุ่มกรองสถานะ -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
+          <button type="button" onclick="setAdminFilter('all')" id="btn-filter-all" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer">
+            ทั้งหมด
           </button>
-          <button type="button" onclick="logoutAdmin()"
-                  class="rounded-xl bg-red-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-red-700">
-            ล็อกหน้าจอ
+          <button type="button" onclick="setAdminFilter('pending')" id="btn-filter-pending" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 transition cursor-pointer">
+            รอตรวจสอบ
+          </button>
+          <button type="button" onclick="setAdminFilter('approved')" id="btn-filter-approved" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 transition cursor-pointer">
+            อนุมัติแล้ว
           </button>
         </div>
       </div>
-    </header>
 
-    <main class="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-      <!-- Stats Summary -->
-      <section class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p class="text-xs text-slate-500">ออเดอร์ทั้งหมด</p>
-          <p id="statTotalOrders" class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">0</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p class="text-xs text-slate-500">รอตรวจสอบสลิป</p>
-          <p id="statPendingOrders" class="mt-1 text-2xl font-bold text-amber-600 tabular-nums">0</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p class="text-xs text-slate-500">ยืนยันยอดแล้ว</p>
-          <p id="statConfirmedOrders" class="mt-1 text-2xl font-bold text-emerald-600 tabular-nums">0</p>
-        </div>
-      </section>
-
-      <!-- Admin Tabs -->
-      <div class="flex gap-2 overflow-x-auto no-scrollbar border-b border-slate-200 pb-2">
-        <button type="button" id="tabBtnOrders" onclick="switchAdminTab('orders')"
-                class="rounded-xl bg-blue-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white">
-          รายการแจ้งโอน &amp; สลิป
-        </button>
-        <button type="button" id="tabBtnSettings" onclick="switchAdminTab('settings')"
-                class="rounded-xl bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">
-          ตั้งค่าร้าน / 2 บัญชี &amp; QR / 6 แพ็กเกจราคา
-        </button>
+      <!-- ตารางข้อมูล (ไม่มีคอลัมน์ชื่อลูกค้าและหมายเหตุ) -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+              <th class="py-3.5 px-4">รหัสออเดอร์ / วันที่-เวลา</th>
+              <th class="py-3.5 px-4">แพ็กเกจ</th>
+              <th class="py-3.5 px-4">ยอดโอน (บาท)</th>
+              <th class="py-3.5 px-4">บัญชีที่เลือก</th>
+              <th class="py-3.5 px-4">หลักฐานสลิป</th>
+              <th class="py-3.5 px-4">สถานะ</th>
+              <th class="py-3.5 px-4 text-right">การจัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders-tbody" class="divide-y divide-slate-100 text-sm">
+            <!-- แถวข้อมูลสร้างด้วย JS -->
+          </tbody>
+        </table>
       </div>
 
-      <!-- TAB 1: HORIZONTAL ORDERS TABLE (รายการออเดอร์แบบแนวนอน) -->
-      <section id="adminOrdersTab" class="space-y-4">
-        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="setOrderFilter('all')" id="filterAllBtn"
-                    class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white">ทั้งหมด</button>
-            <button type="button" onclick="setOrderFilter('pending')" id="filterPendingBtn"
-                    class="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 border border-slate-200">รอตรวจสอบ</button>
-            <button type="button" onclick="setOrderFilter('confirmed')" id="filterConfirmedBtn"
-                    class="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 border border-slate-200">ยืนยันแล้ว</button>
-          </div>
-          <input type="text" id="adminSearchInput" oninput="renderAdminOrders()"
-                 placeholder="ค้นหารหัส FLH, แพ็กเกจ, บัญชีที่โอน..."
-                 class="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs focus:border-blue-600 focus:outline-none" />
-        </div>
+      <div id="admin-empty-orders" class="hidden py-12 text-center text-sm text-slate-400">
+        ยังไม่มีรายการแจ้งโอนเงินในหมวดหมู่นี้
+      </div>
+    </div>
 
-        <!-- Horizontal Table Container -->
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left text-xs">
-              <thead>
-                <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  <th class="px-4 py-3.5 whitespace-nowrap">รหัสออเดอร์ / เวลา</th>
-                  <th class="px-4 py-3.5 whitespace-nowrap">แพ็กเกจ &amp; ราคา</th>
-                  <th class="px-4 py-3.5 whitespace-nowrap">บัญชีที่โอนเข้า</th>
-                  <th class="px-4 py-3.5 whitespace-nowrap text-center">สลิป</th>
-                  <th class="px-4 py-3.5 whitespace-nowrap text-center">สถานะ</th>
-                  <th class="px-4 py-3.5 whitespace-nowrap text-right">จัดการ</th>
-                </tr>
-              </thead>
-              <tbody id="adminOrdersList" class="divide-y divide-slate-100">
-                <!-- Rendered by JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+    <!-- ส่วนตั้งค่าบัญชีรับเงิน 2 บัญชี & อัปโหลด QR Code -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <h3 class="text-base font-bold text-slate-900">ตั้งค่าบัญชีรับเงิน 2 บัญชี &amp; QR Code</h3>
+        <p class="text-xs text-slate-500 mt-0.5">อัปโหลดหรือเปลี่ยนรูป QR Code และแก้ไขข้อมูลบัญชีรับโอนเงินทั้ง 2 บัญชี</p>
+      </div>
 
-      <!-- TAB 2: STORE & PAYMENT SETTINGS -->
-      <section id="adminSettingsTab" class="hidden space-y-6">
-        <form onsubmit="saveShopSettings(event)" class="space-y-6">
-          <!-- General & Theme -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
-            <h3 class="text-base font-bold text-slate-900">1. ข้อมูลร้านค้า ช่องทางแชท และโทนสีพื้นหลัง</h3>
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <form onsubmit="saveAdminBankSettings(event)" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- ตั้งค่าบัญชีที่ 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-[#2563EB] text-white text-xs font-semibold">บัญชีที่ 1 (สแกน QR Code)</span>
+              <span class="text-xs text-slate-400">ช่องทางหลัก</span>
+            </div>
+
+            <div class="space-y-3">
               <div>
-                <label class="mb-1 block text-xs font-semibold text-slate-700">ชื่อร้านค้า</label>
-                <input type="text" id="cfgShopName" required
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+                <label class="block text-xs font-medium text-slate-700 mb-1">ชื่อธนาคาร / ช่องทาง</label>
+                <input type="text" id="cfg-bank1-name" required placeholder="เช่น QR Code พร้อมเพย์ / รับเงิน"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2563EB]" />
               </div>
               <div>
-                <label class="mb-1 block text-xs font-semibold text-slate-700">ธีมพื้นหลังมินิมอล (4 โทน)</label>
-                <select id="cfgBgTheme" onchange="applyBgTheme(this.value)"
-                        class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm">
-                  <option value="default">โทน 1: ฟ้า-มิ้นต์ มินิมอล (ค่าเริ่มต้น)</option>
-                  <option value="bg-peach">โทน 2: พีช-ครีม มินิมอล</option>
-                  <option value="bg-lavender">โทน 3: ลาเวนเดอร์-พาสเทล</option>
-                  <option value="bg-clean">โทน 4: ขาวคลีน มินิมอล</option>
-                </select>
+                <label class="block text-xs font-medium text-slate-700 mb-1">ชื่อบัญชี</label>
+                <input type="text" id="cfg-bank1-accName" required placeholder="เช่น ธีรวัฒน์ กงเพชร"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2563EB]" />
               </div>
               <div>
-                <label class="mb-1 block text-xs font-semibold text-slate-700">ลิงก์ LINE (URL)</label>
-                <input type="url" id="cfgLineUrl" required
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+                <label class="block text-xs font-medium text-slate-700 mb-1">เลขที่บัญชี / พร้อมเพย์ <span class="text-slate-400 font-normal">(ถ้ามี)</span></label>
+                <input type="text" id="cfg-bank1-accNo" placeholder="ระบุเลขที่บัญชี (หรือเว้นว่างหากสแกน QR อย่างเดียว)"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono text-slate-900 focus:outline-none focus:border-[#2563EB]" />
               </div>
               <div>
-                <label class="mb-1 block text-xs font-semibold text-slate-700">ID LINE สำหรับคัดลอก</label>
-                <input type="text" id="cfgLineId" required placeholder="เช่น @618jbdwh"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-              </div>
-              <div>
-                <label class="mb-1 block text-xs font-semibold text-slate-700">ลิงก์ Telegram (URL)</label>
-                <input type="url" id="cfgTelegramUrl" required
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
-              </div>
-              <div>
-                <label class="mb-1 block text-xs font-semibold text-slate-700">ID Telegram สำหรับคัดลอก</label>
-                <input type="text" id="cfgTelegramId" required placeholder="เช่น @citypty"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+                <label class="block text-xs font-medium text-slate-700 mb-1.5">รูปภาพ QR Code (บัญชีที่ 1)</label>
+                <div class="flex items-center gap-4 bg-white p-3 rounded-xl border border-slate-200">
+                  <img id="cfg-bank1-qr-img" src="" alt="QR บัญชี 1"
+                    onclick="openImageLightbox(event, this.src, 'ตัวอย่าง QR Code บัญชีที่ 1')"
+                    class="w-20 h-20 rounded-lg object-contain border border-slate-200 shrink-0 bg-white cursor-zoom-in" />
+                  <div class="space-y-1.5">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] text-xs font-semibold transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                      <span>อัปโหลดรูป QR Code</span>
+                      <input type="file" accept="image/*" class="hidden" onchange="handleAdminQrUpload(event, 1)" />
+                    </label>
+                    <p class="text-[11px] text-slate-400">คลิกที่รูปเพื่อดูขนาดใหญ่</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 2 Bank Accounts / QR Settings -->
-          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <!-- Account 1 Config -->
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-blue-700">2.1 ตั้งค่าบัญชีที่ 1</h3>
-                <select id="cfgBank1Mode" onchange="toggleBankModeFields(1)"
-                        class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold">
-                  <option value="qr">แสดงรูป QR Code</option>
-                  <option value="bank">แสดงเลขบัญชีธนาคาร</option>
-                </select>
-              </div>
-              <div id="cfgBank1BankFields" class="hidden space-y-2.5">
-                <input type="text" id="cfgBank1Name" placeholder="ชื่อธนาคาร เช่น ธนาคารกสิกรไทย (KBANK)"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-                <input type="text" id="cfgBank1Number" placeholder="เลขบัญชี เช่น 000-0-00000-0"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-                <input type="text" id="cfgBank1Holder" placeholder="ชื่อบัญชี"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-              </div>
-              <div id="cfgBank1QrFields" class="space-y-2.5">
-                <input type="text" id="cfgBank1QrLabel" placeholder="หัวข้อ QR เช่น THAI QR PAYMENT / พร้อมเพย์"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-                <input type="text" id="cfgBank1QrSub" placeholder="ชื่อบัญชีใต้ QR เช่น ธีรวัฒน์ กงเพชร"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-                <input type="text" id="cfgBank1QrMasked" placeholder="เลขพร้อมเพย์แบบย่อ เช่น 140-*********-912"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-
-                <!-- File Upload Box -->
-                <div class="rounded-xl border border-blue-200 bg-blue-50/40 p-3 space-y-2">
-                  <label class="block text-xs font-bold text-blue-900">อัปโหลดรูป QR Code จริง (จากเครื่อง/มือถือ)</label>
-                  <input type="file" id="cfgBank1QrInput" accept="image/*" onchange="handleAdminQrUpload(event, 1)"
-                         class="w-full text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-700" />
-                  <div>
-                    <label class="mb-1 block text-[11px] font-medium text-slate-600">หรือวางลิงก์รูปภาพ QR (URL / Base64)</label>
-                    <input type="text" id="cfgBank1QrUrlInput" oninput="handleAdminQrUrlInput(1)"
-                           placeholder="https://... หรือ data:image/png;base64,..."
-                           class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
-                  </div>
-                </div>
-
-                <!-- Large Live QR Preview -->
-                <div id="cfgBank1QrPreviewBox" class="hidden flex flex-col items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5 text-center">
-                  <img id="cfgBank1QrPreview" src="" alt="พรีวิว QR บัญชี 1"
-                       class="max-h-56 w-auto rounded-lg border border-slate-200 bg-white object-contain p-1.5 shadow-2xs" />
-                  <div class="space-y-1.5">
-                    <p class="text-xs font-semibold text-emerald-700">พร้อมแสดงผลให้ลูกค้าสแกนแล้ว ✓</p>
-                    <button type="button" onclick="removeAdminQrImage(1)"
-                            class="rounded-lg border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-100">
-                      ลบรูป QR บัญชีที่ 1
-                    </button>
-                  </div>
-                </div>
-              </div>
+          <!-- ตั้งค่าบัญชีที่ 2 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-[#2563EB] text-white text-xs font-semibold">บัญชีที่ 2 (โอนเข้าเลขบัญชี)</span>
+              <span class="text-xs text-slate-400">บัญชีธนาคาร</span>
             </div>
 
-            <!-- Account 2 Config -->
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-slate-800">2.2 ตั้งค่าบัญชีที่ 2</h3>
-                <select id="cfgBank2Mode" onchange="toggleBankModeFields(2)"
-                        class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold">
-                  <option value="bank">แสดงเลขบัญชีธนาคาร</option>
-                  <option value="qr">แสดงรูป QR Code</option>
-                </select>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">ชื่อธนาคาร</label>
+                <input type="text" id="cfg-bank2-name" required placeholder="เช่น ธนาคารเกียรตินาคินภัทร"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2563EB]" />
               </div>
-              <div id="cfgBank2BankFields" class="space-y-2.5">
-                <input type="text" id="cfgBank2Name" placeholder="ชื่อธนาคาร เช่น ธนาคารเกียรตินาคินภัทร (KKP)"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-                <input type="text" id="cfgBank2Number" placeholder="เลขบัญชี เช่น 2065056192"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-                <input type="text" id="cfgBank2Holder" placeholder="ชื่อบัญชี เช่น ธีรวัฒน์ กงเพชร"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">ชื่อบัญชี</label>
+                <input type="text" id="cfg-bank2-accName" required placeholder="เช่น ธีรวัฒน์ กงเพชร"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2563EB]" />
               </div>
-              <div id="cfgBank2QrFields" class="hidden space-y-2.5">
-                <input type="text" id="cfgBank2QrLabel" placeholder="หัวข้อ QR เช่น บัญชีสำรอง"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-                <input type="text" id="cfgBank2QrSub" placeholder="ข้อความใต้ QR เช่น ชื่อบัญชี"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-
-                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-                  <label class="block text-xs font-bold text-slate-800">อัปโหลดรูป QR Code (บัญชีที่ 2)</label>
-                  <input type="file" id="cfgBank2QrInput" accept="image/*" onchange="handleAdminQrUpload(event, 2)"
-                         class="w-full text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-900" />
-                  <div>
-                    <label class="mb-1 block text-[11px] font-medium text-slate-600">หรือวางลิงก์รูปภาพ QR (URL / Base64)</label>
-                    <input type="text" id="cfgBank2QrUrlInput" oninput="handleAdminQrUrlInput(2)"
-                           placeholder="https://... หรือ data:image/png;base64,..."
-                           class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
-                  </div>
-                </div>
-
-                <div id="cfgBank2QrPreviewBox" class="hidden flex flex-col items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5 text-center">
-                  <img id="cfgBank2QrPreview" src="" alt="พรีวิว QR บัญชี 2"
-                       class="max-h-56 w-auto rounded-lg border border-slate-200 bg-white object-contain p-1.5 shadow-2xs" />
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">เลขที่บัญชี</label>
+                <input type="text" id="cfg-bank2-accNo" required placeholder="เช่น 2065056192"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono text-slate-900 focus:outline-none focus:border-[#2563EB]" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1.5">รูปภาพ QR Code บัญชีที่ 2 <span class="text-slate-400 font-normal">(ถ้ามี)</span></label>
+                <div class="flex items-center gap-4 bg-white p-3 rounded-xl border border-slate-200">
+                  <img id="cfg-bank2-qr-img" src="" alt="QR บัญชี 2"
+                    onclick="if(this.src && !this.classList.contains('opacity-30')) openImageLightbox(event, this.src, 'ตัวอย่าง QR Code บัญชีที่ 2')"
+                    class="w-20 h-20 rounded-lg object-contain border border-slate-200 shrink-0 bg-slate-50 cursor-zoom-in" />
                   <div class="space-y-1.5">
-                    <p class="text-xs font-semibold text-emerald-700">อัปโหลดรูป QR บัญชีที่ 2 แล้ว ✓</p>
-                    <button type="button" onclick="removeAdminQrImage(2)"
-                            class="rounded-lg border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-100">
-                      ลบรูป QR บัญชีที่ 2
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] text-xs font-semibold transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                      <span>อัปโหลดรูป QR Code</span>
+                      <input type="file" accept="image/*" class="hidden" onchange="handleAdminQrUpload(event, 2)" />
+                    </label>
+                    <button type="button" onclick="clearAdminBank2Qr()" class="block text-[11px] text-slate-400 hover:text-red-500 cursor-pointer">
+                      ลบรูป QR บัญชี 2
                     </button>
                   </div>
                 </div>
@@ -1022,998 +366,1379 @@
             </div>
           </div>
 
-          <!-- 6 Fixed Price Packages Config -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
-            <h3 class="text-base font-bold text-slate-900">3. ตั้งค่าแพ็กเกจออกแบบและตัดต่อแบบราคาตายตัว (6 รายการ)</h3>
-            <div id="cfgTiersContainer" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <!-- Rendered by JS -->
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+            บันทึกการตั้งค่าบัญชี &amp; QR Code
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ส่วนตั้งค่าช่องทางติดต่อ & ตั้งค่ารหัสผ่าน PIN / รีเซ็ตค่าเริ่มต้น -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- ตั้งค่าช่องทางติดต่อ (LINE & Telegram) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-5">
+        <div class="border-b border-slate-100 pb-3.5">
+          <h3 class="text-base font-bold text-slate-900">ตั้งค่าช่องทางติดต่อ (ด้านล่างสุดของเว็บ)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">แก้ไข LINE ID และ Telegram ID เพื่ออัปเดตที่แถบติดต่อหน้าเว็บทันที</p>
+        </div>
+
+        <form onsubmit="saveAdminContactSettings(event)" class="space-y-4 flex-1 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">LINE ID</label>
+              <input type="text" id="cfg-contact-line" required placeholder="เช่น @618jbdwh"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:border-[#2563EB]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Telegram ID</label>
+              <input type="text" id="cfg-contact-telegram" required placeholder="เช่น @citypty"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:border-[#2563EB]" />
             </div>
           </div>
 
-          <!-- Security PIN Change -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3">
-            <h3 class="text-base font-bold text-slate-900">4. เปลี่ยนรหัส PIN แอดมิน (ตัวเลข 10 หลัก)</h3>
-            <div class="max-w-xs">
-              <input type="text" id="cfgAdminPin" maxlength="10" minlength="10" pattern="\d{10}" inputmode="numeric" required
-                     class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold tracking-widest" />
-            </div>
-          </div>
-
-          <!-- Action Buttons: Factory Reset + Save All -->
-          <div class="flex flex-col-reverse items-stretch justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:flex-row sm:items-center">
-            <button type="button" onclick="requestResetFactoryDefaults()"
-                    class="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs sm:text-sm font-semibold text-red-600 transition hover:bg-red-100">
-              รีเซ็ตค่าเริ่มต้นทั้งหมด
-            </button>
-            <button type="submit"
-                    class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
-              บันทึกการตั้งค่าทั้งหมด
+          <div class="pt-2 flex justify-end">
+            <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+              บันทึกช่องทางติดต่อ
             </button>
           </div>
         </form>
-      </section>
-    </main>
-  </div>
+      </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION                                                    -->
-  <!-- ===================================================================== -->
-  <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 opacity-0 transition-all duration-200">
-    <div id="toastMessage" class="rounded-full bg-slate-900/95 px-4 py-2 text-xs font-medium text-white shadow-lg">
-      คัดลอกเรียบร้อยแล้ว
+      <!-- ตั้งค่ารหัสผ่าน PIN 10 หลัก & รีเซ็ตค่าเริ่มต้นทั้งหมด -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-5">
+        <div class="border-b border-slate-100 pb-3.5">
+          <h3 class="text-base font-bold text-slate-900">เปลี่ยนรหัส PIN แอดมิน &amp; รีเซ็ตระบบ</h3>
+          <p class="text-xs text-slate-500 mt-0.5">เปลี่ยนรหัส PIN 10 หลักสำหรับเข้าสู่ระบบหลังบ้าน หรือคืนค่าเริ่มต้นทั้งหมด</p>
+        </div>
+
+        <form onsubmit="saveAdminNewPassword(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">รหัส PIN ใหม่ (ตัวเลข 10 หลัก)</label>
+            <input type="text" id="cfg-new-passcode" maxlength="10" inputmode="numeric" required placeholder="กรอกรหัส PIN ใหม่ 10 หลัก"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono tracking-wider text-slate-900 focus:outline-none focus:border-[#2563EB]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ยืนยันรหัส PIN ใหม่</label>
+            <input type="text" id="cfg-confirm-passcode" maxlength="10" inputmode="numeric" required placeholder="กรอกรหัส PIN ใหม่อีกครั้ง"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono tracking-wider text-slate-900 focus:outline-none focus:border-[#2563EB]" />
+          </div>
+          <p id="cfg-passcode-error" class="hidden text-xs text-red-600 font-medium"></p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2">
+            <button type="button" onclick="openSystemResetModal()"
+              class="px-4 py-2.5 rounded-xl border border-red-200 bg-red-50/70 hover:bg-red-100 text-red-600 text-xs font-semibold transition cursor-pointer">
+              รีเซ็ตค่าเริ่มต้นทั้งหมด
+            </button>
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              บันทึกรหัส PIN ใหม่
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== 4. ส่วนช่องทางติดต่อด้านล่างสุดของเว็บ (FOOTER CONTACT SECTION) ==================== -->
+  <footer class="border-t border-slate-200/80 bg-white pt-7 pb-6 px-4">
+    <div class="max-w-3xl mx-auto space-y-5">
+      
+      <div class="text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold tracking-wide">
+          ช่องทางติดต่อสอบถาม &amp; ส่งรหัสออเดอร์
+        </span>
+      </div>
+
+      <!-- 2 ช่องทางติดต่อ: LINE และ Telegram -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+        
+        <!-- ช่องทางที่ 1: LINE -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-[#06C755] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+              LINE
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 leading-tight">LINE</div>
+              <div id="footer-line-id-display" class="text-xs font-mono font-semibold text-[#059669] mt-0.5 truncate">@618jbdwh</div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-copy-line" onclick="copyContactId('line')"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#06C755] hover:bg-emerald-50 text-slate-800 text-xs font-semibold shadow-2xs transition cursor-pointer">
+            คัดลอก ID
+          </button>
+        </div>
+
+        <!-- ช่องทางที่ 2: Telegram -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-[#229ED9] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 leading-tight">Telegram</div>
+              <div id="footer-telegram-id-display" class="text-xs font-mono font-semibold text-[#0284C7] mt-0.5 truncate">@citypty</div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-copy-telegram" onclick="copyContactId('telegram')"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#229ED9] hover:bg-sky-50 text-slate-800 text-xs font-semibold shadow-2xs transition cursor-pointer">
+            คัดลอก ID
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ข้อความลิขสิทธิ์ด้านล่างสุด (คลิกเพื่อเปิดหน้าต่างล็อกอินแอดมินได้) -->
+      <div class="pt-2 text-center border-t border-slate-100">
+        <p class="text-xs text-slate-400">
+          <span onclick="openAdminLoginModal()" class="cursor-pointer hover:text-slate-600 transition select-none">
+            &copy; Freelance &amp; Happy Shop
+          </span>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: หน้าต่างแจ้งโอนเงิน & แนบสลิปของลูกค้า (ไม่มีช่องชื่อลูกค้าและหมายเหตุ) ==================== -->
+  <div id="transfer-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div>
+          <span id="modal-pkg-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563EB] text-xs font-semibold mb-1">รายการที่ 1</span>
+          <h3 id="modal-pkg-desc" class="text-sm font-bold text-slate-900">ออกแบบและตัดต่อ เริ่มต้น</h3>
+        </div>
+        <button type="button" onclick="closeTransferModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-200/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <form id="customer-transfer-form" onsubmit="submitCustomerTransfer(event)" class="p-5 space-y-4 max-h-[84vh] overflow-y-auto">
+        
+        <!-- แสดงยอดเงินที่เลือก (หรือช่องกรอกเองสำหรับรายการที่ 6 ขั้นต่ำ 5,000 บาท) -->
+        <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4">
+          <div id="fixed-price-box" class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-600">ยอดเงินที่ต้องชำระ</span>
+            <span id="modal-fixed-price-text" class="text-xl font-extrabold text-[#2563EB]">1,000 บาท</span>
+          </div>
+
+          <div id="custom-price-box" class="hidden space-y-1.5">
+            <label for="modal-custom-amount" class="block text-xs font-semibold text-slate-800">
+              กรอกจำนวนเงินที่ตกลงกันไว้ (ขั้นต่ำ 5,000 บาท) <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <input type="number" id="modal-custom-amount" min="5000" step="1" placeholder="ระบุจำนวนเงิน เช่น 5000 หรือ 8500"
+                class="w-full rounded-xl border border-blue-300 bg-white px-3.5 py-2.5 pr-14 text-base font-bold text-slate-900 focus:outline-none focus:border-[#2563EB]" />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">บาท</span>
+            </div>
+            <p id="modal-custom-error" class="hidden text-xs text-red-600">กรุณากรอกจำนวนเงินตั้งแต่ 5,000 บาทขึ้นไป</p>
+          </div>
+        </div>
+
+        <!-- เลือกบัญชีโอนเงิน 2 บัญชี -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-slate-700">เลือกบัญชีที่ต้องการโอนเงิน (2 ช่องทาง)</label>
+          <div id="modal-bank-selector" class="space-y-2.5">
+            <!-- การ์ดบัญชี 1 และ 2 สร้างด้วย JS -->
+          </div>
+        </div>
+
+        <!-- อัปโหลดหลักฐานสลิปโอนเงิน -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-slate-700">
+            แนบรูปสลิปการโอนเงิน <span class="text-red-500">*</span>
+          </label>
+          <div onclick="document.getElementById('modal-slip-input').click()"
+            class="cursor-pointer rounded-xl border-2 border-dashed border-slate-300 hover:border-[#2563EB] bg-slate-50/70 hover:bg-blue-50/30 p-4 text-center transition">
+            
+            <div id="modal-slip-placeholder" class="space-y-1.5 py-2">
+              <div class="w-10 h-10 rounded-full bg-white border border-slate-200 text-[#2563EB] mx-auto flex items-center justify-center shadow-2xs">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+              </div>
+              <div class="text-xs font-semibold text-slate-700">แตะเพื่อเลือกรูปสลิปโอนเงิน</div>
+              <p class="text-[11px] text-slate-400">รองรับไฟล์ภาพ JPG, PNG</p>
+            </div>
+
+            <div id="modal-slip-preview-wrap" class="hidden relative">
+              <img id="modal-slip-preview-img" src="" alt="ตัวอย่างสลิป" class="max-h-48 mx-auto rounded-lg object-contain border border-slate-200 bg-white shadow-2xs" />
+              <div class="mt-2.5 flex items-center justify-center gap-3">
+                <span class="text-[11px] text-[#2563EB] font-medium">แตะเพื่อเปลี่ยนรูปภาพ</span>
+                <button type="button" onclick="clearCustomerSlip(event)" class="text-[11px] text-red-500 hover:underline font-medium">ลบรูป</button>
+              </div>
+            </div>
+
+            <input type="file" id="modal-slip-input" accept="image/*" class="hidden" onchange="handleCustomerSlipSelect(event)" />
+          </div>
+          <p id="modal-slip-error" class="hidden text-xs text-red-600 font-medium">กรุณาแนบรูปภาพสลิปการโอนเงินก่อนกดยืนยัน</p>
+        </div>
+
+        <div class="pt-2 flex items-center gap-2.5">
+          <button type="button" onclick="closeTransferModal()"
+            class="flex-1 py-3 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            ยกเลิก
+          </button>
+          <button type="submit"
+            class="flex-2 py-3 px-5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
+            ยืนยันการแจ้งโอนเงิน &amp; แนบสลิป
+          </button>
+        </div>
+      </form>
+
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC                                                     -->
-  <!-- ===================================================================== -->
-  <script>
-    const SITE_BASE_URL = 'https://freelance-to-happyshop-1.vercel.app';
-    const STORAGE_CONFIG_KEY = 'flh_shop_config_v2';
-    const STORAGE_ORDERS_KEY = 'flh_shop_orders_v1';
+  <!-- ==================== MODAL 2: หน้าต่างใบสรุปรายการ FLH-XXXXXX ==================== -->
+  <div id="transfer-success-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl border border-slate-100">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 mx-auto flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">ส่งข้อมูลแจ้งโอนเงินสำเร็จ</h3>
+        <p class="text-xs text-slate-500">
+          กรุณาคัดลอกใบสรุปรายการด้านล่างส่งกลับให้แอดมินในแชท LINE หรือ Telegram เพื่อยืนยันออเดอร์
+        </p>
+      </div>
 
-    const DEFAULT_CONFIG = {
-      shopName: 'Freelance & Happy Shop',
-      lineUrl: 'https://lin.ee/rWvB7Vt',
-      lineId: '@618jbdwh',
-      telegramUrl: 'https://web.telegram.org/k/#@citypty',
-      telegramId: '@citypty',
-      bgTheme: 'default',
-      adminPin: '0834116117', // รหัสผ่านเข้าแอดมิน 10 หลัก
-      banks: {
-        1: {
-          mode: 'qr',
-          name: 'THAI QR PAYMENT (พร้อมเพย์)',
-          number: '140-*********-912',
-          holder: 'ธีรวัฒน์ กงเพชร',
-          qrLabel: 'THAI QR PAYMENT (พร้อมเพย์)',
-          qrSub: 'ธีรวัฒน์ กงเพชร',
-          qrMasked: '140-*********-912',
-          qrImage: ''
-        },
-        2: {
-          mode: 'bank',
-          name: 'ธนาคารเกียรตินาคินภัทร (KKP)',
-          number: '2065056192',
-          holder: 'ธีรวัฒน์ กงเพชร',
-          qrLabel: 'สแกน QR ช่องทางที่ 2',
-          qrSub: 'ธีรวัฒน์ กงเพชร',
-          qrMasked: '',
-          qrImage: ''
-        }
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <span class="text-slate-500 font-medium">รหัสออเดอร์:</span>
+          <span id="receipt-order-id" class="font-mono font-extrabold text-sm text-[#2563EB]">FLH-100401</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-500 shrink-0">แพ็กเกจ:</span>
+          <span id="receipt-package-name" class="font-bold text-slate-900 text-right">รายการที่ 1 - ออกแบบและตัดต่อ เริ่มต้น</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">ยอดโอนเงิน:</span>
+          <span id="receipt-amount" class="font-extrabold text-[#059669]">1,000 บาท</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-500 shrink-0">ช่องทางโอน:</span>
+          <span id="receipt-bank-name" class="font-medium text-slate-800 text-right">บัญชีที่ 1</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">วันที่-เวลา:</span>
+          <span id="receipt-datetime" class="text-slate-600">-</span>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-slate-200/80">
+          <span class="text-slate-500">สถานะ:</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-semibold border border-amber-200">รอตรวจสอบสลิป</span>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button type="button" id="btn-copy-receipt" onclick="copyReceiptSummary()"
+          class="w-full py-3 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+          <span>คัดลอกใบสรุปรายการ (FLH) ส่งกลับในแชท</span>
+        </button>
+
+        <button type="button" onclick="closeTransferSuccessModal()"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: หน้าต่างเข้าสู่ระบบหลังบ้าน (รหัส PIN 10 หลัก) ==================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">เข้าสู่ระบบหลังบ้านแอดมิน</h3>
+            <p class="text-[11px] text-slate-400">กรุณากรอกรหัส PIN 10 หลักเพื่อเข้าใช้งาน</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminLoginModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label for="admin-passcode-input" class="block text-xs font-semibold text-slate-700 mb-1.5">รหัส PIN แอดมิน (10 หลัก)</label>
+          <div class="relative">
+            <input type="password" id="admin-passcode-input" maxlength="10" inputmode="numeric" autocomplete="off" required
+              placeholder="••••••••••"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-11 text-base font-mono tracking-widest text-slate-900 focus:outline-none focus:border-[#2563EB]" />
+            <button type="button" onclick="toggleAdminPasscodeVisibility()" title="แสดง/ซ่อนรหัส PIN"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+            </button>
+          </div>
+          <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium mt-1.5">รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+            ยกเลิก
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition cursor-pointer">
+            เข้าสู่ระบบ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: Lightbox ขยายดูรูปภาพเต็มหน้าจอคมชัด (QR Code / สลิปโอนเงิน) ==================== -->
+  <div id="image-lightbox-modal" onclick="closeImageLightbox()" class="hidden fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h4 id="lightbox-title" class="text-sm sm:text-base font-bold text-slate-900">รูปภาพขนาดใหญ่</h4>
+        <button type="button" onclick="closeImageLightbox()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          <span>ปิด</span>
+        </button>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-3 flex items-center justify-center border border-slate-100">
+        <img id="lightbox-img" src="" alt="ภาพขยายคมชัด" class="max-h-[75vh] w-auto max-w-full rounded-lg object-contain shadow-xs bg-white" />
+      </div>
+      <p id="lightbox-subtitle" class="text-center text-xs text-slate-500">สแกน QR Code เพื่อชำระเงินเข้าบัญชีร้าน Freelance &amp; Happy Shop</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: ยืนยันลบรายการในหลังบ้าน ==================== -->
+  <div id="admin-delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+      </div>
+      <div>
+        <h4 class="text-base font-bold text-slate-900">ยืนยันการลบรายการ?</h4>
+        <p class="text-xs text-slate-500 mt-1">รายการแจ้งโอนเงินนี้จะถูกลบออกจากระบบหลังบ้าน</p>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeAdminDeleteModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">ยกเลิก</button>
+        <button type="button" onclick="confirmAdminDeleteOrder()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-semibold text-white cursor-pointer">ลบรายการ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: ยืนยันรีเซ็ตค่าเริ่มต้นทั้งหมด ==================== -->
+  <div id="system-reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+      </div>
+      <div>
+        <h4 class="text-base font-bold text-slate-900">รีเซ็ตค่าเริ่มต้นทั้งหมด?</h4>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          ระบบจะคืนค่าบัญชีรับเงินทั้ง 2 บัญชี, ข้อมูลติดต่อ LINE/Telegram, รายการตัวอย่าง และรหัส PIN แอดมินกลับเป็นค่าเริ่มต้น
+        </p>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeSystemResetModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">ยกเลิก</button>
+        <button type="button" onclick="executeSystemReset()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-semibold text-white cursor-pointer">ยืนยันรีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือนมุมขวาล่าง -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-text">ดำเนินการสำเร็จ</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEYS = {
+      ORDERS: 'flh_shop_orders_v5',
+      BANKS: 'flh_shop_banks_v5',
+      CONTACTS: 'flh_shop_contacts_v5',
+      PASSCODE: 'flh_shop_admin_passcode_v5'
+    };
+
+    const DEFAULT_ADMIN_PASSCODE = '0834116117';
+
+    // แพ็กเกจออกแบบและตัดต่อทั้ง 6 รายการ (Grid 2 คอลัมน์)
+    const PACKAGES = [
+      {
+        id: 1,
+        badge: 'รายการที่ 1',
+        tag: 'ออกแบบและตัดต่อ',
+        title: 'ออกแบบและตัดต่อ เริ่มต้น',
+        desc: 'ปรับแก้รูปภาพ ป้ายแบนเนอร์เบื้องต้น หรือตัดต่อคลิปสั้นพื้นฐานตามตกลงในแชท',
+        priceDisplay: '1,000',
+        priceUnit: 'บาท',
+        priceText: '1,000 บาท',
+        priceValue: 1000,
+        isCustom: false
       },
-      tiers: [
+      {
+        id: 2,
+        badge: 'รายการที่ 2',
+        tag: 'ออกแบบและตัดต่อ',
+        title: 'ออกแบบและตัดต่อ ทั่วไป',
+        desc: 'ออกแบบโปสเตอร์ โพสต์โซเชียล หรือตัดต่อคลิปคอนเทนต์ทั่วไปพร้อมใส่เพลงและข้อความ',
+        priceDisplay: '2,500',
+        priceUnit: 'บาท',
+        priceText: '2,500 บาท',
+        priceValue: 2500,
+        isCustom: false
+      },
+      {
+        id: 3,
+        badge: 'รายการที่ 3',
+        tag: 'ออกแบบและตัดต่อ',
+        title: 'ออกแบบและตัดต่อ ยอดนิยม',
+        desc: 'ออกแบบกราฟิกโปรโมตสินค้าหลายชิ้น หรือตัดต่อคลิปวิดีโอความยาวปานกลางพร้อมเอฟเฟกต์',
+        priceDisplay: '3,000',
+        priceUnit: 'บาท',
+        priceText: '3,000 บาท',
+        priceValue: 3000,
+        isCustom: false
+      },
+      {
+        id: 4,
+        badge: 'รายการที่ 4',
+        tag: 'ออกแบบและตัดต่อ',
+        title: 'ออกแบบและตัดต่อ ระดับโปร',
+        desc: 'งานออกแบบแบรนดิ้งครบชุด หรือตัดต่อวิดีโอคุณภาพสูงพร้อมซับไตเติลและโมชันกราฟิก',
+        priceDisplay: '3,500',
+        priceUnit: 'บาท',
+        priceText: '3,500 บาท',
+        priceValue: 3500,
+        isCustom: false
+      },
+      {
+        id: 5,
+        badge: 'รายการที่ 5',
+        tag: 'ออกแบบและตัดต่อ',
+        title: 'ออกแบบและตัดต่อ พรีเมียม',
+        desc: 'งานออกแบบและตัดต่อเชิงพาณิชย์แบบจัดเต็ม ปรับแก้ได้ละเอียด พร้อมไฟล์ต้นฉบับ',
+        priceDisplay: '4,500',
+        priceUnit: 'บาท',
+        priceText: '4,500 บาท',
+        priceValue: 4500,
+        isCustom: false
+      },
+      {
+        id: 6,
+        badge: 'รายการที่ 6',
+        tag: 'ออกแบบและตัดต่อ',
+        title: 'ออกแบบและตัดต่อ เอ็กซ์คลูซีฟ',
+        desc: 'โปรเจกต์ขนาดใหญ่หรือเหมางานรายเดือน ระบุยอดเงินที่ตกลงกับแอดมินได้เองขั้นต่ำ 5,000 บาท',
+        priceDisplay: '5,000+',
+        priceUnit: 'บาท ขึ้นไป',
+        priceText: '5,000 บาท ขึ้นไป',
+        priceValue: 5000,
+        isCustom: true
+      }
+    ];
+
+    function makeHdPromptPayQrSvg() {
+      const modules = [];
+      const seedPattern = [
+        '1111111010110101101111111',
+        '1000001001101011001000001',
+        '1011101011010101101011101',
+        '1011101001101100101011101',
+        '1011101010110011001011101',
+        '1000001011001010101000001',
+        '1111111010101010101111111',
+        '0000000011010110000000000',
+        '1101101101101011101101101',
+        '0110010110011010010110010',
+        '1011101011010111011011101',
+        '0100110100110100100100110',
+        '1110101101011011011101011',
+        '0011010011001010100110100',
+        '1010111010110101101010111',
+        '0110100101101100110110100',
+        '1101011101001011011101011',
+        '0000000011010110100010110',
+        '1111111010110101101101001',
+        '1000001001101100101011101',
+        '1011101011010011001100110',
+        '1011101010101101010111011',
+        '1011101001110100111010100',
+        '1000001011001011001101110',
+        '1111111010110101110100101'
+      ];
+
+      const size = 14;
+      const offsetX = 75;
+      const offsetY = 128;
+
+      for (let r = 0; r < seedPattern.length; r++) {
+        for (let c = 0; c < seedPattern[r].length; c++) {
+          if (r >= 9 && r <= 15 && c >= 9 && c <= 15) continue;
+          if (seedPattern[r][c] === '1') {
+            modules.push(`<rect x="${offsetX + c * size}" y="${offsetY + r * size}" width="${size}" height="${size}" rx="2" fill="#0F172A"/>`);
+          }
+        }
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="580" viewBox="0 0 500 580">
+        <rect width="500" height="580" rx="28" fill="#FFFFFF"/>
+        <rect x="12" y="12" width="476" height="556" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+        <path d="M12 34 Q12 12 34 12 L466 12 Q488 12 488 34 L488 86 L12 86 Z" fill="#1E3A8A"/>
+        <text x="250" y="56" font-family="sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">THAI QR PAYMENT</text>
+        <rect x="145" y="96" width="210" height="24" rx="12" fill="#EFF6FF"/>
+        <text x="250" y="113" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">PromptPay / พร้อมเพย์</text>
+        ${modules.join('')}
+        <rect x="200" y="253" width="100" height="100" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+        <rect x="210" y="263" width="80" height="80" rx="12" fill="#2563EB"/>
+        <text x="250" y="301" font-family="sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FLH</text>
+        <text x="250" y="322" font-family="sans-serif" font-size="11" font-weight="bold" fill="#DBEAFE" text-anchor="middle">SCAN QR</text>
+        <line x1="56" y1="496" x2="444" y2="496" stroke="#E2E8F0" stroke-width="2"/>
+        <text x="250" y="528" font-family="sans-serif" font-size="17" font-weight="bold" fill="#0F172A" text-anchor="middle">Freelance &amp; Happy Shop</text>
+        <text x="250" y="551" font-family="sans-serif" font-size="13" fill="#64748B" text-anchor="middle">สแกนได้ทุกธนาคาร (อัปโหลด QR จริงได้ในระบบหลังบ้าน)</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function makeDefaultSlipSvg(amountText, bankLabel) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="440" viewBox="0 0 360 440">
+        <rect width="360" height="440" rx="18" fill="#F8FAFC"/>
+        <rect x="20" y="20" width="320" height="400" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+        <circle cx="180" cy="76" r="24" fill="#10B981"/>
+        <path d="M169 76 l8 8 l15 -15" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <text x="180" y="124" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">โอนเงินสำเร็จ (E-Slip)</text>
+        <text x="180" y="146" font-family="sans-serif" font-size="12" fill="#64748B" text-anchor="middle">Freelance &amp; Happy Shop</text>
+        <line x1="40" y1="170" x2="320" y2="170" stroke="#E2E8F0" stroke-dasharray="4"/>
+        <text x="44" y="206" font-family="sans-serif" font-size="13" fill="#64748B">บัญชีปลายทาง:</text>
+        <text x="316" y="206" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="end">${bankLabel}</text>
+        <text x="44" y="246" font-family="sans-serif" font-size="13" fill="#64748B">จำนวนเงิน:</text>
+        <text x="316" y="246" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2563EB" text-anchor="end">${amountText}</text>
+        <line x1="40" y1="278" x2="320" y2="278" stroke="#E2E8F0" stroke-dasharray="4"/>
+        <text x="180" y="340" font-family="sans-serif" font-size="12" fill="#94A3B8" text-anchor="middle">หลักฐานตัวอย่างในระบบ</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function getDefaultBanks() {
+      return [
         {
           id: 1,
-          badge: 'รายการที่ 1',
-          title: 'ออกแบบและตัดต่อ เริ่มต้น',
-          desc: 'ปรับแก้รูปภาพ ป้ายแบนเนอร์เบื้องต้น หรือตัดต่อคลิปสั้นพื้นฐานตามตกลงในแชท',
-          price: 1000,
-          isPlus: false
+          bankName: 'QR Code พร้อมเพย์ / รับเงิน',
+          accName: 'ธีรวัฒน์ กงเพชร',
+          accNumber: '',
+          qrImage: makeHdPromptPayQrSvg()
         },
         {
           id: 2,
-          badge: 'รายการที่ 2',
-          title: 'ออกแบบและตัดต่อ ทั่วไป',
-          desc: 'ออกแบบโปสเตอร์ โพสต์โซเชียล หรือตัดต่อคลิปคอนเทนต์ทั่วไปพร้อมใส่เพลงและข้อความ',
-          price: 1500,
-          isPlus: false
-        },
-        {
-          id: 3,
-          badge: 'รายการที่ 3',
-          title: 'ออกแบบและตัดต่อ ระดับกลาง',
-          desc: 'ออกแบบชุดกราฟิกโปรโมท ริชเมนู หรือตัดต่อวิดีโอพร้อมซับไตเติล ซาวด์และเอฟเฟกต์',
-          price: 2000,
-          isPlus: false
-        },
-        {
-          id: 4,
-          badge: 'รายการที่ 4',
-          title: 'ออกแบบและตัดต่อ มืออาชีพ',
-          desc: 'ออกแบบโลโก้/CI แบรนด์ดิ้ง หรือตัดต่อวิดีโอรีวิวและคอนเทนต์ระดับโปรแบบจัดเต็ม',
-          price: 2500,
-          isPlus: false
-        },
-        {
-          id: 5,
-          badge: 'รายการที่ 5',
-          title: 'ออกแบบและตัดต่อ พรีเมียม',
-          desc: 'งานโปรเจกต์ดีไซน์ครบวงจร หรือตัดต่อวิดีโอโฆษณา โมชันกราฟิกและพรีเซนเทชัน',
-          price: 3000,
-          isPlus: false
-        },
-        {
-          id: 6,
-          badge: 'รายการที่ 6',
-          title: 'ออกแบบและตัดต่อ เหมาจ่าย / VIP',
-          desc: 'งานสั่งทำพิเศษ โปรเจกต์ใหญ่ หรือดูแลออกแบบและตัดต่อรายเดือนตามตกลงในแชท',
-          price: 5000,
-          isPlus: true
+          bankName: 'ธนาคารเกียรตินาคินภัทร',
+          accName: 'ธีรวัฒน์ กงเพชร',
+          accNumber: '2065056192',
+          qrImage: ''
         }
-      ]
-    };
-
-    let shopConfig = loadConfig();
-    let ordersList = loadOrders();
-    let activeTier = null;
-    let selectedBankNum = 1;
-    let currentSlipDataUrl = '';
-    let lastGeneratedReceiptText = '';
-    let currentOrderFilter = 'all';
-    let confirmCallback = null;
-    let logoClickCount = 0;
-    let logoClickTimer = null;
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      ];
     }
 
-    function loadConfig() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_CONFIG_KEY));
-        if (saved && Array.isArray(saved.tiers) && saved.tiers.length === 6 && saved.banks) {
-          return { ...DEFAULT_CONFIG, ...saved };
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-    }
-
-    function saveConfigToStorage() {
-      try {
-        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(shopConfig));
-      } catch (e) {
-        showToast('พื้นที่จัดเก็บเบราว์เซอร์เต็ม ไม่สามารถบันทึกบางส่วนได้');
-      }
-    }
-
-    function loadOrders() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY));
-        return Array.isArray(saved) ? saved : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveOrdersToStorage() {
-      try {
-        localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(ordersList));
-      } catch (e) {
-        showToast('พื้นที่จัดเก็บเบราว์เซอร์เต็ม');
-      }
-    }
-
-    function formatNumber(num) {
-      return Number(num || 0).toLocaleString('th-TH');
-    }
-
-    function getTierPriceParts(tier) {
-      const amount = Number(tier && (tier.price !== undefined ? tier.price : tier.min)) || 0;
-      const isPlus = Boolean(tier && (tier.isPlus || tier.openEnded));
-      if (isPlus) {
-        return {
-          main: formatNumber(amount),
-          unit: 'บาท ขึ้นไป',
-          full: `${formatNumber(amount)} บาท ขึ้นไป`
-        };
-      }
+    function getDefaultContacts() {
       return {
-        main: formatNumber(amount),
-        unit: 'บาท',
-        full: `${formatNumber(amount)} บาท`
+        line: '@618jbdwh',
+        telegram: '@citypty'
       };
     }
 
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      const text = document.getElementById('toastMessage');
-      text.textContent = msg;
-      box.classList.remove('opacity-0');
-      box.classList.add('opacity-100');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        box.classList.remove('opacity-100');
-        box.classList.add('opacity-0');
-      }, 2400);
-    }
-
-    function copyText(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+    function getDefaultOrders() {
+      return [
+        {
+          id: 'FLH-100101',
+          createdAt: '03 ธ.ค. 2569, 10:30 น.',
+          packageName: 'รายการที่ 2 - ออกแบบและตัดต่อ ทั่วไป',
+          amount: 2500,
+          bankId: 1,
+          slipImage: makeDefaultSlipSvg('2,500.00 บาท', 'QR Code (บัญชี 1)'),
+          status: 'approved'
+        },
+        {
+          id: 'FLH-100202',
+          createdAt: '03 ธ.ค. 2569, 13:15 น.',
+          packageName: 'รายการที่ 6 - ออกแบบและตัดต่อ เอ็กซ์คลูซีฟ',
+          amount: 7500,
+          bankId: 2,
+          slipImage: makeDefaultSlipSvg('7,500.00 บาท', 'เกียรตินาคินภัทร (บัญชี 2)'),
+          status: 'approved'
+        },
+        {
+          id: 'FLH-100303',
+          createdAt: '03 ธ.ค. 2569, 15:45 น.',
+          packageName: 'รายการที่ 3 - ออกแบบและตัดต่อ ยอดนิยม',
+          amount: 3000,
+          bankId: 2,
+          slipImage: makeDefaultSlipSvg('3,000.00 บาท', 'เกียรตินาคินภัทร (บัญชี 2)'),
+          status: 'pending'
         }
+      ];
+    }
+
+    let bankAccounts = loadFromStorage(STORAGE_KEYS.BANKS, getDefaultBanks());
+    let contactInfo = loadFromStorage(STORAGE_KEYS.CONTACTS, getDefaultContacts());
+    let orders = loadFromStorage(STORAGE_KEYS.ORDERS, getDefaultOrders());
+    let adminPasscode = loadPasscode();
+
+    function loadPasscode() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.PASSCODE);
+        if (saved && saved.trim().length > 0) return saved.trim();
+      } catch (e) {}
+      savePasscode(DEFAULT_ADMIN_PASSCODE);
+      return DEFAULT_ADMIN_PASSCODE;
+    }
+
+    function savePasscode(code) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PASSCODE, code);
+      } catch (e) {}
+    }
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error('Storage read error:', e);
       }
-      document.body.removeChild(ta);
+      saveToStorage(key, fallback);
+      return JSON.parse(JSON.stringify(fallback));
     }
 
-    function applyBgTheme(themeClass) {
-      document.body.classList.remove('bg-peach', 'bg-lavender', 'bg-clean');
-      if (themeClass && themeClass !== 'default') {
-        document.body.classList.add(themeClass);
+    function saveToStorage(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {
+        console.error('Storage write error:', e);
       }
     }
 
-    function applyShopUI() {
-      applyBgTheme(shopConfig.bgTheme);
-      document.getElementById('headerShopName').textContent = shopConfig.shopName;
-      document.getElementById('footerShopName').textContent = `© 2026 ${shopConfig.shopName}. สงวนลิขสิทธิ์ทั้งหมด`;
-      document.getElementById('receiptShopName').textContent = shopConfig.shopName;
+    let activePackage = null;
+    let selectedModalBankId = 1;
+    let customerSlipBase64 = '';
+    let latestSubmittedReceiptText = '';
+    let adminFilterStatus = 'all';
+    let deleteTargetId = null;
+    let tempAdminQr1 = '';
+    let tempAdminQr2 = '';
 
-      document.getElementById('lineContactBtn').href = shopConfig.lineUrl;
-      document.getElementById('lineIdDisplay').textContent = shopConfig.lineId || '@618jbdwh';
-      document.getElementById('receiptLineBtn').href = shopConfig.lineUrl;
+    // ==================== 1. แสดงผลหน้าลูกค้า ====================
+    function renderCustomerPackages() {
+      const grid = document.getElementById('customer-packages-grid');
+      grid.innerHTML = PACKAGES.map(pkg => `
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.08)] hover:border-blue-200 transition-all duration-200 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-xs font-bold">
+                ${pkg.badge}
+              </span>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-medium">
+                ${pkg.tag}
+              </span>
+            </div>
 
-      document.getElementById('telegramContactBtn').href = shopConfig.telegramUrl;
-      document.getElementById('telegramIdDisplay').textContent = shopConfig.telegramId || '@citypty';
-      document.getElementById('receiptTgBtn').href = shopConfig.telegramUrl;
-
-      renderPriceTiers();
-    }
-
-    function renderPriceTiers() {
-      const grid = document.getElementById('tiersGrid');
-      if (!grid || !Array.isArray(shopConfig.tiers)) return;
-
-      grid.innerHTML = shopConfig.tiers.map((tier) => {
-        const priceParts = getTierPriceParts(tier);
-        return `
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                  ${escapeHtml(tier.badge)}
-                </span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
-                  ออกแบบและตัดต่อ
-                </span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">
-                ${escapeHtml(tier.title)}
+            <div class="space-y-1.5">
+              <h4 class="text-base sm:text-lg font-bold text-[#0F172A]">
+                ${pkg.title}
               </h4>
-              <p class="text-xs leading-relaxed text-slate-500">
-                ${escapeHtml(tier.desc)}
+              <p class="text-xs sm:text-[13px] text-[#64748B] leading-relaxed">
+                ${pkg.desc}
               </p>
             </div>
+          </div>
 
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <!-- กล่องแสดงราคาตายตัวตรงกลางขนาดใหญ่เหนือปุ่มกดเสมอ -->
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">
-                    ${priceParts.main}
-                  </span>
-                  <span class="text-sm font-bold text-slate-600">${priceParts.unit}</span>
-                </div>
+          <div class="space-y-4">
+            <div class="rounded-xl border border-slate-200/80 bg-[#F8FAFC] py-4 px-3 text-center">
+              <div class="text-[11px] font-medium text-[#64748B] mb-1">ราคาแพ็กเกจ</div>
+              <div class="flex items-baseline justify-center gap-1.5">
+                <span class="text-2xl sm:text-[32px] font-jakarta font-extrabold text-[#2563EB] leading-none tracking-tight">
+                  ${pkg.priceDisplay}
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-[#334155]">
+                  ${pkg.priceUnit}
+                </span>
               </div>
-              <button type="button" onclick="openTransferModal(${tier.id})"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
             </div>
-          </article>
-        `;
-      }).join('');
-    }
 
-    function copyContact(type) {
-      if (type === 'line') {
-        const id = shopConfig.lineId || '@618jbdwh';
-        copyText(id, `คัดลอก ID LINE (${id}) แล้ว`);
-      } else {
-        const id = shopConfig.telegramId || '@citypty';
-        copyText(id, `คัดลอก ID Telegram (${id}) แล้ว`);
-      }
-    }
-
-    // =========================================================================
-    // TRANSFER MODAL & SLIP UPLOAD (เฉพาะเลือกบัญชี + แนบสลิปเท่านั้น)
-    // =========================================================================
-    function openTransferModal(tierId) {
-      activeTier = shopConfig.tiers.find((t) => t.id === tierId) || shopConfig.tiers[0];
-      currentSlipDataUrl = '';
-
-      const priceParts = getTierPriceParts(activeTier);
-      document.getElementById('modalTierBadge').textContent = `${activeTier.badge} • ${activeTier.title}`;
-      document.getElementById('modalTierPrice').textContent = priceParts.full;
-
-      document.getElementById('transferSlipForm').reset();
-      document.getElementById('slipPlaceholder').classList.remove('hidden');
-      document.getElementById('slipPreviewBox').classList.add('hidden');
-      document.getElementById('slipUploadStatus').textContent = 'ยังไม่ได้แนบรูปสลิป';
-      document.getElementById('slipUploadStatus').className = 'text-xs text-slate-400';
-
-      renderModalBankCards();
-      selectBankAccount(1);
-      validateTransferFormState();
-
-      document.getElementById('transferFormPanel').classList.remove('hidden');
-      document.getElementById('receiptSummaryPanel').classList.add('hidden');
-      document.getElementById('transferModal').classList.remove('hidden');
-    }
-
-    function closeTransferModal() {
-      document.getElementById('transferModal').classList.add('hidden');
-    }
-
-    function renderModalBankCards() {
-      [1, 2].forEach((num) => {
-        const b = shopConfig.banks[num];
-        const bankView = document.getElementById(`modalBank${num}BankView`);
-        const qrView = document.getElementById(`modalBank${num}QrView`);
-        const copyBtn = document.getElementById(`copyBankBtn${num}`);
-        const zoomBtn = document.getElementById(`zoomQrBtn${num}`);
-
-        if (b.mode === 'qr') {
-          bankView.classList.add('hidden');
-          qrView.classList.remove('hidden');
-          if (copyBtn) copyBtn.classList.add('hidden');
-
-          if (num === 1) {
-            const imgWrapper = document.getElementById('modalBank1QrImgWrapper');
-            const img = document.getElementById('modalBank1QrImg');
-            const missingBox = document.getElementById('modalBank1QrMissingBox');
-            document.getElementById('modalBank1QrHolder').textContent = b.qrSub || b.holder || 'ธีรวัฒน์ กงเพชร';
-            document.getElementById('modalBank1QrMasked').textContent = b.qrMasked || b.number || '140-*********-912';
-
-            if (b.qrImage) {
-              img.src = b.qrImage;
-              imgWrapper.classList.remove('hidden');
-              missingBox.classList.add('hidden');
-              if (zoomBtn) zoomBtn.classList.remove('hidden');
-            } else {
-              img.src = '';
-              imgWrapper.classList.add('hidden');
-              missingBox.classList.remove('hidden');
-              if (zoomBtn) zoomBtn.classList.add('hidden');
-            }
-          } else {
-            document.getElementById('modalBank2QrLabel').textContent = b.qrLabel || 'สแกน QR ช่องทางที่ 2';
-            document.getElementById('modalBank2QrSub').textContent = b.qrSub || '';
-            const imgWrapper = document.getElementById('modalBank2QrImgWrapper');
-            const img = document.getElementById('modalBank2QrImg');
-            const empty = document.getElementById('modalBank2QrEmpty');
-            if (b.qrImage) {
-              img.src = b.qrImage;
-              if (imgWrapper) imgWrapper.classList.remove('hidden');
-              img.classList.remove('hidden');
-              empty.classList.add('hidden');
-              if (zoomBtn) zoomBtn.classList.remove('hidden');
-            } else {
-              img.src = '';
-              if (imgWrapper) imgWrapper.classList.add('hidden');
-              img.classList.add('hidden');
-              empty.classList.remove('hidden');
-              if (zoomBtn) zoomBtn.classList.add('hidden');
-            }
-          }
-        } else {
-          bankView.classList.remove('hidden');
-          qrView.classList.add('hidden');
-          if (copyBtn) copyBtn.classList.remove('hidden');
-          if (zoomBtn) zoomBtn.classList.add('hidden');
-          document.getElementById(`modalBank${num}Name`).textContent = b.name;
-          document.getElementById(`modalBank${num}Number`).textContent = b.number;
-          document.getElementById(`modalBank${num}Holder`).textContent = `ชื่อบัญชี: ${b.holder}`;
-        }
-      });
-    }
-
-    function openQrLightbox(num) {
-      const b = shopConfig.banks[num];
-      if (!b || !b.qrImage) {
-        showToast('รอระบบ QR code');
-        return;
-      }
-      document.getElementById('lightboxTitle').textContent = `QR Code บัญชีที่ ${num} — ${b.qrSub || b.holder || ''}`;
-      const imgEl = document.getElementById('lightboxSlipImg');
-      imgEl.src = b.qrImage;
-      imgEl.classList.remove('hidden');
-      document.getElementById('slipLightboxModal').classList.remove('hidden');
-    }
-
-    function selectBankAccount(num) {
-      selectedBankNum = num === 2 ? 2 : 1;
-      document.getElementById('inputBankChoice').value = String(selectedBankNum);
-
-      [1, 2].forEach((n) => {
-        const card = document.getElementById(`bankCard${n}`);
-        const pill = document.getElementById(`bankPill${n}`);
-        if (n === selectedBankNum) {
-          card.className = 'cursor-pointer rounded-xl border-2 border-blue-600 bg-blue-50/50 p-3.5 transition space-y-2.5';
-          pill.className = 'rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-bold text-white';
-        } else {
-          card.className = 'cursor-pointer rounded-xl border border-slate-200 bg-slate-50 p-3.5 transition hover:border-blue-300 space-y-2.5';
-          pill.className = 'rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-700';
-        }
-      });
-    }
-
-    function copyBankNumber(num) {
-      const b = shopConfig.banks[num];
-      if (b && b.number) {
-        copyText(b.number, `คัดลอกเลขบัญชีที่ ${num} (${b.number}) แล้ว`);
-      }
-    }
-
-    function handleSlipFileChange(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        currentSlipDataUrl = e.target.result;
-        document.getElementById('slipPreviewImage').src = currentSlipDataUrl;
-        document.getElementById('slipPlaceholder').classList.add('hidden');
-        document.getElementById('slipPreviewBox').classList.remove('hidden');
-        document.getElementById('slipUploadStatus').textContent = 'แนบรูปสลิปแล้ว ✓';
-        document.getElementById('slipUploadStatus').className = 'text-xs font-semibold text-emerald-600';
-        validateTransferFormState();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function validateTransferFormState() {
-      const submitBtn = document.getElementById('submitSlipBtn');
-      if (!currentSlipDataUrl) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'กรุณาแนบสลิปก่อนยืนยันรายการ';
-      } else {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'ยืนยันการแจ้งโอนและรับรหัส FLH';
-      }
-    }
-
-    function generateFlhOrderId() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = '';
-      for (let i = 0; i < 6; i++) {
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return `FLH-${code}`;
-    }
-
-    function handleOrderSubmit(event) {
-      event.preventDefault();
-      if (!currentSlipDataUrl || !activeTier) {
-        showToast('กรุณาแนบสลิปก่อนยืนยันรายการ');
-        return;
-      }
-
-      const bankObj = shopConfig.banks[selectedBankNum];
-      const bankSummary = bankObj.mode === 'qr'
-        ? `บัญชีที่ ${selectedBankNum} (${bankObj.qrLabel || 'QR Code'} - ${bankObj.qrSub || bankObj.holder})`
-        : `บัญชีที่ ${selectedBankNum} (${bankObj.name} ${bankObj.number})`;
-
-      const nowStr = new Date().toLocaleString('th-TH', {
-        year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-      });
-
-      const priceParts = getTierPriceParts(activeTier);
-      const order = {
-        id: generateFlhOrderId(),
-        tierTitle: `${activeTier.badge}: ${activeTier.title}`,
-        priceLabel: priceParts.full,
-        bankNum: selectedBankNum,
-        bankSummary,
-        slipImage: currentSlipDataUrl,
-        status: 'pending',
-        createdAt: nowStr
-      };
-
-      ordersList.unshift(order);
-      saveOrdersToStorage();
-
-      // Populate Receipt
-      document.getElementById('receiptOrderId').textContent = order.id;
-      document.getElementById('receiptTierLabel').textContent = order.tierTitle;
-      document.getElementById('receiptPriceLabel').textContent = order.priceLabel;
-      document.getElementById('receiptBankInfo').textContent = order.bankSummary;
-      document.getElementById('receiptTimeText').textContent = order.createdAt;
-      document.getElementById('receiptSlipThumb').src = order.slipImage;
-
-      lastGeneratedReceiptText = [
-        `✅ แจ้งโอนเงินเรียบร้อย (${shopConfig.shopName})`,
-        `รหัสออเดอร์: ${order.id}`,
-        `แพ็กเกจ: ${order.tierTitle}`,
-        `ราคาแพ็กเกจ: ${order.priceLabel}`,
-        `ช่องทางโอน: ${order.bankSummary}`,
-        `เวลาแจ้งโอน: ${order.createdAt}`,
-        `เว็บไซต์: ${SITE_BASE_URL}`
-      ].join('\n');
-
-      document.getElementById('transferFormPanel').classList.add('hidden');
-      document.getElementById('receiptSummaryPanel').classList.remove('hidden');
-      showToast(`บันทึกออเดอร์ ${order.id} เรียบร้อยแล้ว`);
-    }
-
-    function copyReceiptSummary() {
-      if (lastGeneratedReceiptText) {
-        copyText(lastGeneratedReceiptText, 'คัดลอกใบสรุปรายการแล้ว ส่งกลับในแชทได้เลย');
-      }
-    }
-
-    // =========================================================================
-    // SECRET ADMIN ACCESS (5-CLICK LOGO OR #admin / ?admin=1)
-    // =========================================================================
-    document.getElementById('secretLogoTrigger').addEventListener('click', () => {
-      logoClickCount++;
-      clearTimeout(logoClickTimer);
-      logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1600);
-
-      if (logoClickCount >= 5) {
-        logoClickCount = 0;
-        openAdminPinModal();
-      }
-    });
-
-    function openAdminPinModal() {
-      const baseUrl = SITE_BASE_URL;
-      document.getElementById('pinOpenAdminTab').href = `${baseUrl}#admin`;
-      document.getElementById('pinAdminHashUrl').value = `${baseUrl}#admin`;
-      document.getElementById('pinAdminQueryUrl').value = `${baseUrl}?admin=1`;
-      document.getElementById('adminPinInput').value = '';
-      document.getElementById('adminPinError').classList.add('hidden');
-      document.getElementById('adminPinModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
-    }
-
-    function closeAdminPinModal() {
-      document.getElementById('adminPinModal').classList.add('hidden');
-    }
-
-    function copyAdminRouteUrl(type) {
-      const val = type === 'hash'
-        ? document.getElementById('pinAdminHashUrl').value
-        : document.getElementById('pinAdminQueryUrl').value;
-      copyText(val, 'คัดลอกลิงก์หน้า Admin แล้ว');
-    }
-
-    function verifyAdminPin(event) {
-      event.preventDefault();
-      const inputPin = document.getElementById('adminPinInput').value.trim();
-      if (inputPin === shopConfig.adminPin) {
-        closeAdminPinModal();
-        enterAdminMode();
-      } else {
-        document.getElementById('adminPinError').classList.remove('hidden');
-      }
-    }
-
-    function enterAdminMode() {
-      document.getElementById('customerView').classList.add('hidden');
-      document.getElementById('adminView').classList.remove('hidden');
-      document.getElementById('adminView').classList.add('flex');
-      renderAdminOrders();
-      populateSettingsForm();
-    }
-
-    function exitAdminMode() {
-      document.getElementById('adminView').classList.add('hidden');
-      document.getElementById('adminView').classList.remove('flex');
-      document.getElementById('customerView').classList.remove('hidden');
-      applyShopUI();
-    }
-
-    function logoutAdmin() {
-      exitAdminMode();
-      showToast('ล็อกออกจากระบบหลังบ้านแล้ว');
-    }
-
-    function switchAdminTab(tab) {
-      const isOrders = tab === 'orders';
-      document.getElementById('adminOrdersTab').classList.toggle('hidden', !isOrders);
-      document.getElementById('adminSettingsTab').classList.toggle('hidden', isOrders);
-
-      document.getElementById('tabBtnOrders').className = isOrders
-        ? 'rounded-xl bg-blue-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white'
-        : 'rounded-xl bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70';
-
-      document.getElementById('tabBtnSettings').className = !isOrders
-        ? 'rounded-xl bg-blue-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white'
-        : 'rounded-xl bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70';
-    }
-
-    // =========================================================================
-    // CUSTOM CONFIRM DIALOG (แทน confirm() ของเบราว์เซอร์)
-    // =========================================================================
-    function openCustomConfirm(title, message, proceedLabel, onConfirm) {
-      document.getElementById('customConfirmTitle').textContent = title;
-      document.getElementById('customConfirmText').textContent = message;
-      document.getElementById('customConfirmProceedBtn').textContent = proceedLabel || 'ยืนยัน';
-      confirmCallback = onConfirm;
-      document.getElementById('customConfirmModal').classList.remove('hidden');
-    }
-
-    function closeCustomConfirmModal() {
-      confirmCallback = null;
-      document.getElementById('customConfirmModal').classList.add('hidden');
-    }
-
-    document.getElementById('customConfirmProceedBtn').addEventListener('click', () => {
-      const fn = confirmCallback;
-      closeCustomConfirmModal();
-      if (typeof fn === 'function') fn();
-    });
-
-    // =========================================================================
-    // ADMIN ORDERS (HORIZONTAL TABLE ROWS)
-    // =========================================================================
-    function setOrderFilter(filter) {
-      currentOrderFilter = filter;
-      ['all', 'pending', 'confirmed'].forEach((f) => {
-        const btn = document.getElementById(`filter${f.charAt(0).toUpperCase() + f.slice(1)}Btn`);
-        btn.className = f === filter
-          ? 'rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white'
-          : 'rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 border border-slate-200';
-      });
-      renderAdminOrders();
-    }
-
-    function renderAdminOrders() {
-      const total = ordersList.length;
-      const pending = ordersList.filter((o) => o.status === 'pending').length;
-      const confirmedOrders = ordersList.filter((o) => o.status === 'confirmed');
-
-      document.getElementById('statTotalOrders').textContent = formatNumber(total);
-      document.getElementById('statPendingOrders').textContent = formatNumber(pending);
-      document.getElementById('statConfirmedOrders').textContent = formatNumber(confirmedOrders.length);
-
-      const q = (document.getElementById('adminSearchInput').value || '').toLowerCase();
-      const filtered = ordersList.filter((o) => {
-        const matchFilter = currentOrderFilter === 'all' || o.status === currentOrderFilter;
-        const matchSearch = !q ||
-          (o.id && o.id.toLowerCase().includes(q)) ||
-          (o.tierTitle && o.tierTitle.toLowerCase().includes(q)) ||
-          (o.priceLabel && o.priceLabel.toLowerCase().includes(q)) ||
-          (o.bankSummary && o.bankSummary.toLowerCase().includes(q));
-        return matchFilter && matchSearch;
-      });
-
-      const tbody = document.getElementById('adminOrdersList');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" class="px-4 py-10 text-center text-xs sm:text-sm text-slate-400">
-              ยังไม่มีรายการแจ้งโอนในหมวดนี้
-            </td>
-          </tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((o) => `
-        <tr class="transition hover:bg-slate-50/90">
-          <!-- รหัส & เวลา -->
-          <td class="px-4 py-3 align-middle whitespace-nowrap">
-            <p class="font-bold text-blue-600">${escapeHtml(o.id)}</p>
-            <p class="text-[11px] text-slate-400">${escapeHtml(o.createdAt)}</p>
-          </td>
-
-          <!-- แพ็กเกจ & ราคาตายตัว -->
-          <td class="px-4 py-3 align-middle whitespace-nowrap">
-            <p class="font-medium text-slate-800">${escapeHtml(o.tierTitle)}</p>
-            ${o.priceLabel ? `<p class="text-xs font-bold text-blue-600">${escapeHtml(o.priceLabel)}</p>` : ''}
-          </td>
-
-          <!-- บัญชีที่โอนเข้า -->
-          <td class="px-4 py-3 align-middle whitespace-nowrap">
-            <p class="text-xs text-slate-600">${escapeHtml(o.bankSummary)}</p>
-          </td>
-
-          <!-- รูปสลิป -->
-          <td class="px-4 py-3 align-middle text-center whitespace-nowrap">
-            <button type="button" onclick="openSlipLightbox('${o.id}')" title="คลิกเพื่อขยายดูสลิป"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-1 hover:border-blue-400 hover:bg-blue-50">
-              <img src="${o.slipImage}" alt="สลิป ${escapeHtml(o.id)}" class="h-9 w-9 rounded object-cover" />
-              <span class="pr-1 text-[11px] font-medium text-blue-600">ดูสลิป</span>
+            <button type="button" onclick="openTransferModal(${pkg.id})"
+              class="w-full py-3.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-[0.99] text-white text-sm font-bold shadow-xs transition cursor-pointer">
+              เลือกรายการ &amp; แนบสลิป
             </button>
-          </td>
-
-          <!-- สถานะ -->
-          <td class="px-4 py-3 align-middle text-center whitespace-nowrap">
-            <span class="inline-block rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-              o.status === 'confirmed'
-                ? 'bg-emerald-100 text-emerald-700'
-                : 'bg-amber-100 text-amber-700'
-            }">
-              ${o.status === 'confirmed' ? 'ยืนยันยอดแล้ว' : 'รอตรวจสอบ'}
-            </span>
-          </td>
-
-          <!-- ปุ่มจัดการ -->
-          <td class="px-4 py-3 align-middle text-right whitespace-nowrap">
-            <div class="inline-flex items-center gap-1.5">
-              ${o.status === 'pending'
-                ? `<button type="button" onclick="toggleOrderStatus('${o.id}', 'confirmed')"
-                           class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-emerald-700">
-                     ยืนยันยอด
-                   </button>`
-                : `<button type="button" onclick="toggleOrderStatus('${o.id}', 'pending')"
-                           class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
-                     รอตรวจ
-                   </button>`
-              }
-              <button type="button" onclick="requestDeleteOrder('${o.id}')"
-                      class="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-semibold text-red-600 hover:bg-red-100">
-                ลบ
-              </button>
-            </div>
-          </td>
-        </tr>
+          </div>
+        </div>
       `).join('');
     }
 
-    function openSlipLightbox(orderId) {
-      const order = ordersList.find((o) => o.id === orderId);
-      if (!order) return;
-      document.getElementById('lightboxTitle').textContent = `สลิปโอนเงิน — ${order.id}`;
-      const imgEl = document.getElementById('lightboxSlipImg');
-      imgEl.classList.remove('hidden');
-      imgEl.src = order.slipImage;
-      document.getElementById('slipLightboxModal').classList.remove('hidden');
+    function renderFooterContacts() {
+      document.getElementById('footer-line-id-display').textContent = contactInfo.line;
+      document.getElementById('footer-telegram-id-display').textContent = contactInfo.telegram;
     }
 
-    function closeSlipLightbox() {
-      document.getElementById('slipLightboxModal').classList.add('hidden');
-    }
+    function copyContactId(platform) {
+      const textToCopy = platform === 'line' ? contactInfo.line : contactInfo.telegram;
+      const btnId = platform === 'line' ? 'btn-copy-line' : 'btn-copy-telegram';
+      const btn = document.getElementById(btnId);
 
-    function toggleOrderStatus(orderId, newStatus) {
-      const idx = ordersList.findIndex((o) => o.id === orderId);
-      if (idx !== -1) {
-        ordersList[idx].status = newStatus;
-        saveOrdersToStorage();
-        renderAdminOrders();
-        showToast(newStatus === 'confirmed' ? `ยืนยันออเดอร์ ${orderId} แล้ว` : `อัปเดตสถานะ ${orderId} แล้ว`);
-      }
-    }
-
-    function requestDeleteOrder(orderId) {
-      openCustomConfirm(
-        'ยืนยันการลบออเดอร์',
-        `ต้องการลบออเดอร์ ${orderId} ออกจากระบบใช่หรือไม่?`,
-        'ยืนยันลบออเดอร์',
-        () => {
-          ordersList = ordersList.filter((o) => o.id !== orderId);
-          saveOrdersToStorage();
-          renderAdminOrders();
-          showToast(`ลบออเดอร์ ${orderId} แล้ว`);
-        }
-      );
-    }
-
-    // =========================================================================
-    // ADMIN SETTINGS FORM, REAL QR UPLOAD/URL & FACTORY RESET
-    // =========================================================================
-    function populateSettingsForm() {
-      document.getElementById('cfgShopName').value = shopConfig.shopName;
-      document.getElementById('cfgBgTheme').value = shopConfig.bgTheme || 'default';
-      document.getElementById('cfgLineUrl').value = shopConfig.lineUrl;
-      document.getElementById('cfgLineId').value = shopConfig.lineId || '@618jbdwh';
-      document.getElementById('cfgTelegramUrl').value = shopConfig.telegramUrl;
-      document.getElementById('cfgTelegramId').value = shopConfig.telegramId || '@citypty';
-      document.getElementById('cfgAdminPin').value = shopConfig.adminPin;
-
-      [1, 2].forEach((num) => {
-        const b = shopConfig.banks[num];
-        document.getElementById(`cfgBank${num}Mode`).value = b.mode || 'bank';
-        document.getElementById(`cfgBank${num}Name`).value = b.name || '';
-        document.getElementById(`cfgBank${num}Number`).value = b.number || '';
-        document.getElementById(`cfgBank${num}Holder`).value = b.holder || '';
-        document.getElementById(`cfgBank${num}QrLabel`).value = b.qrLabel || '';
-        document.getElementById(`cfgBank${num}QrSub`).value = b.qrSub || '';
-        const maskedInput = document.getElementById(`cfgBank${num}QrMasked`);
-        if (maskedInput) maskedInput.value = b.qrMasked || '';
-
-        const fileInput = document.getElementById(`cfgBank${num}QrInput`);
-        if (fileInput) fileInput.value = '';
-
-        const urlInput = document.getElementById(`cfgBank${num}QrUrlInput`);
-        if (urlInput) urlInput.value = b.qrImage || '';
-
-        const prevBox = document.getElementById(`cfgBank${num}QrPreviewBox`);
-        const prevImg = document.getElementById(`cfgBank${num}QrPreview`);
-        if (b.qrImage) {
-          prevImg.src = b.qrImage;
-          prevBox.classList.remove('hidden');
-        } else {
-          prevImg.src = '';
-          prevBox.classList.add('hidden');
-        }
-        toggleBankModeFields(num);
+      copyToClipboard(textToCopy, () => {
+        const originalText = 'คัดลอก ID';
+        btn.textContent = 'คัดลอกแล้ว!';
+        btn.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-700');
+        showToast(`คัดลอก ${platform === 'line' ? 'LINE' : 'Telegram'} ID (${textToCopy}) เรียบร้อยแล้ว`);
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('bg-emerald-50', 'border-emerald-300', 'text-emerald-700');
+        }, 2000);
       });
+    }
 
-      const tiersContainer = document.getElementById('cfgTiersContainer');
-      tiersContainer.innerHTML = shopConfig.tiers.map((t, i) => {
-        const currentPrice = Number(t.price !== undefined ? t.price : t.min) || 1000;
-        const isPlusChecked = Boolean(t.isPlus || t.openEnded);
+    // ==================== 2. หน้าต่างแจ้งโอนเงิน & แนบสลิป ====================
+    function openTransferModal(pkgId) {
+      activePackage = PACKAGES.find(p => p.id === pkgId);
+      if (!activePackage) return;
+
+      document.getElementById('customer-transfer-form').reset();
+      selectedModalBankId = 1;
+      customerSlipBase64 = '';
+      document.getElementById('modal-slip-placeholder').classList.remove('hidden');
+      document.getElementById('modal-slip-preview-wrap').classList.add('hidden');
+      document.getElementById('modal-slip-error').classList.add('hidden');
+      document.getElementById('modal-custom-error').classList.add('hidden');
+
+      document.getElementById('modal-pkg-badge').textContent = `${activePackage.badge} • ${activePackage.tag}`;
+      document.getElementById('modal-pkg-desc').textContent = activePackage.title;
+
+      if (activePackage.isCustom) {
+        document.getElementById('fixed-price-box').classList.add('hidden');
+        document.getElementById('custom-price-box').classList.remove('hidden');
+        document.getElementById('modal-custom-amount').value = 5000;
+      } else {
+        document.getElementById('fixed-price-box').classList.remove('hidden');
+        document.getElementById('custom-price-box').classList.add('hidden');
+        document.getElementById('modal-fixed-price-text').textContent = activePackage.priceText;
+      }
+
+      renderModalBankOptions();
+      document.getElementById('transfer-modal').classList.remove('hidden');
+    }
+
+    function closeTransferModal() {
+      document.getElementById('transfer-modal').classList.add('hidden');
+    }
+
+    function renderModalBankOptions() {
+      const container = document.getElementById('modal-bank-selector');
+      container.innerHTML = bankAccounts.map(bank => {
+        const isSelected = bank.id === selectedModalBankId;
+        const hasQr = Boolean(bank.qrImage && bank.qrImage.trim());
+        const hasAccNo = Boolean(bank.accNumber && bank.accNumber.trim());
+
         return `
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-bold text-blue-700">${escapeHtml(t.badge)}</p>
-              <label class="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-slate-600">
-                <input type="checkbox" id="cfgTierIsPlus_${i}" ${isPlusChecked ? 'checked' : ''}
-                       class="rounded border-slate-300 text-blue-600" />
-                <span>ขึ้นไป (+)</span>
-              </label>
-            </div>
-            <input type="text" id="cfgTierTitle_${i}" value="${escapeHtml(t.title)}" placeholder="ชื่อแพ็กเกจ"
-                   class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
-            <input type="text" id="cfgTierDesc_${i}" value="${escapeHtml(t.desc)}" placeholder="คำอธิบายสั้นๆ"
-                   class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
-            <div>
-              <label class="text-[10px] font-medium text-slate-500">ราคาแพ็กเกจ (บาท)</label>
-              <input type="number" id="cfgTierPrice_${i}" value="${currentPrice}" min="1" required
-                     class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-blue-600" />
+          <div onclick="selectModalBank(${bank.id})"
+            class="cursor-pointer rounded-xl border p-3.5 sm:p-4 transition
+            ${isSelected ? 'border-[#2563EB] bg-blue-50/40 ring-1 ring-[#2563EB]' : 'border-slate-200 bg-white hover:border-slate-300'}">
+            
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                <div class="mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${isSelected ? 'border-[#2563EB]' : 'border-slate-300'}">
+                  ${isSelected ? '<div class="w-2 h-2 rounded-full bg-[#2563EB]"></div>' : ''}
+                </div>
+                <div class="min-w-0 space-y-1 flex-1">
+                  <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px]">บัญชีที่ ${bank.id}</span>
+                    <span>${escapeHtml(bank.bankName)}</span>
+                  </div>
+                  <div class="text-xs text-slate-600">ชื่อบัญชี: <span class="font-semibold text-slate-800">${escapeHtml(bank.accName)}</span></div>
+                  
+                  ${hasAccNo ? `
+                    <div class="flex items-center gap-2 pt-1 flex-wrap">
+                      <span class="text-sm font-mono font-bold text-slate-900 bg-slate-100/80 px-2.5 py-0.5 rounded-lg border border-slate-200/80">${escapeHtml(bank.accNumber)}</span>
+                      <button type="button" onclick="copyBankAccNumber(event, '${escapeHtml(bank.accNumber)}')"
+                        class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-[#2563EB] hover:bg-blue-50 text-[11px] font-semibold text-[#2563EB] transition cursor-pointer">
+                        คัดลอกเลขบัญชี
+                      </button>
+                    </div>
+                  ` : ''}
+
+                  ${hasQr ? `
+                    <div class="pt-1.5">
+                      <button type="button" onclick="openImageLightbox(event, '${bank.qrImage}', 'QR Code — ${escapeHtml(bank.bankName)} (${escapeHtml(bank.accName)})')"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] text-[11px] font-semibold transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        <span>ขยาย QR Code ขนาดใหญ่</span>
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              ${hasQr ? `
+                <div class="shrink-0 text-center">
+                  <img src="${bank.qrImage}" alt="QR บัญชี ${bank.id}"
+                    onclick="openImageLightbox(event, '${bank.qrImage}', 'QR Code — ${escapeHtml(bank.bankName)} (${escapeHtml(bank.accName)})')"
+                    class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-contain border border-slate-200 bg-white p-1 shadow-2xs hover:scale-[1.03] transition cursor-zoom-in" />
+                </div>
+              ` : ''}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function toggleBankModeFields(num) {
-      const mode = document.getElementById(`cfgBank${num}Mode`).value;
-      document.getElementById(`cfgBank${num}BankFields`).classList.toggle('hidden', mode === 'qr');
-      document.getElementById(`cfgBank${num}QrFields`).classList.toggle('hidden', mode !== 'qr');
+    function selectModalBank(bankId) {
+      selectedModalBankId = bankId;
+      renderModalBankOptions();
     }
 
-    function handleAdminQrUpload(event, num) {
-      const file = event.target.files && event.target.files[0];
+    function copyBankAccNumber(event, text) {
+      event.stopPropagation();
+      copyToClipboard(text, () => {
+        showToast('คัดลอกเลขบัญชี ' + text + ' สำเร็จ');
+      });
+    }
+
+    function copyToClipboard(text, onSuccess) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        if (onSuccess) onSuccess();
+      } catch (e) {
+        showToast('กรุณาคัดลอกข้อความด้วยตนเอง');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function handleCustomerSlipSelect(event) {
+      const file = event.target.files[0];
       if (!file) return;
+
       const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        shopConfig.banks[num].qrImage = dataUrl;
-        const urlInput = document.getElementById(`cfgBank${num}QrUrlInput`);
-        if (urlInput) urlInput.value = dataUrl;
-        document.getElementById(`cfgBank${num}QrPreview`).src = dataUrl;
-        document.getElementById(`cfgBank${num}QrPreviewBox`).classList.remove('hidden');
-        showToast(`อัปโหลดรูป QR บัญชีที่ ${num} แล้ว (กดบันทึกด้านล่างเพื่อยืนยัน)`);
+      reader.onload = function(e) {
+        customerSlipBase64 = e.target.result;
+        document.getElementById('modal-slip-placeholder').classList.add('hidden');
+        document.getElementById('modal-slip-preview-wrap').classList.remove('hidden');
+        document.getElementById('modal-slip-preview-img').src = customerSlipBase64;
+        document.getElementById('modal-slip-error').classList.add('hidden');
       };
       reader.readAsDataURL(file);
     }
 
-    function handleAdminQrUrlInput(num) {
-      const val = document.getElementById(`cfgBank${num}QrUrlInput`).value.trim();
-      shopConfig.banks[num].qrImage = val;
-      const prevBox = document.getElementById(`cfgBank${num}QrPreviewBox`);
-      const prevImg = document.getElementById(`cfgBank${num}QrPreview`);
-      if (val) {
-        prevImg.src = val;
-        prevBox.classList.remove('hidden');
-      } else {
-        prevImg.src = '';
-        prevBox.classList.add('hidden');
-      }
+    function clearCustomerSlip(event) {
+      event.stopPropagation();
+      customerSlipBase64 = '';
+      document.getElementById('modal-slip-input').value = '';
+      document.getElementById('modal-slip-placeholder').classList.remove('hidden');
+      document.getElementById('modal-slip-preview-wrap').classList.add('hidden');
     }
 
-    function removeAdminQrImage(num) {
-      shopConfig.banks[num].qrImage = '';
-      const fileInput = document.getElementById(`cfgBank${num}QrInput`);
-      if (fileInput) fileInput.value = '';
-      const urlInput = document.getElementById(`cfgBank${num}QrUrlInput`);
-      if (urlInput) urlInput.value = '';
-      document.getElementById(`cfgBank${num}QrPreview`).src = '';
-      document.getElementById(`cfgBank${num}QrPreviewBox`).classList.add('hidden');
-      saveConfigToStorage();
-      showToast(`ลบรูป QR บัญชีที่ ${num} เรียบร้อยแล้ว`);
-    }
-
-    function requestResetFactoryDefaults() {
-      openCustomConfirm(
-        'รีเซ็ตค่าเริ่มต้นทั้งหมด',
-        'ระบบจะล้างรูป QR ที่อัปโหลดไว้ บัญชีธนาคาร แพ็กเกจ ธีมพื้นหลัง และคืนค่าการตั้งค่าร้านกลับเป็นค่าเริ่มต้นทั้งหมด (รายการออเดอร์ลูกค้าจะไม่ถูกลบ) ต้องการยืนยันหรือไม่?',
-        'ยืนยันรีเซ็ตค่าเริ่มต้น',
-        () => {
-          localStorage.removeItem(STORAGE_CONFIG_KEY);
-          shopConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-          saveConfigToStorage();
-          populateSettingsForm();
-          applyShopUI();
-          showToast('รีเซ็ตค่าเริ่มต้นทั้งหมดเรียบร้อยแล้ว');
-        }
-      );
-    }
-
-    function saveShopSettings(event) {
+    function submitCustomerTransfer(event) {
       event.preventDefault();
-      const newPin = document.getElementById('cfgAdminPin').value.trim();
-      if (!/^\d{10}$/.test(newPin)) {
-        showToast('รหัส PIN ต้องเป็นตัวเลข 10 หลักเท่านั้น');
+      if (!activePackage) return;
+
+      let finalAmount = activePackage.priceValue;
+      let pkgDisplayName = `${activePackage.badge} - ${activePackage.title}`;
+
+      if (activePackage.isCustom) {
+        const val = parseFloat(document.getElementById('modal-custom-amount').value);
+        if (isNaN(val) || val < 5000) {
+          document.getElementById('modal-custom-error').classList.remove('hidden');
+          document.getElementById('modal-custom-amount').focus();
+          return;
+        }
+        finalAmount = val;
+      }
+
+      if (!customerSlipBase64) {
+        document.getElementById('modal-slip-error').classList.remove('hidden');
         return;
       }
 
-      shopConfig.shopName = document.getElementById('cfgShopName').value.trim();
-      shopConfig.bgTheme = document.getElementById('cfgBgTheme').value;
-      shopConfig.lineUrl = document.getElementById('cfgLineUrl').value.trim();
-      shopConfig.lineId = document.getElementById('cfgLineId').value.trim();
-      shopConfig.telegramUrl = document.getElementById('cfgTelegramUrl').value.trim();
-      shopConfig.telegramId = document.getElementById('cfgTelegramId').value.trim();
-      shopConfig.adminPin = newPin;
+      const now = new Date();
+      const datePart = now.toLocaleDateString('th-TH', { day: '2-digit', month: 'short', year: 'numeric' });
+      const timePart = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      const fullDateTime = `${datePart}, ${timePart} น.`;
 
-      [1, 2].forEach((num) => {
-        shopConfig.banks[num].mode = document.getElementById(`cfgBank${num}Mode`).value;
-        shopConfig.banks[num].name = document.getElementById(`cfgBank${num}Name`).value.trim();
-        shopConfig.banks[num].number = document.getElementById(`cfgBank${num}Number`).value.trim();
-        shopConfig.banks[num].holder = document.getElementById(`cfgBank${num}Holder`).value.trim();
-        shopConfig.banks[num].qrLabel = document.getElementById(`cfgBank${num}QrLabel`).value.trim();
-        shopConfig.banks[num].qrSub = document.getElementById(`cfgBank${num}QrSub`).value.trim();
-        const maskedInput = document.getElementById(`cfgBank${num}QrMasked`);
-        if (maskedInput) shopConfig.banks[num].qrMasked = maskedInput.value.trim();
-        const urlInput = document.getElementById(`cfgBank${num}QrUrlInput`);
-        if (urlInput && urlInput.value.trim()) {
-          shopConfig.banks[num].qrImage = urlInput.value.trim();
-        }
-      });
+      const randomSuffix = Math.floor(100000 + Math.random() * 900000);
+      const orderCode = 'FLH-' + randomSuffix;
 
-      shopConfig.tiers = shopConfig.tiers.map((t, i) => {
-        const isPlus = document.getElementById(`cfgTierIsPlus_${i}`).checked;
-        return {
-          ...t,
-          title: document.getElementById(`cfgTierTitle_${i}`).value.trim(),
-          desc: document.getElementById(`cfgTierDesc_${i}`).value.trim(),
-          price: Number(document.getElementById(`cfgTierPrice_${i}`).value) || t.price || 1000,
-          isPlus
-        };
-      });
+      const selectedBank = bankAccounts.find(b => b.id === selectedModalBankId);
+      const bankLabel = selectedBank ? `บัญชีที่ ${selectedBank.id} (${selectedBank.bankName})` : `บัญชีที่ ${selectedModalBankId}`;
 
-      saveConfigToStorage();
-      applyShopUI();
-      showToast('บันทึกการตั้งค่าร้านค้าทั้งหมดแล้ว');
+      const newOrder = {
+        id: orderCode,
+        createdAt: fullDateTime,
+        packageName: pkgDisplayName,
+        amount: finalAmount,
+        bankId: selectedModalBankId,
+        slipImage: customerSlipBase64,
+        status: 'pending'
+      };
+
+      orders.unshift(newOrder);
+      saveToStorage(STORAGE_KEYS.ORDERS, orders);
+
+      document.getElementById('receipt-order-id').textContent = orderCode;
+      document.getElementById('receipt-package-name').textContent = pkgDisplayName;
+      document.getElementById('receipt-amount').textContent = finalAmount.toLocaleString() + ' บาท';
+      document.getElementById('receipt-bank-name').textContent = bankLabel;
+      document.getElementById('receipt-datetime').textContent = fullDateTime;
+
+      latestSubmittedReceiptText = [
+        `📋 ใบสรุปรายการแจ้งโอนเงิน — Freelance & Happy Shop`,
+        `รหัสออเดอร์: ${orderCode}`,
+        `แพ็กเกจ: ${pkgDisplayName}`,
+        `ยอดโอนเงิน: ${finalAmount.toLocaleString()} บาท`,
+        `ช่องทางโอน: ${bankLabel}`,
+        `วันที่-เวลา: ${fullDateTime}`,
+        `สถานะ: แนบสลิปเรียบร้อย (รอตรวจสอบ)`
+      ].join('\n');
+
+      closeTransferModal();
+      document.getElementById('transfer-success-modal').classList.remove('hidden');
     }
 
-    // =========================================================================
-    // INITIALIZATION & ROUTE CHECK
-    // =========================================================================
-    function initApp() {
-      applyShopUI();
-      const isDirectAdminRoute =
-        window.location.hash === '#admin' ||
-        new URLSearchParams(window.location.search).get('admin') === '1';
+    function copyReceiptSummary() {
+      if (!latestSubmittedReceiptText) return;
+      const btn = document.getElementById('btn-copy-receipt');
+      copyToClipboard(latestSubmittedReceiptText, () => {
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<span>✓ คัดลอกใบสรุปรายการแล้ว! นำไปวางส่งในแชทได้เลย</span>';
+        showToast('คัดลอกใบสรุปรายการ (FLH) เรียบร้อยแล้ว');
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+        }, 2500);
+      });
+    }
 
-      if (isDirectAdminRoute) {
-        openAdminPinModal();
+    function closeTransferSuccessModal() {
+      document.getElementById('transfer-success-modal').classList.add('hidden');
+    }
+
+    // ==================== 3. ช่องทางเข้าสู่ระบบหลังบ้าน (ล็อกด้วย PIN 10 หลัก) ====================
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+
+    function handleLogoSecretClick() {
+      logoClickCount++;
+      if (logoClickTimer) clearTimeout(logoClickTimer);
+
+      if (logoClickCount >= 3) {
+        logoClickCount = 0;
+        openAdminLoginModal();
+      } else {
+        logoClickTimer = setTimeout(() => {
+          logoClickCount = 0;
+        }, 1200);
       }
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        openAdminLoginModal();
+      }
+    });
+
+    function openAdminLoginModal() {
+      const input = document.getElementById('admin-passcode-input');
+      input.value = '';
+      input.type = 'password';
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 100);
     }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function toggleAdminPasscodeVisibility() {
+      const input = document.getElementById('admin-passcode-input');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleAdminLoginSubmit(event) {
+      event.preventDefault();
+      const entered = document.getElementById('admin-passcode-input').value.trim();
+
+      if (entered === adminPasscode) {
+        closeAdminLoginModal();
+        enterAdminDashboard();
+        showToast('เข้าสู่ระบบหลังบ้านสำเร็จ');
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+        document.getElementById('admin-passcode-input').select();
+      }
+    }
+
+    function enterAdminDashboard() {
+      document.getElementById('customer-header').classList.add('hidden');
+      document.getElementById('customer-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      renderAdminDashboard();
+      loadAdminSettingsForms();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function logoutAdmin() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('customer-header').classList.remove('hidden');
+      document.getElementById('customer-view').classList.remove('hidden');
+      showToast('ออกจากระบบหลังบ้านแล้ว');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 4. ระบบหลังบ้านแอดมิน (สรุปยอด, ตารางออเดอร์, ยืนยัน/ยกเลิกอนุมัติ) ====================
+    function renderAdminDashboard() {
+      const approvedList = orders.filter(o => o.status === 'approved');
+      const pendingList = orders.filter(o => o.status === 'pending');
+
+      const approvedTotal = approvedList.reduce((sum, o) => sum + o.amount, 0);
+      const pendingTotal = pendingList.reduce((sum, o) => sum + o.amount, 0);
+      const grandTotal = orders.reduce((sum, o) => sum + o.amount, 0);
+
+      document.getElementById('admin-stat-confirmed-total').textContent = approvedTotal.toLocaleString() + ' บาท';
+      document.getElementById('admin-stat-confirmed-count').textContent = `ผ่านการอนุมัติแล้ว ${approvedList.length} รายการ`;
+
+      document.getElementById('admin-stat-pending-total').textContent = pendingTotal.toLocaleString() + ' บาท';
+      document.getElementById('admin-stat-pending-count').textContent = `รอตรวจสอบสลิป ${pendingList.length} รายการ`;
+
+      document.getElementById('admin-stat-grand-total').textContent = grandTotal.toLocaleString() + ' บาท';
+      document.getElementById('admin-stat-total-count').textContent = `จำนวนออเดอร์ทั้งหมด ${orders.length} รายการ`;
+
+      renderAdminOrdersTable();
+    }
+
+    function setAdminFilter(status) {
+      adminFilterStatus = status;
+      ['all', 'pending', 'approved'].forEach(key => {
+        const btn = document.getElementById('btn-filter-' + key);
+        if (key === status) {
+          btn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 transition cursor-pointer';
+        }
+      });
+      renderAdminOrdersTable();
+    }
+
+    function renderAdminOrdersTable() {
+      const tbody = document.getElementById('admin-orders-tbody');
+      const emptyBox = document.getElementById('admin-empty-orders');
+
+      const filtered = orders.filter(o => adminFilterStatus === 'all' || o.status === adminFilterStatus);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      tbody.innerHTML = filtered.map(order => {
+        const bank = bankAccounts.find(b => b.id === order.bankId);
+        const bankDisplay = bank ? `บัญชีที่ ${bank.id} (${bank.bankName})` : `บัญชีที่ ${order.bankId}`;
+        const isApproved = order.status === 'approved';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="text-xs font-mono font-bold text-[#2563EB]">${escapeHtml(order.id)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(order.createdAt)}</div>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-800 font-semibold">
+              ${escapeHtml(order.packageName)}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-bold text-slate-900">
+              ${order.amount.toLocaleString()} บาท
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-600">
+              ${escapeHtml(bankDisplay)}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              ${order.slipImage
+                ? `<button type="button" onclick="openImageLightbox(event, '${order.slipImage}', 'หลักฐานสลิป — ${escapeHtml(order.id)} (${order.amount.toLocaleString()} บาท)', 'หลักฐานการโอนเงินของออเดอร์ ${escapeHtml(order.id)}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>ดูรูปสลิป</span>
+                  </button>`
+                : `<span class="text-xs text-slate-400">ไม่มีสลิป</span>`
+              }
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              ${isApproved
+                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>อนุมัติแล้ว
+                  </span>`
+                : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>รอตรวจสอบ
+                  </span>`
+              }
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-right">
+              <div class="inline-flex items-center gap-1.5">
+                ${!isApproved
+                  ? `<button type="button" onclick="approveOrderByAdmin('${order.id}')"
+                      class="px-3 py-1.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                      ยืนยันอนุมัติ
+                    </button>`
+                  : `<button type="button" onclick="revokeApprovalByAdmin('${order.id}')"
+                      class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-semibold transition cursor-pointer">
+                      ยกเลิกอนุมัติ
+                    </button>`
+                }
+                <button type="button" onclick="openAdminDeleteModal('${order.id}')" title="ลบรายการ"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // อนุมัติรายการ
+    function approveOrderByAdmin(orderId) {
+      const target = orders.find(o => o.id === orderId);
+      if (!target) return;
+      target.status = 'approved';
+      saveToStorage(STORAGE_KEYS.ORDERS, orders);
+      renderAdminDashboard();
+      showToast(`ยืนยันอนุมัติออเดอร์ ${orderId} เรียบร้อยแล้ว`);
+    }
+
+    // ยกเลิกอนุมัติ (ย้อนสถานะกลับเป็นรอตรวจสอบเผื่อแอดมินกดพลาด)
+    function revokeApprovalByAdmin(orderId) {
+      const target = orders.find(o => o.id === orderId);
+      if (!target) return;
+      target.status = 'pending';
+      saveToStorage(STORAGE_KEYS.ORDERS, orders);
+      renderAdminDashboard();
+      showToast(`ยกเลิกอนุมัติออเดอร์ ${orderId} แล้ว (ย้อนกลับเป็นรอตรวจสอบ)`);
+    }
+
+    function openAdminDeleteModal(orderId) {
+      deleteTargetId = orderId;
+      document.getElementById('admin-delete-modal').classList.remove('hidden');
+    }
+
+    function closeAdminDeleteModal() {
+      deleteTargetId = null;
+      document.getElementById('admin-delete-modal').classList.add('hidden');
+    }
+
+    function confirmAdminDeleteOrder() {
+      if (deleteTargetId) {
+        orders = orders.filter(o => o.id !== deleteTargetId);
+        saveToStorage(STORAGE_KEYS.ORDERS, orders);
+        renderAdminDashboard();
+        showToast('ลบรายการออกจากระบบแล้ว');
+      }
+      closeAdminDeleteModal();
+    }
+
+    // ==================== 5. ตั้งค่าบัญชีธนาคาร, ช่องทางติดต่อ, รหัส PIN และรีเซ็ตระบบ ====================
+    function loadAdminSettingsForms() {
+      const b1 = bankAccounts[0];
+      const b2 = bankAccounts[1];
+
+      document.getElementById('cfg-bank1-name').value = b1.bankName || '';
+      document.getElementById('cfg-bank1-accName').value = b1.accName || '';
+      document.getElementById('cfg-bank1-accNo').value = b1.accNumber || '';
+      tempAdminQr1 = b1.qrImage || '';
+      document.getElementById('cfg-bank1-qr-img').src = tempAdminQr1;
+
+      document.getElementById('cfg-bank2-name').value = b2.bankName || '';
+      document.getElementById('cfg-bank2-accName').value = b2.accName || '';
+      document.getElementById('cfg-bank2-accNo').value = b2.accNumber || '';
+      tempAdminQr2 = b2.qrImage || '';
+      const img2 = document.getElementById('cfg-bank2-qr-img');
+      if (tempAdminQr2) {
+        img2.src = tempAdminQr2;
+        img2.classList.remove('opacity-30');
+      } else {
+        img2.src = makeHdPromptPayQrSvg();
+        img2.classList.add('opacity-30');
+      }
+
+      document.getElementById('cfg-contact-line').value = contactInfo.line || '';
+      document.getElementById('cfg-contact-telegram').value = contactInfo.telegram || '';
+
+      document.getElementById('cfg-new-passcode').value = '';
+      document.getElementById('cfg-confirm-passcode').value = '';
+      document.getElementById('cfg-passcode-error').classList.add('hidden');
+    }
+
+    function handleAdminQrUpload(event, bankNo) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (bankNo === 1) {
+          tempAdminQr1 = e.target.result;
+          document.getElementById('cfg-bank1-qr-img').src = tempAdminQr1;
+        } else {
+          tempAdminQr2 = e.target.result;
+          const img2 = document.getElementById('cfg-bank2-qr-img');
+          img2.src = tempAdminQr2;
+          img2.classList.remove('opacity-30');
+        }
+        showToast(`อัปโหลดรูป QR Code บัญชีที่ ${bankNo} แล้ว (กรุณากดบันทึก)`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearAdminBank2Qr() {
+      tempAdminQr2 = '';
+      const img2 = document.getElementById('cfg-bank2-qr-img');
+      img2.src = makeHdPromptPayQrSvg();
+      img2.classList.add('opacity-30');
+      showToast('ลบรูป QR บัญชีที่ 2 แล้ว (กรุณากดบันทึก)');
+    }
+
+    function saveAdminBankSettings(event) {
+      event.preventDefault();
+
+      bankAccounts = [
+        {
+          id: 1,
+          bankName: document.getElementById('cfg-bank1-name').value.trim(),
+          accName: document.getElementById('cfg-bank1-accName').value.trim(),
+          accNumber: document.getElementById('cfg-bank1-accNo').value.trim(),
+          qrImage: tempAdminQr1
+        },
+        {
+          id: 2,
+          bankName: document.getElementById('cfg-bank2-name').value.trim(),
+          accName: document.getElementById('cfg-bank2-accName').value.trim(),
+          accNumber: document.getElementById('cfg-bank2-accNo').value.trim(),
+          qrImage: tempAdminQr2
+        }
+      ];
+
+      saveToStorage(STORAGE_KEYS.BANKS, bankAccounts);
+      showToast('บันทึกการตั้งค่าบัญชีรับเงินและ QR Code เรียบร้อยแล้ว');
+    }
+
+    function saveAdminContactSettings(event) {
+      event.preventDefault();
+
+      contactInfo = {
+        line: document.getElementById('cfg-contact-line').value.trim(),
+        telegram: document.getElementById('cfg-contact-telegram').value.trim()
+      };
+
+      saveToStorage(STORAGE_KEYS.CONTACTS, contactInfo);
+      renderFooterContacts();
+      showToast('บันทึกข้อมูลช่องทางติดต่อเรียบร้อยแล้ว');
+    }
+
+    function saveAdminNewPassword(event) {
+      event.preventDefault();
+      const newPass = document.getElementById('cfg-new-passcode').value.trim();
+      const confirmPass = document.getElementById('cfg-confirm-passcode').value.trim();
+      const errEl = document.getElementById('cfg-passcode-error');
+
+      if (!/^\d{10}$/.test(newPass)) {
+        errEl.textContent = 'กรุณากรอกรหัส PIN เป็นตัวเลข 10 หลักเท่านั้น';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (newPass !== confirmPass) {
+        errEl.textContent = 'รหัส PIN ใหม่ทั้ง 2 ช่องไม่ตรงกัน';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      adminPasscode = newPass;
+      savePasscode(adminPasscode);
+      document.getElementById('cfg-new-passcode').value = '';
+      document.getElementById('cfg-confirm-passcode').value = '';
+      showToast('เปลี่ยนรหัส PIN แอดมินเรียบร้อยแล้ว');
+    }
+
+    function openSystemResetModal() {
+      document.getElementById('system-reset-modal').classList.remove('hidden');
+    }
+
+    function closeSystemResetModal() {
+      document.getElementById('system-reset-modal').classList.add('hidden');
+    }
+
+    function executeSystemReset() {
+      adminPasscode = DEFAULT_ADMIN_PASSCODE;
+      bankAccounts = getDefaultBanks();
+      contactInfo = getDefaultContacts();
+      orders = getDefaultOrders();
+
+      savePasscode(adminPasscode);
+      saveToStorage(STORAGE_KEYS.BANKS, bankAccounts);
+      saveToStorage(STORAGE_KEYS.CONTACTS, contactInfo);
+      saveToStorage(STORAGE_KEYS.ORDERS, orders);
+
+      closeSystemResetModal();
+      renderFooterContacts();
+      renderAdminDashboard();
+      loadAdminSettingsForms();
+      showToast('รีเซ็ตค่าเริ่มต้นทั้งหมดเรียบร้อยแล้ว');
+    }
+
+    // ==================== 6. Lightbox ขยายรูปภาพ & Helpers ====================
+    function openImageLightbox(event, src, title, subtitle) {
+      if (event) event.stopPropagation();
+      if (!src) return;
+      document.getElementById('lightbox-title').textContent = title || 'รูปภาพขนาดใหญ่';
+      document.getElementById('lightbox-subtitle').textContent = subtitle || 'สแกน QR Code เพื่อชำระเงินเข้าบัญชีร้าน Freelance & Happy Shop';
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('image-lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeImageLightbox() {
+      document.getElementById('image-lightbox-modal').classList.add('hidden');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = msg;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCustomerPackages();
+      renderFooterContacts();
+    });
   </script>
 </body>
 </html>
