@@ -143,53 +143,218 @@
     <!-- Main Content -->
     <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 space-y-10">
 
-      <!-- Contact & Workflow Banner (LINE & Telegram Only) -->
+      <!-- Workflow Steps Banner (ไม่มีปุ่มติดต่อด้านบน) -->
       <section class="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur-xs">
-        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div class="space-y-4 max-w-3xl">
-            <div>
-              <span class="inline-block rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                ขั้นตอนการสั่งซื้อและแจ้งโอน
-              </span>
-              <h2 id="bannerTitle" class="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">
-                ทักแชทตกลงรายละเอียดงานออกแบบและตัดต่อก่อนโอนเงินและแนบสลิป
-              </h2>
-              <p id="bannerDesc" class="mt-1 text-sm leading-relaxed text-slate-600">
-                กรุณาพูดคุยตกลงรายละเอียดงานและยอดชำระกับแอดมินทาง LINE หรือ Telegram ก่อน จากนั้นจึงเลือกแพ็กเกจออกแบบและตัดต่อ โอนเข้าบัญชีที่กำหนด และแนบสลิปเพื่อรับรหัสออเดอร์ FLH-XXXXXX ส่งกลับในแชท
-              </p>
-            </div>
-
-            <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
-              <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
-                <p class="text-xs font-bold text-blue-700">1. ทักแชทตกลงรายละเอียด</p>
-                <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                  ติดต่อ LINE หรือ Telegram เพื่อคุยรายละเอียดงานออกแบบและตัดต่อพร้อมยืนยันยอดก่อนโอน
-                </p>
-              </div>
-              <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
-                <p class="text-xs font-bold text-blue-700">2. เลือกราคา &amp; โอน 2 บัญชี</p>
-                <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                  เลือกแพ็กเกจด้านล่าง เลือกบัญชีที่ 1 หรือ 2 และกรอก "กรุณาแนบสลิป"
-                </p>
-              </div>
-              <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
-                <p class="text-xs font-bold text-emerald-700">3. รับรหัส FLH ส่งกลับแชท</p>
-                <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                  คัดลอกใบสรุปรายการ (FLH-XXXXXX) ส่งกลับให้แอดมินในแชทเพื่อยืนยัน
-                </p>
-              </div>
-            </div>
+        <div class="space-y-4">
+          <div>
+            <span class="inline-block rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+              ขั้นตอนการสั่งซื้อและแจ้งโอน
+            </span>
+            <h2 id="bannerTitle" class="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">
+              ทักแชทตกลงรายละเอียดงานออกแบบและตัดต่อก่อนโอนเงินและแนบสลิป
+            </h2>
+            <p id="bannerDesc" class="mt-1 text-sm leading-relaxed text-slate-600">
+              กรุณาพูดคุยตกลงรายละเอียดงานและแพ็กเกจกับแอดมินทาง LINE หรือ Telegram ก่อน จากนั้นจึงเลือกแพ็กเกจ โอนเข้าบัญชีที่กำหนด และแนบสลิปเพื่อรับรหัสออเดอร์ FLH-XXXXXX ส่งกลับในแชท
+            </p>
           </div>
 
-          <!-- LINE & Telegram Buttons + Centered IDs Below Each Button -->
-          <div class="flex w-full flex-col gap-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 p-5 lg:w-80 shrink-0">
-            <div class="text-center">
-              <p class="text-sm font-bold text-slate-900">ช่องทางติดต่อร้านค้า</p>
-              <p class="text-xs text-slate-500">ติดต่อผ่าน LINE หรือ Telegram เท่านั้น</p>
+          <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
+              <p class="text-xs font-bold text-blue-700">1. ทักแชทตกลงรายละเอียด</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                ติดต่อ LINE หรือ Telegram ด้านล่างเพื่อคุยรายละเอียดงานออกแบบและตัดต่อก่อนโอน
+              </p>
             </div>
+            <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
+              <p class="text-xs font-bold text-blue-700">2. เลือกแพ็กเกจ &amp; โอน 2 บัญชี</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                เลือกแพ็กเกจด้านล่าง เลือกบัญชีที่ 1 หรือ 2 และแนบสลิปการโอนเงิน
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-100 bg-slate-50/90 p-3.5">
+              <p class="text-xs font-bold text-emerald-700">3. รับรหัส FLH ส่งกลับแชท</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                คัดลอกใบสรุปรายการ (FLH-XXXXXX) ส่งกลับให้แอดมินในแชทเพื่อยืนยัน
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- LINE Button + Centered ID Below -->
-            <div class="space-y-1.5">
+      <!-- 6 Fixed-Price Design & Video Editing Packages Grid -->
+      <section class="space-y-5">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">แพ็กเกจออกแบบและตัดต่อ (6 รายการ)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">เลือกแพ็กเกจที่ตกลงในแชท เพื่อดูช่องทางโอนเงิน 2 บัญชีและแนบสลิป</p>
+          </div>
+          <span class="self-start sm:self-auto rounded-full border border-slate-200 bg-white/90 px-3.5 py-1 text-xs font-medium text-slate-600">
+            โอน 2 บัญชี • กรุณาแนบสลิป
+          </span>
+        </div>
+
+        <div id="tiersGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Initial HTML cards (synced by renderPriceTiers()) -->
+          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 1</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
+              </div>
+              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ เริ่มต้น</h4>
+              <p class="text-xs leading-relaxed text-slate-500">ปรับแก้รูปภาพ ป้ายแบนเนอร์เบื้องต้น หรือตัดต่อคลิปสั้นพื้นฐานตามตกลงในแชท</p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
+              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
+                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
+                <div class="mt-1 flex items-baseline justify-center gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">1,000</span>
+                  <span class="text-sm font-bold text-slate-600">บาท</span>
+                </div>
+              </div>
+              <button type="button" onclick="openTransferModal(1)"
+                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
+                เลือกรายการ &amp; แนบสลิป
+              </button>
+            </div>
+          </article>
+
+          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 2</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
+              </div>
+              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ ทั่วไป</h4>
+              <p class="text-xs leading-relaxed text-slate-500">ออกแบบโปสเตอร์ โพสต์โซเชียล หรือตัดต่อคลิปคอนเทนต์ทั่วไปพร้อมใส่เพลงและข้อความ</p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
+              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
+                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
+                <div class="mt-1 flex items-baseline justify-center gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">1,500</span>
+                  <span class="text-sm font-bold text-slate-600">บาท</span>
+                </div>
+              </div>
+              <button type="button" onclick="openTransferModal(2)"
+                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
+                เลือกรายการ &amp; แนบสลิป
+              </button>
+            </div>
+          </article>
+
+          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 3</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
+              </div>
+              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ ระดับกลาง</h4>
+              <p class="text-xs leading-relaxed text-slate-500">ออกแบบชุดกราฟิกโปรโมท ริชเมนู หรือตัดต่อวิดีโอพร้อมซับไตเติล ซาวด์และเอฟเฟกต์</p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
+              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
+                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
+                <div class="mt-1 flex items-baseline justify-center gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">2,000</span>
+                  <span class="text-sm font-bold text-slate-600">บาท</span>
+                </div>
+              </div>
+              <button type="button" onclick="openTransferModal(3)"
+                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
+                เลือกรายการ &amp; แนบสลิป
+              </button>
+            </div>
+          </article>
+
+          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 4</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
+              </div>
+              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ มืออาชีพ</h4>
+              <p class="text-xs leading-relaxed text-slate-500">ออกแบบโลโก้/CI แบรนด์ดิ้ง หรือตัดต่อวิดีโอรีวิวและคอนเทนต์ระดับโปรแบบจัดเต็ม</p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
+              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
+                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
+                <div class="mt-1 flex items-baseline justify-center gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">2,500</span>
+                  <span class="text-sm font-bold text-slate-600">บาท</span>
+                </div>
+              </div>
+              <button type="button" onclick="openTransferModal(4)"
+                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
+                เลือกรายการ &amp; แนบสลิป
+              </button>
+            </div>
+          </article>
+
+          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 5</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
+              </div>
+              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ พรีเมียม</h4>
+              <p class="text-xs leading-relaxed text-slate-500">งานโปรเจกต์ดีไซน์ครบวงจร หรือตัดต่อวิดีโอโฆษณา โมชันกราฟิกและพรีเซนเทชัน</p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
+              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
+                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
+                <div class="mt-1 flex items-baseline justify-center gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">3,000</span>
+                  <span class="text-sm font-bold text-slate-600">บาท</span>
+                </div>
+              </div>
+              <button type="button" onclick="openTransferModal(5)"
+                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
+                เลือกรายการ &amp; แนบสลิป
+              </button>
+            </div>
+          </article>
+
+          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 6</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
+              </div>
+              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ เหมาจ่าย / VIP</h4>
+              <p class="text-xs leading-relaxed text-slate-500">งานสั่งทำพิเศษ โปรเจกต์ใหญ่ หรือดูแลออกแบบและตัดต่อรายเดือนตามตกลงในแชท</p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
+              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
+                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
+                <div class="mt-1 flex items-baseline justify-center gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">5,000</span>
+                  <span class="text-sm font-bold text-slate-600">บาท ขึ้นไป</span>
+                </div>
+              </div>
+              <button type="button" onclick="openTransferModal(6)"
+                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
+                เลือกรายการ &amp; แนบสลิป
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Contact Section (ช่องทางติดต่อร้านค้าอยู่ด้านล่างสุดของหน้า) -->
+      <section class="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur-xs">
+        <div class="mx-auto max-w-2xl space-y-5">
+          <div class="text-center">
+            <span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+              ช่องทางติดต่อร้านค้า
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-slate-900 sm:text-xl">ทักแชทสอบถามหรือส่งรหัสออเดอร์ได้ที่นี่</h3>
+            <p class="mt-1 text-xs text-slate-500">ติดต่อแอดมินผ่าน LINE หรือ Telegram เท่านั้น</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <!-- LINE Card -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-4 space-y-2.5">
               <div class="flex items-stretch gap-2">
                 <a id="lineContactBtn" href="https://lin.ee/rWvB7Vt" target="_blank" rel="noopener noreferrer"
                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#06C755] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:brightness-95">
@@ -208,8 +373,8 @@
               </p>
             </div>
 
-            <!-- Telegram Button + Centered ID Below -->
-            <div class="space-y-1.5 border-t border-slate-200/80 pt-3">
+            <!-- Telegram Card -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-4 space-y-2.5">
               <div class="flex items-stretch gap-2">
                 <a id="telegramContactBtn" href="https://web.telegram.org/k/#@citypty" target="_blank" rel="noopener noreferrer"
                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:brightness-95">
@@ -228,172 +393,6 @@
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- 6 Design & Video Editing Package Price Tiers Grid -->
-      <section class="space-y-5">
-        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">แพ็กเกจออกแบบและตัดต่อ &amp; ช่วงราคา (6 รายการ)</h3>
-            <p class="text-xs sm:text-sm text-slate-500">เลือกแพ็กเกจออกแบบและตัดต่อที่ตกลงในแชท เพื่อดูช่องทางโอนเงิน 2 บัญชีและแนบสลิป</p>
-          </div>
-          <span class="self-start sm:self-auto rounded-full border border-slate-200 bg-white/90 px-3.5 py-1 text-xs font-medium text-slate-600">
-            โอน 2 บัญชี • กรุณาแนบสลิป
-          </span>
-        </div>
-
-        <!-- Render initial cards immediately in HTML + sync with JS -->
-        <div id="tiersGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Card 1 -->
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 1</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ — เริ่มต้น</h4>
-              <p class="text-xs leading-relaxed text-slate-500">ปรับแก้รูปภาพ ป้ายแบนเนอร์เบื้องต้น หรือตัดต่อคลิปสั้นพื้นฐานตามตกลงในแชท</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ช่วงราคาแพ็กเกจ (ตามตกลงในแชท)</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-blue-600 tabular-nums">100 - 499</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(1)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 2</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ — ทั่วไป</h4>
-              <p class="text-xs leading-relaxed text-slate-500">ออกแบบโปสเตอร์ โพสต์โซเชียล หรือตัดต่อคลิปคอนเทนต์ทั่วไปพร้อมใส่เพลงและข้อความ</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ช่วงราคาแพ็กเกจ (ตามตกลงในแชท)</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-blue-600 tabular-nums">500 - 1,000</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(2)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 3</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ — ระดับกลาง</h4>
-              <p class="text-xs leading-relaxed text-slate-500">ออกแบบชุดกราฟิกโปรโมท ริชเมนู หรือตัดต่อวิดีโอพร้อมซับไตเติล ซาวด์และเอฟเฟกต์</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ช่วงราคาแพ็กเกจ (ตามตกลงในแชท)</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-blue-600 tabular-nums">1,001 - 2,500</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(3)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 4</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ — มืออาชีพ</h4>
-              <p class="text-xs leading-relaxed text-slate-500">ออกแบบโลโก้/CI แบรนด์ดิ้ง หรือตัดต่อวิดีโอรีวิวและคอนเทนต์ระดับโปรแบบจัดเต็ม</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ช่วงราคาแพ็กเกจ (ตามตกลงในแชท)</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-blue-600 tabular-nums">2,501 - 5,000</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(4)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 5 -->
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 5</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ — พรีเมียม</h4>
-              <p class="text-xs leading-relaxed text-slate-500">งานโปรเจกต์ดีไซน์ครบวงจร หรือตัดต่อวิดีโอโฆษณา โมชันกราฟิกและพรีเซนเทชัน</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ช่วงราคาแพ็กเกจ (ตามตกลงในแชท)</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-blue-600 tabular-nums">5,001 - 19,999</span>
-                  <span class="text-sm font-bold text-slate-600">บาท</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(5)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 6 (20,000+ บาท ขึ้นไป) -->
-          <article class="tier-card flex flex-col justify-between rounded-2xl p-6 shadow-2xs">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">รายการที่ 6</span>
-                <span class="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">ออกแบบและตัดต่อ</span>
-              </div>
-              <h4 class="pt-0.5 text-base font-bold leading-snug text-slate-900">ออกแบบและตัดต่อ — เหมาจ่าย / VIP</h4>
-              <p class="text-xs leading-relaxed text-slate-500">งานสั่งทำพิเศษ โปรเจกต์ใหญ่ หรือดูแลออกแบบและตัดต่อรายเดือนตามตกลงในแชท</p>
-            </div>
-            <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ช่วงราคาแพ็กเกจ (ตามตกลงในแชท)</p>
-                <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-blue-600 tabular-nums">20,000+</span>
-                  <span class="text-sm font-bold text-slate-600">บาท ขึ้นไป</span>
-                </div>
-              </div>
-              <button type="button" onclick="openTransferModal(6)"
-                      class="w-full rounded-xl bg-blue-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700">
-                เลือกรายการ &amp; แนบสลิป
-              </button>
-            </div>
-          </article>
         </div>
       </section>
     </main>
@@ -418,17 +417,17 @@
           ✕
         </button>
 
-        <!-- Step 1: Bank Selection & Slip Form -->
+        <!-- Step 1: Bank Selection & Slip Form (เลือกบัญชี + แนบสลิปเท่านั้น) -->
         <div id="transferFormPanel" class="space-y-5">
           <div class="pr-8">
             <span id="modalTierBadge" class="inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
               รายการที่ 1
             </span>
             <h3 id="modalTierPrice" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-blue-600 tabular-nums">
-              100 - 499 บาท
+              1,000 บาท
             </h3>
             <p class="mt-0.5 text-xs text-slate-500">
-              เลือกบัญชีที่โอนเข้า กรอกข้อมูล และกรุณาแนบสลิปก่อนกดยืนยันรายการ
+              เลือกบัญชีที่โอนเข้า และกรุณาแนบสลิปก่อนกดยืนยันรายการ
             </p>
           </div>
 
@@ -462,7 +461,7 @@
                   <p id="modalBank1Holder" class="truncate text-[11px] text-slate-600">ชื่อบัญชี: ธีรวัฒน์ กงเพชร</p>
                 </div>
 
-                <!-- QR Mode View for Account 1 (Real Scannable QR Frame) -->
+                <!-- QR Mode View for Account 1 -->
                 <div id="modalBank1QrView" class="space-y-2 pt-0.5">
                   <div class="mx-auto w-full max-w-[270px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                     <!-- Dark Navy Header (#112d55) -->
@@ -566,52 +565,20 @@
             </div>
           </div>
 
-          <!-- Transfer & Slip Form -->
-          <form id="transferSlipForm" onsubmit="handleOrderSubmit(event)" class="space-y-3.5">
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <label for="inputBankChoice" class="mb-1 block text-xs font-medium text-slate-700">บัญชีที่โอนเข้า *</label>
-                <select id="inputBankChoice" onchange="selectBankAccount(Number(this.value))"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none">
-                  <option value="1">บัญชีที่ 1 (Thai QR Payment - ธีรวัฒน์ กงเพชร)</option>
-                  <option value="2">บัญชีที่ 2 (ธนาคารเกียรตินาคินภัทร 2065056192)</option>
-                </select>
-              </div>
-              <div>
-                <label for="inputChatChannel" class="mb-1 block text-xs font-medium text-slate-700">ช่องทางที่คุยแชท *</label>
-                <select id="inputChatChannel" required
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none">
-                  <option value="LINE">LINE</option>
-                  <option value="Telegram">Telegram</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <label for="inputChatName" class="mb-1 block text-xs font-medium text-slate-700">ชื่อที่ใช้ในแชท *</label>
-                <input type="text" id="inputChatName" required placeholder="เช่น ชื่อใน LINE หรือ @username"
-                       class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
-              </div>
-              <div>
-                <label for="inputTransferAmount" class="mb-1 block text-xs font-medium text-slate-700">ยอดโอนจริง (บาท) *</label>
-                <input type="number" id="inputTransferAmount" required min="1" step="any"
-                       oninput="validateTransferFormState()" placeholder="กรอกยอดเงินที่โอน"
-                       class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
-                <p id="tierRangeHint" class="mt-1 text-[11px] font-medium text-slate-500">ช่วงราคาที่เลือก: -</p>
-                <p id="amountRangeWarning" class="mt-1 hidden text-xs font-semibold text-red-600"></p>
-              </div>
-            </div>
-
+          <!-- Simplified Transfer & Slip Form (เฉพาะเลือกบัญชี + แนบสลิปเท่านั้น) -->
+          <form id="transferSlipForm" onsubmit="handleOrderSubmit(event)" class="space-y-4">
             <div>
-              <label for="inputOrderNote" class="mb-1 block text-xs font-medium text-slate-700">หมายเหตุ (ไม่บังคับ)</label>
-              <input type="text" id="inputOrderNote" placeholder="เช่น เวลาที่โอน หรือรายละเอียดงานออกแบบและตัดต่อ"
-                     class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
+              <label for="inputBankChoice" class="mb-1.5 block text-xs font-semibold text-slate-700">บัญชีที่โอนเข้า *</label>
+              <select id="inputBankChoice" onchange="selectBankAccount(Number(this.value))"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none">
+                <option value="1">บัญชีที่ 1 (Thai QR Payment - ธีรวัฒน์ กงเพชร)</option>
+                <option value="2">บัญชีที่ 2 (ธนาคารเกียรตินาคินภัทร 2065056192)</option>
+              </select>
             </div>
 
             <!-- Slip Image Upload ("กรุณาแนบสลิป") -->
             <div>
-              <div class="mb-1 flex items-center justify-between">
+              <div class="mb-1.5 flex items-center justify-between">
                 <label class="text-xs font-semibold text-slate-800">
                   กรุณาแนบสลิป <span class="text-red-600">*</span>
                 </label>
@@ -673,16 +640,12 @@
               <span id="receiptTierLabel" class="text-right font-semibold text-slate-800">-</span>
             </div>
             <div class="flex justify-between gap-2">
+              <span class="shrink-0 text-slate-500">ราคาแพ็กเกจ</span>
+              <span id="receiptPriceLabel" class="text-right font-bold text-blue-600">-</span>
+            </div>
+            <div class="flex justify-between gap-2">
               <span class="shrink-0 text-slate-500">บัญชีที่โอน</span>
               <span id="receiptBankInfo" class="text-right font-semibold text-slate-800">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">ยอดโอน</span>
-              <span id="receiptAmountText" class="font-bold text-emerald-600">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">ชื่อในแชท</span>
-              <span id="receiptCustomerText" class="font-semibold text-slate-800">-</span>
             </div>
             <div class="flex justify-between">
               <span class="text-slate-500">เวลา</span>
@@ -773,41 +736,6 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: QR SETUP GUIDE MODAL (วิธีใส่รูป QR จริงสำหรับแอดมิน)          -->
-  <!-- ===================================================================== -->
-  <div id="qrSetupGuideModal" onclick="closeQrSetupGuideModal()"
-       class="fixed inset-0 z-[62] hidden flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-xs">
-    <div onclick="event.stopPropagation()" class="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl animate-fade-up space-y-4">
-      <button type="button" onclick="closeQrSetupGuideModal()"
-              class="absolute top-3.5 right-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">
-        ✕
-      </button>
-      <div class="space-y-1">
-        <span class="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-          คำแนะนำสำหรับแอดมิน
-        </span>
-        <h4 class="text-base font-bold text-slate-900">วิธีอัปโหลดรูป QR Code จริงที่สแกนได้ 100%</h4>
-      </div>
-      <ol class="list-decimal space-y-2 pl-5 text-xs leading-relaxed text-slate-600">
-        <li>แตะที่โลโก้ <strong>FH</strong> มุมซ้ายบนของหน้าเว็บ <strong>5 ครั้งติดกัน</strong> เพื่อเปิดหน้าล็อกอินหลังบ้าน</li>
-        <li>กรอกรหัสผ่าน PIN 10 หลัก (<strong>0834116117</strong>)</li>
-        <li>เลือกแท็บ <strong>"ตั้งค่าร้าน / 2 บัญชี &amp; QR / 6 ช่วงราคา"</strong></li>
-        <li>ในกล่อง <strong>2.1 ตั้งค่าบัญชีที่ 1</strong> กดปุ่มเลือกไฟล์รูปภาพ QR Code จากแอปธนาคารของคุณ (หรือวางลิงก์รูปภาพ) แล้วกด <strong>บันทึกการตั้งค่าทั้งหมด</strong></li>
-      </ol>
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeQrSetupGuideModal()"
-                class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-          ปิดหน้าต่าง
-        </button>
-        <button type="button" onclick="closeQrSetupGuideModal(); closeTransferModal(); openAdminPinModal();"
-                class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700">
-          เปิดหน้าล็อกอินแอดมิน
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
   <!-- SLIP & QR LIGHTBOX MODAL (ขยายดูรูปสลิปหรือขยาย QR เต็มจอ)             -->
   <!-- ===================================================================== -->
   <div id="slipLightboxModal" onclick="closeSlipLightbox()"
@@ -858,7 +786,7 @@
           </div>
           <div>
             <h1 class="text-base font-bold text-slate-900 sm:text-lg">ระบบหลังบ้าน — Freelance &amp; Happy Shop</h1>
-            <p class="text-xs text-slate-500">ตรวจสอบสลิป จัดการออเดอร์ และตั้งค่าบัญชี/QR/ช่วงราคา</p>
+            <p class="text-xs text-slate-500">ตรวจสอบสลิป จัดการออเดอร์ และตั้งค่าบัญชี/QR/แพ็กเกจราคา</p>
           </div>
         </div>
 
@@ -877,7 +805,7 @@
 
     <main class="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
       <!-- Stats Summary -->
-      <section class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <section class="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
           <p class="text-xs text-slate-500">ออเดอร์ทั้งหมด</p>
           <p id="statTotalOrders" class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">0</p>
@@ -890,10 +818,6 @@
           <p class="text-xs text-slate-500">ยืนยันยอดแล้ว</p>
           <p id="statConfirmedOrders" class="mt-1 text-2xl font-bold text-emerald-600 tabular-nums">0</p>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p class="text-xs text-slate-500">ยอดรวมที่ยืนยัน (บาท)</p>
-          <p id="statConfirmedRevenue" class="mt-1 text-2xl font-bold text-blue-600 tabular-nums">0</p>
-        </div>
       </section>
 
       <!-- Admin Tabs -->
@@ -904,11 +828,11 @@
         </button>
         <button type="button" id="tabBtnSettings" onclick="switchAdminTab('settings')"
                 class="rounded-xl bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70">
-          ตั้งค่าร้าน / 2 บัญชี &amp; QR / 6 ช่วงราคา
+          ตั้งค่าร้าน / 2 บัญชี &amp; QR / 6 แพ็กเกจราคา
         </button>
       </div>
 
-      <!-- TAB 1: HORIZONTAL ORDERS TABLE (รายการออเดอร์แบบแนวนอนไม่วุ่นวาย) -->
+      <!-- TAB 1: HORIZONTAL ORDERS TABLE (รายการออเดอร์แบบแนวนอน) -->
       <section id="adminOrdersTab" class="space-y-4">
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div class="flex flex-wrap gap-2">
@@ -920,7 +844,7 @@
                     class="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 border border-slate-200">ยืนยันแล้ว</button>
           </div>
           <input type="text" id="adminSearchInput" oninput="renderAdminOrders()"
-                 placeholder="ค้นหารหัส FLH, ชื่อแชท, ยอดโอน..."
+                 placeholder="ค้นหารหัส FLH, แพ็กเกจ, บัญชีที่โอน..."
                  class="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs focus:border-blue-600 focus:outline-none" />
         </div>
 
@@ -931,9 +855,8 @@
               <thead>
                 <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   <th class="px-4 py-3.5 whitespace-nowrap">รหัสออเดอร์ / เวลา</th>
-                  <th class="px-4 py-3.5 whitespace-nowrap">ลูกค้าในแชท</th>
-                  <th class="px-4 py-3.5 whitespace-nowrap">แพ็กเกจ &amp; บัญชีที่โอน</th>
-                  <th class="px-4 py-3.5 whitespace-nowrap text-right">ยอดโอน</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">แพ็กเกจ &amp; ราคา</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">บัญชีที่โอนเข้า</th>
                   <th class="px-4 py-3.5 whitespace-nowrap text-center">สลิป</th>
                   <th class="px-4 py-3.5 whitespace-nowrap text-center">สถานะ</th>
                   <th class="px-4 py-3.5 whitespace-nowrap text-right">จัดการ</th>
@@ -947,7 +870,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: STORE & PAYMENT SETTINGS (ตั้งค่าร้านและบัญชี) -->
+      <!-- TAB 2: STORE & PAYMENT SETTINGS -->
       <section id="adminSettingsTab" class="hidden space-y-6">
         <form onsubmit="saveShopSettings(event)" class="space-y-6">
           <!-- General & Theme -->
@@ -1099,9 +1022,9 @@
             </div>
           </div>
 
-          <!-- 6 Price Tiers Config -->
+          <!-- 6 Fixed Price Packages Config -->
           <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
-            <h3 class="text-base font-bold text-slate-900">3. ตั้งค่ารายการแพ็กเกจออกแบบและตัดต่อ (6 รายการ)</h3>
+            <h3 class="text-base font-bold text-slate-900">3. ตั้งค่าแพ็กเกจออกแบบและตัดต่อแบบราคาตายตัว (6 รายการ)</h3>
             <div id="cfgTiersContainer" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <!-- Rendered by JS -->
             </div>
@@ -1145,7 +1068,7 @@
   <!-- APPLICATION LOGIC                                                     -->
   <!-- ===================================================================== -->
   <script>
-    const STORAGE_CONFIG_KEY = 'flh_shop_config_v3';
+    const STORAGE_CONFIG_KEY = 'flh_shop_config_v2';
     const STORAGE_ORDERS_KEY = 'flh_shop_orders_v1';
 
     const DEFAULT_CONFIG = {
@@ -1182,56 +1105,50 @@
         {
           id: 1,
           badge: 'รายการที่ 1',
-          title: 'ออกแบบและตัดต่อ — เริ่มต้น',
+          title: 'ออกแบบและตัดต่อ เริ่มต้น',
           desc: 'ปรับแก้รูปภาพ ป้ายแบนเนอร์เบื้องต้น หรือตัดต่อคลิปสั้นพื้นฐานตามตกลงในแชท',
-          min: 100,
-          max: 499,
-          openEnded: false
+          price: 1000,
+          isPlus: false
         },
         {
           id: 2,
           badge: 'รายการที่ 2',
-          title: 'ออกแบบและตัดต่อ — ทั่วไป',
+          title: 'ออกแบบและตัดต่อ ทั่วไป',
           desc: 'ออกแบบโปสเตอร์ โพสต์โซเชียล หรือตัดต่อคลิปคอนเทนต์ทั่วไปพร้อมใส่เพลงและข้อความ',
-          min: 500,
-          max: 1000,
-          openEnded: false
+          price: 1500,
+          isPlus: false
         },
         {
           id: 3,
           badge: 'รายการที่ 3',
-          title: 'ออกแบบและตัดต่อ — ระดับกลาง',
+          title: 'ออกแบบและตัดต่อ ระดับกลาง',
           desc: 'ออกแบบชุดกราฟิกโปรโมท ริชเมนู หรือตัดต่อวิดีโอพร้อมซับไตเติล ซาวด์และเอฟเฟกต์',
-          min: 1001,
-          max: 2500,
-          openEnded: false
+          price: 2000,
+          isPlus: false
         },
         {
           id: 4,
           badge: 'รายการที่ 4',
-          title: 'ออกแบบและตัดต่อ — มืออาชีพ',
+          title: 'ออกแบบและตัดต่อ มืออาชีพ',
           desc: 'ออกแบบโลโก้/CI แบรนด์ดิ้ง หรือตัดต่อวิดีโอรีวิวและคอนเทนต์ระดับโปรแบบจัดเต็ม',
-          min: 2501,
-          max: 5000,
-          openEnded: false
+          price: 2500,
+          isPlus: false
         },
         {
           id: 5,
           badge: 'รายการที่ 5',
-          title: 'ออกแบบและตัดต่อ — พรีเมียม',
+          title: 'ออกแบบและตัดต่อ พรีเมียม',
           desc: 'งานโปรเจกต์ดีไซน์ครบวงจร หรือตัดต่อวิดีโอโฆษณา โมชันกราฟิกและพรีเซนเทชัน',
-          min: 5001,
-          max: 19999,
-          openEnded: false
+          price: 3000,
+          isPlus: false
         },
         {
           id: 6,
           badge: 'รายการที่ 6',
-          title: 'ออกแบบและตัดต่อ — เหมาจ่าย / VIP',
+          title: 'ออกแบบและตัดต่อ เหมาจ่าย / VIP',
           desc: 'งานสั่งทำพิเศษ โปรเจกต์ใหญ่ หรือดูแลออกแบบและตัดต่อรายเดือนตามตกลงในแชท',
-          min: 20000,
-          max: 0,
-          openEnded: true
+          price: 5000,
+          isPlus: true
         }
       ]
     };
@@ -1295,19 +1212,19 @@
     }
 
     function getTierPriceParts(tier) {
-      if (tier && tier.openEnded) {
+      const amount = Number(tier && (tier.price !== undefined ? tier.price : tier.min)) || 0;
+      const isPlus = Boolean(tier && (tier.isPlus || tier.openEnded));
+      if (isPlus) {
         return {
-          main: `${formatNumber(tier.min)}+`,
+          main: formatNumber(amount),
           unit: 'บาท ขึ้นไป',
-          full: `${formatNumber(tier.min)}+ บาท ขึ้นไป`,
-          short: `${formatNumber(tier.min)}+ บ. ขึ้นไป`
+          full: `${formatNumber(amount)} บาท ขึ้นไป`
         };
       }
       return {
-        main: `${formatNumber(tier.min)} - ${formatNumber(tier.max)}`,
+        main: formatNumber(amount),
         unit: 'บาท',
-        full: `${formatNumber(tier.min)} - ${formatNumber(tier.max)} บาท`,
-        short: `${formatNumber(tier.min)}-${formatNumber(tier.max)} บ.`
+        full: `${formatNumber(amount)} บาท`
       };
     }
 
@@ -1392,11 +1309,11 @@
             </div>
 
             <div class="mt-6 border-t border-slate-100 pt-4 space-y-3.5">
-              <!-- กล่องแสดงราคาตรงกลางขนาดใหญ่และเด่นชัดอยู่เหนือปุ่มกดเสมอ -->
+              <!-- กล่องแสดงราคาตายตัวตรงกลางขนาดใหญ่เหนือปุ่มกดเสมอ -->
               <div class="rounded-xl border border-blue-100/80 bg-gradient-to-b from-blue-50/70 to-slate-50/90 px-4 py-4 text-center">
-                <p class="text-[11px] font-medium text-slate-500">ช่วงราคาแพ็กเกจ (ตามตกลงในแชท)</p>
+                <p class="text-[11px] font-medium text-slate-500">ราคาแพ็กเกจ</p>
                 <div class="mt-1 flex items-baseline justify-center gap-1.5">
-                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-blue-600 tabular-nums">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-blue-600 tabular-nums">
                     ${priceParts.main}
                   </span>
                   <span class="text-sm font-bold text-slate-600">${priceParts.unit}</span>
@@ -1423,7 +1340,7 @@
     }
 
     // =========================================================================
-    // TRANSFER MODAL & REAL QR DISPLAY
+    // TRANSFER MODAL & SLIP UPLOAD (เฉพาะเลือกบัญชี + แนบสลิปเท่านั้น)
     // =========================================================================
     function openTransferModal(tierId) {
       activeTier = shopConfig.tiers.find((t) => t.id === tierId) || shopConfig.tiers[0];
@@ -1432,14 +1349,12 @@
       const priceParts = getTierPriceParts(activeTier);
       document.getElementById('modalTierBadge').textContent = `${activeTier.badge} • ${activeTier.title}`;
       document.getElementById('modalTierPrice').textContent = priceParts.full;
-      document.getElementById('tierRangeHint').textContent = `ช่วงราคาที่เลือก: ${priceParts.full}`;
 
       document.getElementById('transferSlipForm').reset();
       document.getElementById('slipPlaceholder').classList.remove('hidden');
       document.getElementById('slipPreviewBox').classList.add('hidden');
       document.getElementById('slipUploadStatus').textContent = 'ยังไม่ได้แนบรูปสลิป';
       document.getElementById('slipUploadStatus').className = 'text-xs text-slate-400';
-      document.getElementById('amountRangeWarning').classList.add('hidden');
 
       renderModalBankCards();
       selectBankAccount(1);
@@ -1571,36 +1486,11 @@
       reader.readAsDataURL(file);
     }
 
-    function isAmountValidForTier(amount, tier) {
-      if (!tier) return false;
-      if (tier.openEnded) {
-        return amount >= tier.min;
-      }
-      return amount >= tier.min && amount <= tier.max;
-    }
-
     function validateTransferFormState() {
-      const amountVal = Number(document.getElementById('inputTransferAmount').value);
-      const warnEl = document.getElementById('amountRangeWarning');
       const submitBtn = document.getElementById('submitSlipBtn');
-
-      let rangeValid = true;
-      if (activeTier && amountVal > 0 && !isAmountValidForTier(amountVal, activeTier)) {
-        warnEl.textContent = activeTier.openEnded
-          ? `แพ็กเกจนี้ต้องมียอดโอนตั้งแต่ ${formatNumber(activeTier.min)} บาทขึ้นไป`
-          : `ยอดโอนต้องอยู่ในช่วง ${formatNumber(activeTier.min)} - ${formatNumber(activeTier.max)} บาท`;
-        warnEl.classList.remove('hidden');
-        rangeValid = false;
-      } else {
-        warnEl.classList.add('hidden');
-      }
-
       if (!currentSlipDataUrl) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'กรุณาแนบสลิปก่อนยืนยันรายการ';
-      } else if (!rangeValid) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'ยอดโอนไม่อยู่ในช่วงราคาที่เลือก';
       } else {
         submitBtn.disabled = false;
         submitBtn.textContent = 'ยืนยันการแจ้งโอนและรับรหัส FLH';
@@ -1623,12 +1513,6 @@
         return;
       }
 
-      const amount = Number(document.getElementById('inputTransferAmount').value);
-      if (!isAmountValidForTier(amount, activeTier)) {
-        showToast('กรุณากรอกยอดโอนให้ตรงกับช่วงราคาที่เลือก');
-        return;
-      }
-
       const bankObj = shopConfig.banks[selectedBankNum];
       const bankSummary = bankObj.mode === 'qr'
         ? `บัญชีที่ ${selectedBankNum} (${bankObj.qrLabel || 'QR Code'} - ${bankObj.qrSub || bankObj.holder})`
@@ -1641,13 +1525,10 @@
       const priceParts = getTierPriceParts(activeTier);
       const order = {
         id: generateFlhOrderId(),
-        tierTitle: `${activeTier.badge}: ${activeTier.title} (${priceParts.short})`,
+        tierTitle: `${activeTier.badge}: ${activeTier.title}`,
+        priceLabel: priceParts.full,
         bankNum: selectedBankNum,
         bankSummary,
-        channel: document.getElementById('inputChatChannel').value,
-        chatName: document.getElementById('inputChatName').value.trim(),
-        amount,
-        note: document.getElementById('inputOrderNote').value.trim(),
         slipImage: currentSlipDataUrl,
         status: 'pending',
         createdAt: nowStr
@@ -1659,9 +1540,8 @@
       // Populate Receipt
       document.getElementById('receiptOrderId').textContent = order.id;
       document.getElementById('receiptTierLabel').textContent = order.tierTitle;
+      document.getElementById('receiptPriceLabel').textContent = order.priceLabel;
       document.getElementById('receiptBankInfo').textContent = order.bankSummary;
-      document.getElementById('receiptAmountText').textContent = `${formatNumber(order.amount)} บาท`;
-      document.getElementById('receiptCustomerText').textContent = `${order.chatName} (${order.channel})`;
       document.getElementById('receiptTimeText').textContent = order.createdAt;
       document.getElementById('receiptSlipThumb').src = order.slipImage;
 
@@ -1669,12 +1549,10 @@
         `✅ แจ้งโอนเงินเรียบร้อย (${shopConfig.shopName})`,
         `รหัสออเดอร์: ${order.id}`,
         `แพ็กเกจ: ${order.tierTitle}`,
+        `ราคาแพ็กเกจ: ${order.priceLabel}`,
         `ช่องทางโอน: ${order.bankSummary}`,
-        `ยอดโอน: ${formatNumber(order.amount)} บาท`,
-        `ชื่อในแชท: ${order.chatName} (${order.channel})`,
-        order.note ? `หมายเหตุ: ${order.note}` : null,
         `เวลาแจ้งโอน: ${order.createdAt}`
-      ].filter(Boolean).join('\n');
+      ].join('\n');
 
       document.getElementById('transferFormPanel').classList.add('hidden');
       document.getElementById('receiptSummaryPanel').classList.remove('hidden');
@@ -1768,7 +1646,7 @@
     }
 
     // =========================================================================
-    // CUSTOM CONFIRM DIALOG (แทน confirm() เพื่อความปลอดภัยใน iframe)
+    // CUSTOM CONFIRM DIALOG (แทน confirm() ของเบราว์เซอร์)
     // =========================================================================
     function openCustomConfirm(title, message, proceedLabel, onConfirm) {
       document.getElementById('customConfirmTitle').textContent = title;
@@ -1807,20 +1685,19 @@
       const total = ordersList.length;
       const pending = ordersList.filter((o) => o.status === 'pending').length;
       const confirmedOrders = ordersList.filter((o) => o.status === 'confirmed');
-      const revenue = confirmedOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
 
       document.getElementById('statTotalOrders').textContent = formatNumber(total);
       document.getElementById('statPendingOrders').textContent = formatNumber(pending);
       document.getElementById('statConfirmedOrders').textContent = formatNumber(confirmedOrders.length);
-      document.getElementById('statConfirmedRevenue').textContent = formatNumber(revenue);
 
       const q = (document.getElementById('adminSearchInput').value || '').toLowerCase();
       const filtered = ordersList.filter((o) => {
         const matchFilter = currentOrderFilter === 'all' || o.status === currentOrderFilter;
         const matchSearch = !q ||
-          o.id.toLowerCase().includes(q) ||
-          o.chatName.toLowerCase().includes(q) ||
-          String(o.amount).includes(q);
+          (o.id && o.id.toLowerCase().includes(q)) ||
+          (o.tierTitle && o.tierTitle.toLowerCase().includes(q)) ||
+          (o.priceLabel && o.priceLabel.toLowerCase().includes(q)) ||
+          (o.bankSummary && o.bankSummary.toLowerCase().includes(q));
         return matchFilter && matchSearch;
       });
 
@@ -1828,7 +1705,7 @@
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="px-4 py-10 text-center text-xs sm:text-sm text-slate-400">
+            <td colspan="6" class="px-4 py-10 text-center text-xs sm:text-sm text-slate-400">
               ยังไม่มีรายการแจ้งโอนในหมวดนี้
             </td>
           </tr>`;
@@ -1843,24 +1720,15 @@
             <p class="text-[11px] text-slate-400">${escapeHtml(o.createdAt)}</p>
           </td>
 
-          <!-- ลูกค้าในแชท -->
+          <!-- แพ็กเกจ & ราคาตายตัว -->
           <td class="px-4 py-3 align-middle whitespace-nowrap">
-            <p class="font-semibold text-slate-800">${escapeHtml(o.chatName)}</p>
-            <span class="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
-              ${escapeHtml(o.channel)}
-            </span>
+            <p class="font-medium text-slate-800">${escapeHtml(o.tierTitle)}</p>
+            ${o.priceLabel ? `<p class="text-xs font-bold text-blue-600">${escapeHtml(o.priceLabel)}</p>` : ''}
           </td>
 
-          <!-- รายการ & บัญชี -->
-          <td class="px-4 py-3 align-middle">
-            <p class="font-medium text-slate-800 whitespace-nowrap">${escapeHtml(o.tierTitle)}</p>
-            <p class="text-[11px] text-slate-500 whitespace-nowrap">${escapeHtml(o.bankSummary)}</p>
-            ${o.note ? `<p class="text-[11px] text-slate-400 truncate max-w-[240px]" title="${escapeHtml(o.note)}">หมายเหตุ: ${escapeHtml(o.note)}</p>` : ''}
-          </td>
-
-          <!-- ยอดโอน -->
-          <td class="px-4 py-3 align-middle text-right whitespace-nowrap">
-            <span class="text-sm font-bold text-emerald-600 tabular-nums">${formatNumber(o.amount)} ฿</span>
+          <!-- บัญชีที่โอนเข้า -->
+          <td class="px-4 py-3 align-middle whitespace-nowrap">
+            <p class="text-xs text-slate-600">${escapeHtml(o.bankSummary)}</p>
           </td>
 
           <!-- รูปสลิป -->
@@ -1909,7 +1777,7 @@
     function openSlipLightbox(orderId) {
       const order = ordersList.find((o) => o.id === orderId);
       if (!order) return;
-      document.getElementById('lightboxTitle').textContent = `สลิปโอนเงิน — ${order.id} (${formatNumber(order.amount)} ฿)`;
+      document.getElementById('lightboxTitle').textContent = `สลิปโอนเงิน — ${order.id}`;
       const imgEl = document.getElementById('lightboxSlipImg');
       imgEl.classList.remove('hidden');
       imgEl.src = order.slipImage;
@@ -1947,14 +1815,6 @@
     // =========================================================================
     // ADMIN SETTINGS FORM, REAL QR UPLOAD/URL & FACTORY RESET
     // =========================================================================
-    function toggleTierOpenEndedInput(index) {
-      const isChecked = document.getElementById(`cfgTierOpenEnded_${index}`).checked;
-      const maxInput = document.getElementById(`cfgTierMax_${index}`);
-      maxInput.disabled = isChecked;
-      maxInput.classList.toggle('bg-slate-100', isChecked);
-      maxInput.classList.toggle('text-slate-400', isChecked);
-    }
-
     function populateSettingsForm() {
       document.getElementById('cfgShopName').value = shopConfig.shopName;
       document.getElementById('cfgBgTheme').value = shopConfig.bgTheme || 'default';
@@ -1994,36 +1854,31 @@
       });
 
       const tiersContainer = document.getElementById('cfgTiersContainer');
-      tiersContainer.innerHTML = shopConfig.tiers.map((t, i) => `
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-bold text-blue-700">${escapeHtml(t.badge)}</p>
-            <label class="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-slate-600">
-              <input type="checkbox" id="cfgTierOpenEnded_${i}" ${t.openEnded ? 'checked' : ''}
-                     onchange="toggleTierOpenEndedInput(${i})" class="rounded border-slate-300 text-blue-600" />
-              <span>ไม่จำกัดสูงสุด (+ ขึ้นไป)</span>
-            </label>
-          </div>
-          <input type="text" id="cfgTierTitle_${i}" value="${escapeHtml(t.title)}" placeholder="ชื่อแพ็กเกจ"
-                 class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
-          <input type="text" id="cfgTierDesc_${i}" value="${escapeHtml(t.desc)}" placeholder="คำอธิบายสั้นๆ"
-                 class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[10px] text-slate-500">ขั้นต่ำ (บาท)</label>
-              <input type="number" id="cfgTierMin_${i}" value="${t.min}" min="1"
-                     class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+      tiersContainer.innerHTML = shopConfig.tiers.map((t, i) => {
+        const currentPrice = Number(t.price !== undefined ? t.price : t.min) || 1000;
+        const isPlusChecked = Boolean(t.isPlus || t.openEnded);
+        return `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-blue-700">${escapeHtml(t.badge)}</p>
+              <label class="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-slate-600">
+                <input type="checkbox" id="cfgTierIsPlus_${i}" ${isPlusChecked ? 'checked' : ''}
+                       class="rounded border-slate-300 text-blue-600" />
+                <span>ขึ้นไป (+)</span>
+              </label>
             </div>
+            <input type="text" id="cfgTierTitle_${i}" value="${escapeHtml(t.title)}" placeholder="ชื่อแพ็กเกจ"
+                   class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+            <input type="text" id="cfgTierDesc_${i}" value="${escapeHtml(t.desc)}" placeholder="คำอธิบายสั้นๆ"
+                   class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
             <div>
-              <label class="text-[10px] text-slate-500">สูงสุด (บาท)</label>
-              <input type="number" id="cfgTierMax_${i}" value="${t.max || ''}" min="0" placeholder="ไม่จำกัด"
-                     class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+              <label class="text-[10px] font-medium text-slate-500">ราคาแพ็กเกจ (บาท)</label>
+              <input type="number" id="cfgTierPrice_${i}" value="${currentPrice}" min="1" required
+                     class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-blue-600" />
             </div>
           </div>
-        </div>
-      `).join('');
-
-      shopConfig.tiers.forEach((_, i) => toggleTierOpenEndedInput(i));
+        `;
+      }).join('');
     }
 
     function toggleBankModeFields(num) {
@@ -2122,14 +1977,13 @@
       });
 
       shopConfig.tiers = shopConfig.tiers.map((t, i) => {
-        const openEnded = document.getElementById(`cfgTierOpenEnded_${i}`).checked;
+        const isPlus = document.getElementById(`cfgTierIsPlus_${i}`).checked;
         return {
           ...t,
           title: document.getElementById(`cfgTierTitle_${i}`).value.trim(),
           desc: document.getElementById(`cfgTierDesc_${i}`).value.trim(),
-          min: Number(document.getElementById(`cfgTierMin_${i}`).value) || t.min,
-          max: openEnded ? 0 : (Number(document.getElementById(`cfgTierMax_${i}`).value) || t.max),
-          openEnded
+          price: Number(document.getElementById(`cfgTierPrice_${i}`).value) || t.price || 1000,
+          isPlus
         };
       });
 
