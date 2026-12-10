@@ -552,134 +552,7 @@
     });
   }
 })();</script>
-<script data-bard-client-injected="true">(function() {
-  if (typeof document === 'undefined' || typeof window === 'undefined') {
-    return;
-  }
-  var isUpdatingSelection = false;
-  var lastSelectionText = '';
-
-  function buildFullTextWithTags(selection, fallbackText) {
-    if (!selection || !selection.rangeCount || !document.body) {
-      return '<selection-tag>' + fallbackText + '</selection-tag>';
-    }
-    var originalRange = selection.getRangeAt(0).cloneRange();
-    var isBackward =
-      Boolean(selection.anchorNode) &&
-      (selection.anchorNode !== originalRange.startContainer ||
-        selection.anchorOffset !== originalRange.startOffset);
-    var startTag = document.createTextNode('<selection-tag>');
-    var endTag = document.createTextNode('</selection-tag>');
-    isUpdatingSelection = true;
-    var result = '<selection-tag>' + fallbackText + '</selection-tag>';
-    try {
-      var range = selection.getRangeAt(0);
-      var endRange = range.cloneRange();
-      endRange.collapse(false);
-      endRange.insertNode(endTag);
-      var startRange = range.cloneRange();
-      startRange.collapse(true);
-      startRange.insertNode(startTag);
-      var bodyText = document.body.innerText || document.body.textContent || '';
-      if (bodyText) {
-        result = bodyText;
-      }
-    } catch (err) {
-      result = '<selection-tag>' + fallbackText + '</selection-tag>';
-    }
-    if (startTag.parentNode) {
-      startTag.parentNode.removeChild(startTag);
-    }
-    if (endTag.parentNode) {
-      endTag.parentNode.removeChild(endTag);
-    }
-    try {
-      selection.removeAllRanges();
-      if (isBackward && typeof selection.setBaseAndExtent === 'function') {
-        selection.setBaseAndExtent(
-          originalRange.endContainer,
-          originalRange.endOffset,
-          originalRange.startContainer,
-          originalRange.startOffset
-        );
-      } else {
-        selection.addRange(originalRange);
-      }
-    } catch (err) {}
-    isUpdatingSelection = false;
-    return result;
-  }
-
-  function reportSelection() {
-    if (isUpdatingSelection) {
-      return;
-    }
-    var selection = typeof window.getSelection === 'function' ? window.getSelection() : null;
-    var text = selection ? String(selection.toString()).trim() : '';
-    if (!text || !selection || selection.isCollapsed) {
-      if (lastSelectionText) {
-        lastSelectionText = '';
-        window.parent.postMessage({ type: 'bard-code-preview-selection-cleared' }, '*');
-      }
-      return;
-    }
-    if (text === lastSelectionText) {
-      return;
-    }
-    lastSelectionText = text;
-    var truncated = text.slice(0, 2000);
-    var fullTextWithTags = buildFullTextWithTags(selection, truncated);
-    window.parent.postMessage(
-      {
-        type: 'bard-code-preview-selection',
-        text: truncated,
-        fullTextWithTags: fullTextWithTags
-      },
-      '*'
-    );
-  }
-
-  document.addEventListener('mouseup', function() {
-    setTimeout(reportSelection, 0);
-  });
-  document.addEventListener('keyup', function(e) {
-    if (e.key === 'Escape') {
-      if (typeof window.getSelection === 'function') {
-        var sel = window.getSelection();
-        if (sel && sel.rangeCount > 0) {
-          sel.removeAllRanges();
-        }
-      }
-      if (lastSelectionText) {
-        lastSelectionText = '';
-        window.parent.postMessage({ type: 'bard-code-preview-selection-cleared' }, '*');
-      }
-      return;
-    }
-    reportSelection();
-  });
-  document.addEventListener('selectionchange', function() {
-    if (isUpdatingSelection) {
-      return;
-    }
-    var selection = typeof window.getSelection === 'function' ? window.getSelection() : null;
-    if (lastSelectionText && (!selection || selection.isCollapsed || !String(selection.toString()).trim())) {
-      reportSelection();
-    }
-  });
-  window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'bard-code-preview-clear-selection') {
-      lastSelectionText = '';
-      if (typeof window.getSelection === 'function') {
-        var sel = window.getSelection();
-        if (sel) {
-          sel.removeAllRanges();
-        }
-      }
-    }
-  });
-})();</script>
-<script data-bard-client-injected="true">(function() {
+<script data-bard-client-injected="true" data-gemini-inline-edit="true">(function() {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
     return;
   }
@@ -865,7 +738,7 @@
       animation: spinRefresh 0.65s ease-in-out;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.-ml-3{margin-left:-0.75rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-2\.5{margin-top:0.625rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.max-h-44{max-height:11rem}.max-h-48{max-height:12rem}.max-h-60{max-height:15rem}.max-h-\[70vh\]{max-height:70vh}.max-h-\[75vh\]{max-height:75vh}.min-h-screen{min-height:100vh}.min-h-\[3\.75rem\]{min-height:3.75rem}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-36{width:9rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-auto{width:auto}.w-full{width:100%}.min-w-\[820px\]{min-width:820px}.min-w-\[880px\]{min-width:880px}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-200\/80{border-color:rgb(167 243 208 / 0.8)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-200\/80{border-color:rgb(254 205 211 / 0.8)}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\/80{border-color:rgb(186 230 253 / 0.8)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-transparent{border-color:transparent}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/30{background-color:rgb(239 246 255 / 0.3)}.bg-blue-50\/40{background-color:rgb(239 246 255 / 0.4)}.bg-blue-50\/70{background-color:rgb(239 246 255 / 0.7)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-50\/50{background-color:rgb(240 249 255 / 0.5)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/50{background-color:rgb(248 250 252 / 0.5)}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-slate-50\/60{background-color:rgb(248 250 252 / 0.6)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-blue-200{--tw-shadow-color:#bfdbfe;--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-200{--tw-shadow-color:#a7f3d0;--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-200{--tw-shadow-color:#fecdd3;--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.selection\:bg-blue-100 *::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900 *::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.selection\:bg-blue-100::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-blue-100:hover{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-50\/80:hover{background-color:rgb(239 246 255 / 0.8)}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200\/70:hover{background-color:rgb(226 232 240 / 0.7)}.hover\:bg-slate-200\/80:hover{background-color:rgb(226 232 240 / 0.8)}.hover\:text-emerald-600:hover{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.hover\:text-sky-600:hover{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:shadow-sm:hover{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-blue-100\/70:hover{--tw-shadow-color:rgb(219 234 254 / 0.7);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-rose-400:focus{--tw-border-opacity:1;border-color:rgb(251 113 133 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(96 165 250 / var(--tw-ring-opacity, 1))}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-rose-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 113 133 / var(--tw-ring-opacity, 1))}.active\:translate-y-0:active{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:-rotate-3{--tw-rotate:-3deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.group:hover .group-hover\:shadow-blue-300\/60{--tw-shadow-color:rgb(147 197 253 / 0.6);--tw-shadow:var(--tw-shadow-colored)}.group:hover .group-hover\:ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.group:hover .group-hover\:ring-blue-100{--tw-ring-opacity:1;--tw-ring-color:rgb(219 234 254 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-center{align-self:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-\[13px\]{font-size:13px}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:text-\[26px\]{font-size:26px}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[10050\]{z-index:10050}.z-\[10099\]{z-index:10099}.z-\[9000\]{z-index:9000}.z-\[9990\]{z-index:9990}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.-ml-3{margin-left:-0.75rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-2\.5{margin-top:0.625rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.max-h-44{max-height:11rem}.max-h-48{max-height:12rem}.max-h-60{max-height:15rem}.max-h-\[70vh\]{max-height:70vh}.max-h-\[75vh\]{max-height:75vh}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.min-h-\[3\.75rem\]{min-height:3.75rem}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-36{width:9rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-auto{width:auto}.w-full{width:100%}.min-w-\[820px\]{min-width:820px}.min-w-\[880px\]{min-width:880px}.min-w-\[960px\]{min-width:960px}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.max-w-\[220px\]{max-width:220px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-200\/80{border-color:rgb(167 243 208 / 0.8)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-200\/80{border-color:rgb(254 205 211 / 0.8)}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\/80{border-color:rgb(186 230 253 / 0.8)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-transparent{border-color:transparent}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/30{background-color:rgb(239 246 255 / 0.3)}.bg-blue-50\/40{background-color:rgb(239 246 255 / 0.4)}.bg-blue-50\/70{background-color:rgb(239 246 255 / 0.7)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-50\/50{background-color:rgb(240 249 255 / 0.5)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/50{background-color:rgb(248 250 252 / 0.5)}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-slate-50\/60{background-color:rgb(248 250 252 / 0.6)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-50{--tw-gradient-from:#eff6ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 246 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-slate-50{--tw-gradient-to:#f8fafc var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.5em\]{letter-spacing:0.5em}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-blue-200{--tw-shadow-color:#bfdbfe;--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-200{--tw-shadow-color:#a7f3d0;--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-200{--tw-shadow-color:#fecdd3;--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.selection\:bg-blue-100 *::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900 *::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.selection\:bg-blue-100::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-blue-100:hover{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-50\/70:hover{background-color:rgb(239 246 255 / 0.7)}.hover\:bg-blue-50\/80:hover{background-color:rgb(239 246 255 / 0.8)}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200\/70:hover{background-color:rgb(226 232 240 / 0.7)}.hover\:bg-slate-200\/80:hover{background-color:rgb(226 232 240 / 0.8)}.hover\:bg-blue-50\/30:hover{background-color:rgb(239 246 255 / 0.3)}.hover\:text-emerald-600:hover{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.hover\:text-sky-600:hover{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:shadow-sm:hover{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-blue-100\/60:hover{--tw-shadow-color:rgb(219 234 254 / 0.6);--tw-shadow:var(--tw-shadow-colored)}.hover\:shadow-blue-100\/70:hover{--tw-shadow-color:rgb(219 234 254 / 0.7);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-rose-400:focus{--tw-border-opacity:1;border-color:rgb(251 113 133 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(96 165 250 / var(--tw-ring-opacity, 1))}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-rose-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 113 133 / var(--tw-ring-opacity, 1))}.active\:translate-y-0:active{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:-rotate-3{--tw-rotate:-3deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-125{--tw-scale-x:1.25;--tw-scale-y:1.25;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.group:hover .group-hover\:shadow-blue-300\/60{--tw-shadow-color:rgb(147 197 253 / 0.6);--tw-shadow:var(--tw-shadow-colored)}.group:hover .group-hover\:ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.group:hover .group-hover\:ring-blue-100{--tw-ring-opacity:1;--tw-ring-color:rgb(219 234 254 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-center{align-self:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-\[13px\]{font-size:13px}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:text-\[26px\]{font-size:26px}}</style></head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-blue-100 selection:text-blue-900">
 
   <!-- ==================== EMBEDDED PERMANENT CONFIG ==================== -->
@@ -912,7 +785,7 @@
       "id": 4,
       "badge": "ออกแบบและตัดต่อ",
       "title": "ออกแบบและตัดต่อ พรีเมียม",
-      "price": 4500,
+      "price": 4000,
       "desc": "งานคุณภาพระดับ High-End เน้นดีไซน์เฉพาะตัวและงานตัดต่อขั้นสูง ใส่ลูกเล่นวิชวลเอฟเฟกต์ คัลเลอร์เกรดดิ้ง (Color Grading) ปรับโทนสีและเสียงระดับโปรดักชัน เพื่อสร้างภาพลักษณ์ที่ดูน่าเชื่อถือและแตกต่างให้แบรนด์",
       "isCustom": false
     },
@@ -920,7 +793,7 @@
       "id": 5,
       "badge": "ออกแบบและตัดต่อ",
       "title": "แพ็กเกจเหมางานรายชุด",
-      "price": 3000,
+      "price": 4500,
       "desc": "คุ้มค่าสำหรับลูกค้าที่มีปริมาณงานต่อเนื่องหรือต้องการสั่งทำเป็นเซต (เช่น เซตภาพโฆษณาหลายขนาด หรือคลิปสั้นลงโซเชียลรายสัปดาห์/รายเดือน) คุมโทนดีไซน์และสไตล์การตัดต่อให้เป็นไปในทิศทางเดียวกันทั้งชุด",
       "isCustom": false
     },
@@ -1042,7 +915,7 @@
         </div>
 
         <!-- 2-Column Package Grid (6 Packages) -->
-        <div id="client-packages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 1</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ออกแบบและตัดต่อ เริ่มต้น</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">เหมาะสำหรับงานด่วนหรืองานชิ้นเดียวที่ต้องการความคมชัดระดับมืออาชีพ เช่น ป้ายแบนเนอร์โฆษณา ภาพโปรโมตสินค้า รีทัชปรับแสงสี หรือตัดต่อคลิปสั้นความยาวไม่เกิน 1 นาที พร้อมใส่ข้อความและซาวด์เอฟเฟกต์พื้นฐาน</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">1,800</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(1)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 2</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ออกแบบและตัดต่อ ทั่วไป</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">ยกระดับงานกราฟิกและวิดีโอให้โดดเด่นสะดุดตายิ่งขึ้น รองรับการจัดวางเลย์เอาต์ภาพโฆษณาชุดย่อย ภาพปกคอนเทนต์ หรือตัดต่อคลิปวิดีโอคอนเทนต์ทั่วไป (1–3 นาที) พร้อมซับไตเติล กราฟิกประกอบ และปรับจังหวะการตัดต่อให้ลื่นไหล</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">2,500</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(2)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 3</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ออกแบบและตัดต่อ มาตรฐาน</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">ครอบคลุมงานออกแบบและตัดต่อเชิงลึกที่มีรายละเอียดซับซ้อน เช่น อาร์ตเวิร์กแคมเปญการตลาด อินโฟกราฟิก หรือตัดต่อวิดีโอรีวิว/พรีเซนเทชันที่ต้องการคัดเลือกฟุตเทจ ใส่โมชันกราฟิก ทรานซิชัน และมิกซ์เสียงอย่างพิถีพิถัน</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">3,500</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(3)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 4</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ออกแบบและตัดต่อ พรีเมียม</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">งานคุณภาพระดับ High-End เน้นดีไซน์เฉพาะตัวและงานตัดต่อขั้นสูง ใส่ลูกเล่นวิชวลเอฟเฟกต์ คัลเลอร์เกรดดิ้ง (Color Grading) ปรับโทนสีและเสียงระดับโปรดักชัน เพื่อสร้างภาพลักษณ์ที่ดูน่าเชื่อถือและแตกต่างให้แบรนด์</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">4,500</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(4)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 5</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">แพ็กเกจเหมางานรายชุด</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">คุ้มค่าสำหรับลูกค้าที่มีปริมาณงานต่อเนื่องหรือต้องการสั่งทำเป็นเซต (เช่น เซตภาพโฆษณาหลายขนาด หรือคลิปสั้นลงโซเชียลรายสัปดาห์/รายเดือน) คุมโทนดีไซน์และสไตล์การตัดต่อให้เป็นไปในทิศทางเดียวกันทั้งชุด</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">3,000</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(5)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 6</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">แพ็กเกจกำหนดราคาตามตกลง</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">บริการออกแบบและตัดต่อโปรเจกต์ขนาดใหญ่หรืองานสั่งทำพิเศษตามขอบเขตที่ตกลงร่วมกันในแชท (เช่น วิดีโอโปรโมตองค์กร งานกราฟิกครบวงจร หรืองานเร่งด่วนพิเศษ) ลูกค้าสามารถระบุยอดโอนตามที่ตกลงไว้ได้ตั้งแต่ 5,000 บาทขึ้นไป</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-xl sm:text-2xl font-extrabold text-blue-600 tracking-tight">เริ่มต้น 5,000</span><span class="text-xs sm:text-sm font-bold text-slate-800">บาท เป็นต้นไป</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(6)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div></div>
+        <div id="client-packages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 1</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ออกแบบและตัดต่อ เริ่มต้น</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">เหมาะสำหรับงานด่วนหรืองานชิ้นเดียวที่ต้องการความคมชัดระดับมืออาชีพ เช่น ป้ายแบนเนอร์โฆษณา ภาพโปรโมตสินค้า รีทัชปรับแสงสี หรือตัดต่อคลิปสั้นความยาวไม่เกิน 1 นาที พร้อมใส่ข้อความและซาวด์เอฟเฟกต์พื้นฐาน</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">1,800</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(1)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 2</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ออกแบบและตัดต่อ ทั่วไป</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">ยกระดับงานกราฟิกและวิดีโอให้โดดเด่นสะดุดตายิ่งขึ้น รองรับการจัดวางเลย์เอาต์ภาพโฆษณาชุดย่อย ภาพปกคอนเทนต์ หรือตัดต่อคลิปวิดีโอคอนเทนต์ทั่วไป (1–3 นาที) พร้อมซับไตเติล กราฟิกประกอบ และปรับจังหวะการตัดต่อให้ลื่นไหล</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">2,500</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(2)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 3</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ออกแบบและตัดต่อ มาตรฐาน</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">ครอบคลุมงานออกแบบและตัดต่อเชิงลึกที่มีรายละเอียดซับซ้อน เช่น อาร์ตเวิร์กแคมเปญการตลาด อินโฟกราฟิก หรือตัดต่อวิดีโอรีวิว/พรีเซนเทชันที่ต้องการคัดเลือกฟุตเทจ ใส่โมชันกราฟิก ทรานซิชัน และมิกซ์เสียงอย่างพิถีพิถัน</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">3,500</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(3)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 4</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ออกแบบและตัดต่อ พรีเมียม</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">งานคุณภาพระดับ High-End เน้นดีไซน์เฉพาะตัวและงานตัดต่อขั้นสูง ใส่ลูกเล่นวิชวลเอฟเฟกต์ คัลเลอร์เกรดดิ้ง (Color Grading) ปรับโทนสีและเสียงระดับโปรดักชัน เพื่อสร้างภาพลักษณ์ที่ดูน่าเชื่อถือและแตกต่างให้แบรนด์</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">4,000</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(4)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 5</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">แพ็กเกจเหมางานรายชุด</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">คุ้มค่าสำหรับลูกค้าที่มีปริมาณงานต่อเนื่องหรือต้องการสั่งทำเป็นเซต (เช่น เซตภาพโฆษณาหลายขนาด หรือคลิปสั้นลงโซเชียลรายสัปดาห์/รายเดือน) คุมโทนดีไซน์และสไตล์การตัดต่อให้เป็นไปในทิศทางเดียวกันทั้งชุด</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-2xl sm:text-3xl font-extrabold text-blue-600 tracking-tight">4,500</span><span class="text-sm sm:text-base font-bold text-slate-800">บาท</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(5)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div><div class="soft-card rounded-3xl p-6 flex flex-col justify-between hover:border-blue-300 transition duration-200"><div class="space-y-4"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">รายการที่ 6</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">ออกแบบและตัดต่อ</span></div><div class="space-y-2 text-left"><h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">แพ็กเกจกำหนดราคาตามตกลง</h4><p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">บริการออกแบบและตัดต่อโปรเจกต์ขนาดใหญ่หรืองานสั่งทำพิเศษตามขอบเขตที่ตกลงร่วมกันในแชท (เช่น วิดีโอโปรโมตองค์กร งานกราฟิกครบวงจร หรืองานเร่งด่วนพิเศษ) ลูกค้าสามารถระบุยอดโอนตามที่ตกลงไว้ได้ตั้งแต่ 5,000 บาทขึ้นไป</p></div><div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 py-5 px-4 text-center flex flex-col items-center justify-center"><span class="text-xs font-medium text-slate-400 mb-1">ราคาแพ็กเกจ</span><div class="flex flex-wrap items-baseline justify-center gap-1.5"><span class="text-xl sm:text-2xl font-extrabold text-blue-600 tracking-tight">เริ่มต้น 5,000</span><span class="text-xs sm:text-sm font-bold text-slate-800">บาท เป็นต้นไป</span></div></div></div><div class="pt-4"><button type="button" onclick="openPaymentModal(6)" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">เลือกรายการ &amp; แนบสลิป</button></div></div></div>
       </div>
 
       <!-- Contact Section at Bottom (ONLY LINE & Telegram) -->
@@ -1091,7 +964,7 @@
               <span id="active-device-text">กำลังตรวจสอบอุปกรณ์...</span>
             </button>
           </div>
-          <p id="admin-last-sync-text" class="text-xs text-slate-400">อัปเดตข้อมูลในเครื่องล่าสุดเมื่อ 23:28:00 น.</p>
+          <p id="admin-last-sync-text" class="text-xs text-slate-400">อัปเดตข้อมูลในเครื่องล่าสุดเมื่อ 15:00:46 น.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -1242,7 +1115,7 @@
           </button>
         </div>
 
-        <div id="admin-packages-editor" class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 1</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="0" data-pkg-field="title" value="ออกแบบและตัดต่อ เริ่มต้น" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="0" data-pkg-field="price" value="1800" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="0" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">เหมาะสำหรับงานด่วนหรืองานชิ้นเดียวที่ต้องการความคมชัดระดับมืออาชีพ เช่น ป้ายแบนเนอร์โฆษณา ภาพโปรโมตสินค้า รีทัชปรับแสงสี หรือตัดต่อคลิปสั้นความยาวไม่เกิน 1 นาที พร้อมใส่ข้อความและซาวด์เอฟเฟกต์พื้นฐาน</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 2</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="1" data-pkg-field="title" value="ออกแบบและตัดต่อ ทั่วไป" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="1" data-pkg-field="price" value="2500" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="1" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">ยกระดับงานกราฟิกและวิดีโอให้โดดเด่นสะดุดตายิ่งขึ้น รองรับการจัดวางเลย์เอาต์ภาพโฆษณาชุดย่อย ภาพปกคอนเทนต์ หรือตัดต่อคลิปวิดีโอคอนเทนต์ทั่วไป (1–3 นาที) พร้อมซับไตเติล กราฟิกประกอบ และปรับจังหวะการตัดต่อให้ลื่นไหล</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 3</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="2" data-pkg-field="title" value="ออกแบบและตัดต่อ มาตรฐาน" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="2" data-pkg-field="price" value="3500" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="2" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">ครอบคลุมงานออกแบบและตัดต่อเชิงลึกที่มีรายละเอียดซับซ้อน เช่น อาร์ตเวิร์กแคมเปญการตลาด อินโฟกราฟิก หรือตัดต่อวิดีโอรีวิว/พรีเซนเทชันที่ต้องการคัดเลือกฟุตเทจ ใส่โมชันกราฟิก ทรานซิชัน และมิกซ์เสียงอย่างพิถีพิถัน</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 4</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="3" data-pkg-field="title" value="ออกแบบและตัดต่อ พรีเมียม" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="3" data-pkg-field="price" value="4500" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="3" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">งานคุณภาพระดับ High-End เน้นดีไซน์เฉพาะตัวและงานตัดต่อขั้นสูง ใส่ลูกเล่นวิชวลเอฟเฟกต์ คัลเลอร์เกรดดิ้ง (Color Grading) ปรับโทนสีและเสียงระดับโปรดักชัน เพื่อสร้างภาพลักษณ์ที่ดูน่าเชื่อถือและแตกต่างให้แบรนด์</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 5</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="4" data-pkg-field="title" value="แพ็กเกจเหมางานรายชุด" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="4" data-pkg-field="price" value="3000" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="4" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">คุ้มค่าสำหรับลูกค้าที่มีปริมาณงานต่อเนื่องหรือต้องการสั่งทำเป็นเซต (เช่น เซตภาพโฆษณาหลายขนาด หรือคลิปสั้นลงโซเชียลรายสัปดาห์/รายเดือน) คุมโทนดีไซน์และสไตล์การตัดต่อให้เป็นไปในทิศทางเดียวกันทั้งชุด</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 6</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-100 text-sky-700">กำหนดราคาขั้นต่ำ</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="5" data-pkg-field="title" value="แพ็กเกจกำหนดราคาตามตกลง" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ขั้นต่ำ (บาท)</label><input type="number" min="1" data-pkg-index="5" data-pkg-field="price" value="5000" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="5" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">บริการออกแบบและตัดต่อโปรเจกต์ขนาดใหญ่หรืองานสั่งทำพิเศษตามขอบเขตที่ตกลงร่วมกันในแชท (เช่น วิดีโอโปรโมตองค์กร งานกราฟิกครบวงจร หรืองานเร่งด่วนพิเศษ) ลูกค้าสามารถระบุยอดโอนตามที่ตกลงไว้ได้ตั้งแต่ 5,000 บาทขึ้นไป</textarea></div></div></div>
+        <div id="admin-packages-editor" class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 1</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="0" data-pkg-field="title" value="ออกแบบและตัดต่อ เริ่มต้น" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="0" data-pkg-field="price" value="1800" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="0" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">เหมาะสำหรับงานด่วนหรืองานชิ้นเดียวที่ต้องการความคมชัดระดับมืออาชีพ เช่น ป้ายแบนเนอร์โฆษณา ภาพโปรโมตสินค้า รีทัชปรับแสงสี หรือตัดต่อคลิปสั้นความยาวไม่เกิน 1 นาที พร้อมใส่ข้อความและซาวด์เอฟเฟกต์พื้นฐาน</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 2</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="1" data-pkg-field="title" value="ออกแบบและตัดต่อ ทั่วไป" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="1" data-pkg-field="price" value="2500" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="1" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">ยกระดับงานกราฟิกและวิดีโอให้โดดเด่นสะดุดตายิ่งขึ้น รองรับการจัดวางเลย์เอาต์ภาพโฆษณาชุดย่อย ภาพปกคอนเทนต์ หรือตัดต่อคลิปวิดีโอคอนเทนต์ทั่วไป (1–3 นาที) พร้อมซับไตเติล กราฟิกประกอบ และปรับจังหวะการตัดต่อให้ลื่นไหล</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 3</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="2" data-pkg-field="title" value="ออกแบบและตัดต่อ มาตรฐาน" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="2" data-pkg-field="price" value="3500" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="2" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">ครอบคลุมงานออกแบบและตัดต่อเชิงลึกที่มีรายละเอียดซับซ้อน เช่น อาร์ตเวิร์กแคมเปญการตลาด อินโฟกราฟิก หรือตัดต่อวิดีโอรีวิว/พรีเซนเทชันที่ต้องการคัดเลือกฟุตเทจ ใส่โมชันกราฟิก ทรานซิชัน และมิกซ์เสียงอย่างพิถีพิถัน</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 4</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="3" data-pkg-field="title" value="ออกแบบและตัดต่อ พรีเมียม" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="3" data-pkg-field="price" value="4000" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="3" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">งานคุณภาพระดับ High-End เน้นดีไซน์เฉพาะตัวและงานตัดต่อขั้นสูง ใส่ลูกเล่นวิชวลเอฟเฟกต์ คัลเลอร์เกรดดิ้ง (Color Grading) ปรับโทนสีและเสียงระดับโปรดักชัน เพื่อสร้างภาพลักษณ์ที่ดูน่าเชื่อถือและแตกต่างให้แบรนด์</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 5</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="4" data-pkg-field="title" value="แพ็กเกจเหมางานรายชุด" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ราคา (บาท)</label><input type="number" min="1" data-pkg-index="4" data-pkg-field="price" value="4500" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="4" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">คุ้มค่าสำหรับลูกค้าที่มีปริมาณงานต่อเนื่องหรือต้องการสั่งทำเป็นเซต (เช่น เซตภาพโฆษณาหลายขนาด หรือคลิปสั้นลงโซเชียลรายสัปดาห์/รายเดือน) คุมโทนดีไซน์และสไตล์การตัดต่อให้เป็นไปในทิศทางเดียวกันทั้งชุด</textarea></div></div><div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-blue-600">รายการที่ 6</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-100 text-sky-700">กำหนดราคาขั้นต่ำ</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label class="block text-[11px] text-slate-500 mb-1">ชื่อแพ็กเกจ</label><input type="text" data-pkg-index="5" data-pkg-field="title" value="แพ็กเกจกำหนดราคาตามตกลง" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"></div><div><label class="block text-[11px] text-slate-500 mb-1 text-center">ขั้นต่ำ (บาท)</label><input type="number" min="1" data-pkg-index="5" data-pkg-field="price" value="5000" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-blue-600 text-center focus:outline-none focus:ring-2 focus:ring-blue-400"></div></div><div><label class="block text-[11px] text-slate-500 mb-1">คำอธิบายแพ็กเกจ</label><textarea rows="3" data-pkg-index="5" data-pkg-field="desc" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400">บริการออกแบบและตัดต่อโปรเจกต์ขนาดใหญ่หรืองานสั่งทำพิเศษตามขอบเขตที่ตกลงร่วมกันในแชท (เช่น วิดีโอโปรโมตองค์กร งานกราฟิกครบวงจร หรืองานเร่งด่วนพิเศษ) ลูกค้าสามารถระบุยอดโอนตามที่ตกลงไว้ได้ตั้งแต่ 5,000 บาทขึ้นไป</textarea></div></div></div>
       </div>
 
       <!-- Shop Settings: Both Payment Accounts, QR Upload, Passcode & Export -->
@@ -1334,10 +1207,17 @@
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== FOOTER WITH HIDDEN VISITOR LOGS TRIGGER ==================== -->
   <footer class="bg-white border-t border-slate-200/80 mt-10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-      <div>© Freelance &amp; Happy Shop</div>
+      <!-- Interactive Minimalist Footer Trigger (Double-Click or Tap 5x -> Passcode 0000 -> Access & Visitor Logs) -->
+      <div id="footer-visitor-trigger" role="button" tabindex="0" aria-label="Freelance &amp; Happy Shop" class="group inline-flex items-center gap-2 select-none cursor-pointer px-3 py-1.5 -ml-3 rounded-xl border border-transparent hover:border-blue-100 hover:bg-blue-50/70 hover:-translate-y-0.5 hover:shadow-xs hover:shadow-blue-100/60 active:translate-y-0 active:scale-95 transition-all duration-200">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-blue-500 group-hover:scale-125 transition-all duration-200"></span>
+        <span class="group-hover:text-blue-600 font-medium transition-colors duration-200">
+          © 2026 Freelance &amp; Happy Shop • ระบบแจ้งโอนเงินอัตโนมัติ
+        </span>
+      </div>
+
       <div class="flex items-center gap-4">
         <button type="button" onclick="copyTextWithToast('@618jbdwh', 'คัดลอก LINE: @618jbdwh เรียบร้อยแล้ว')" class="hover:text-emerald-600 transition">
           LINE: @618jbdwh
@@ -1351,12 +1231,12 @@
   </footer>
 
   <!-- ==================== MODAL 1: ORDER & PAYMENT MODAL ==================== -->
-  <div id="payment-modal" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto hidden">
+  <div id="payment-modal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden my-auto">
       <div class="px-5 py-4 bg-blue-50/70 border-b border-blue-100 flex items-center justify-between">
         <div>
           <span class="text-[11px] font-semibold text-blue-600">ชำระเงิน &amp; แนบสลิป</span>
-          <h3 id="pay-modal-pkg-title" class="text-base sm:text-lg font-bold text-slate-900">แพ็กเกจกำหนดราคาตามตกลง</h3>
+          <h3 id="pay-modal-pkg-title" class="text-base sm:text-lg font-bold text-slate-900">รายการแพ็กเกจ</h3>
         </div>
         <button type="button" onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200 transition">
           ✕
@@ -1367,11 +1247,11 @@
         <!-- Amount Display / Custom Input -->
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col items-center justify-center text-center gap-1">
           <span class="text-xs font-medium text-slate-500">ยอดที่ต้องโอนชำระ</span>
-          <div id="pay-fixed-amount-box" class="flex items-baseline justify-center gap-1.5 hidden">
+          <div id="pay-fixed-amount-box" class="flex items-baseline justify-center gap-1.5">
             <span id="pay-fixed-amount" class="text-2xl sm:text-3xl font-extrabold text-blue-600">0</span>
             <span class="text-sm font-bold text-slate-700">บาท</span>
           </div>
-          <div id="pay-custom-amount-box" class="flex items-center justify-center gap-2 mt-1">
+          <div id="pay-custom-amount-box" class="hidden flex items-center justify-center gap-2 mt-1">
             <input id="pay-custom-amount-input" type="number" min="5000" step="1" class="w-36 px-3 py-1.5 rounded-xl border border-blue-300 bg-white text-center font-bold text-blue-600 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
             <span class="text-sm font-bold text-slate-700">บาท</span>
           </div>
@@ -1392,8 +1272,8 @@
           <div id="pay-b1-name" class="text-xs sm:text-sm font-bold text-blue-600">TrueMoney Wallet / พร้อมเพย์</div>
 
           <div class="flex flex-col items-center justify-center">
-            <img id="pay-qr-image" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22260%22%20height%3D%22260%22%20viewBox%3D%220%200%20260%20260%22%3E%3Crect%20width%3D%22260%22%20height%3D%22260%22%20rx%3D%2218%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23dbeafe%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%228%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%223%22%20fill%3D%22%231e3a8a%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%2224%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%228%22%2F%3E%3Crect%20x%3D%22188%22%20y%3D%2240%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%223%22%20fill%3D%22%231e3a8a%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%22172%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%228%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22188%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%223%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cg%20fill%3D%22%231e3a8a%22%3E%3Crect%20x%3D%22108%22%20y%3D%2228%22%20width%3D%2214%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22136%22%20y%3D%2228%22%20width%3D%2214%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%2256%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%2284%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%22108%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%2272%22%20y%3D%22108%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22164%22%20y%3D%22108%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22208%22%20y%3D%22108%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%2222%22%2F%3E%3Crect%20x%3D%2264%22%20y%3D%22136%22%20width%3D%2222%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%22142%22%20width%3D%2222%22%20height%3D%2222%22%2F%3E%3Crect%20x%3D%22210%22%20y%3D%22142%22%20width%3D%2222%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22172%22%20width%3D%2214%22%20height%3D%2228%22%2F%3E%3Crect%20x%3D%22136%22%20y%3D%22186%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22180%22%20width%3D%2218%22%20height%3D%2218%22%2F%3E%3Crect%20x%3D%22212%22%20y%3D%22180%22%20width%3D%2222%22%20height%3D%2222%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22216%22%20width%3D%2242%22%20height%3D%2216%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%22216%22%20width%3D%2262%22%20height%3D%2216%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2296%22%20y%3D%22104%22%20width%3D%2268%22%20height%3D%2244%22%20rx%3D%2210%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%233b82f6%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22130%22%20y%3D%22124%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%20font-weight%3D%22bold%22%20fill%3D%22%231d4ed8%22%20text-anchor%3D%22middle%22%3EPromptPay%3C%2Ftext%3E%3Ctext%20x%3D%22130%22%20y%3D%22138%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20font-weight%3D%22600%22%20fill%3D%22%230284c7%22%20text-anchor%3D%22middle%22%3ETrueMoney%3C%2Ftext%3E%3C%2Fsvg%3E" alt="QR Code รับเงิน" onerror="handleModalQrError(this)" class="max-h-60 w-auto rounded-2xl border border-slate-200 qr-crisp mx-auto shadow-2xs" data-fallback-applied="false">
-            <div id="qr-fallback-note" class="text-[11px] text-slate-400 mt-1.5 hidden">
+            <img id="pay-qr-image" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22260%22%20height%3D%22260%22%20viewBox%3D%220%200%20260%20260%22%3E%3Crect%20width%3D%22260%22%20height%3D%22260%22%20rx%3D%2218%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23dbeafe%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%228%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%223%22%20fill%3D%22%231e3a8a%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%2224%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%228%22%2F%3E%3Crect%20x%3D%22188%22%20y%3D%2240%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%223%22%20fill%3D%22%231e3a8a%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%22172%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%228%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22188%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%223%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cg%20fill%3D%22%231e3a8a%22%3E%3Crect%20x%3D%22108%22%20y%3D%2228%22%20width%3D%2214%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22136%22%20y%3D%2228%22%20width%3D%2214%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%2256%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%2284%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%22108%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%2272%22%20y%3D%22108%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22164%22%20y%3D%22108%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22208%22%20y%3D%22108%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%2222%22%2F%3E%3Crect%20x%3D%2264%22%20y%3D%22136%22%20width%3D%2222%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%22142%22%20width%3D%2222%22%20height%3D%2222%22%2F%3E%3Crect%20x%3D%22210%22%20y%3D%22142%22%20width%3D%2222%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22172%22%20width%3D%2214%22%20height%3D%2228%22%2F%3E%3Crect%20x%3D%22136%22%20y%3D%22186%22%20width%3D%2228%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22180%22%20width%3D%2218%22%20height%3D%2218%22%2F%3E%3Crect%20x%3D%22212%22%20y%3D%22180%22%20width%3D%2222%22%20height%3D%2222%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22216%22%20width%3D%2242%22%20height%3D%2216%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%22216%22%20width%3D%2262%22%20height%3D%2216%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2296%22%20y%3D%22104%22%20width%3D%2268%22%20height%3D%2244%22%20rx%3D%2210%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%233b82f6%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22130%22%20y%3D%22124%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%20font-weight%3D%22bold%22%20fill%3D%22%231d4ed8%22%20text-anchor%3D%22middle%22%3EPromptPay%3C%2Ftext%3E%3Ctext%20x%3D%22130%22%20y%3D%22138%22%20font-family%3D%22sans-serif%22%20font-size%3D%229%22%20font-weight%3D%22600%22%20fill%3D%22%230284c7%22%20text-anchor%3D%22middle%22%3ETrueMoney%3C%2Ftext%3E%3C%2Fsvg%3E" alt="QR Code รับเงิน" onerror="handleModalQrError(this)" class="max-h-60 w-auto rounded-2xl border border-slate-200 qr-crisp mx-auto shadow-2xs" data-fallback-applied="true">
+            <div id="qr-fallback-note" class="text-[11px] text-slate-400 mt-1.5">
               แสดง QR สำรองอัตโนมัติ (สามารถสลับโอนผ่านบัญชีที่ 2 ได้เช่นกัน)
             </div>
             <div class="mt-2.5">
@@ -1520,7 +1400,7 @@
   </div>
 
   <!-- ==================== MODAL 4: FULL IMAGE / SLIP / QR VIEWER ==================== -->
-  <div id="image-lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeImageLightbox()">
+  <div id="image-lightbox-modal" class="fixed inset-0 z-[9990] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeImageLightbox()">
     <div class="relative max-w-xl w-full bg-white rounded-3xl p-4 space-y-3 text-center" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between px-1">
         <span id="lightbox-title" class="text-sm font-bold text-slate-800">รูปภาพหลักฐาน</span>
@@ -1533,10 +1413,10 @@
   </div>
 
   <!-- ==================== MODAL 5: CUSTOM CONFIRM DIALOG ==================== -->
-  <div id="custom-confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="custom-confirm-modal" style="z-index: 10050;" class="fixed inset-0 z-[10050] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-3xl max-w-sm w-full border border-slate-100 shadow-2xl p-6 space-y-4 text-center">
-      <h4 id="confirm-dialog-title" class="text-base font-bold text-slate-900">ยืนยันการทำรายการ</h4>
-      <p id="confirm-dialog-msg" class="text-xs text-slate-500 leading-relaxed">คุณต้องการดำเนินการนี้ใช่หรือไม่?</p>
+      <h4 id="confirm-dialog-title" class="text-base font-bold text-slate-900">ยืนยันการล้างประวัติการเข้าชม</h4>
+      <p id="confirm-dialog-msg" class="text-xs text-slate-500 leading-relaxed">ต้องการล้างประวัติการเข้าชมเว็บไซต์และหลังบ้านทั้งหมดใช่หรือไม่?</p>
       <div class="flex gap-2.5">
         <button id="confirm-dialog-cancel" type="button" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
           ยกเลิก
@@ -1549,7 +1429,7 @@
   </div>
 
   <!-- ==================== MODAL 6: PASSCODE-PROTECTED PERMANENT DELETE MODAL ==================== -->
-  <div id="permanent-delete-auth-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="permanent-delete-auth-modal" style="z-index: 10050;" class="fixed inset-0 z-[10050] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full border border-slate-200 shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -1608,8 +1488,113 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 8: VISITOR LOGS PASSCODE PROMPT (0000) ==================== -->
+  <div id="visitor-logs-login-modal" style="z-index: 9000;" class="fixed inset-0 z-[9000] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full border border-slate-200 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm font-bold">🛡️</span>
+          <h3 class="text-base font-bold text-slate-900">ตรวจสอบประวัติการเข้าชม</h3>
+        </div>
+        <button type="button" onclick="closeVisitorLogsLoginModal()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition">✕</button>
+      </div>
+      <form id="visitor-logs-login-form" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">กรอกรหัสผ่าน 4 หลักเพื่อดูบันทึกการเข้าใช้งาน</label>
+          <input id="visitor-logs-passcode-field" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full px-4 py-2.5 rounded-2xl border border-blue-200 text-center text-xl font-mono tracking-[0.5em] focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm shadow-blue-200 transition">
+          เปิดดูประวัติการเข้าชม
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 9: ACCESS & VISITOR LOGS VIEWER MODAL ==================== -->
+  <div id="visitor-logs-viewer-modal" style="z-index: 9000;" class="fixed inset-0 z-[9000] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto hidden">
+    <div class="bg-white rounded-3xl max-w-5xl w-full border border-slate-200 shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-gradient-to-r from-blue-50 to-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm shadow-blue-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">ประวัติการเข้าชมและเข้าสู่ระบบหลังบ้าน (Admin Access Logs)</h3>
+              <span id="visitor-logs-count-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700">0 รายการ</span>
+            </div>
+            <p class="text-xs text-slate-500">แสดงหมายเลข IP ตำแหน่งที่ตั้ง/เครือข่าย อุปกรณ์ ระบบปฏิบัติการ เบราว์เซอร์ และวัน-เวลาที่เข้าใช้งาน</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="visitor-logs-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-medium transition active:scale-95">
+            <span>คัดลอกประวัติทั้งหมด</span>
+          </button>
+
+          <button id="visitor-logs-refresh-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium shadow-xs transition active:scale-95">
+            <svg id="visitor-logs-spinner" class="w-3.5 h-3.5 animate-spin-once" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>รีเฟรชข้อมูล</span>
+          </button>
+
+          <button id="visitor-logs-clear-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-medium transition active:scale-95">
+            <span>ล้างประวัติ</span>
+          </button>
+
+          <button type="button" onclick="closeVisitorLogsViewerModal()" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200 transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Quick Strip -->
+      <div class="px-5 py-3 bg-slate-50/80 border-b border-slate-200/70 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs shrink-0">
+        <div class="bg-white rounded-2xl p-3 border border-slate-200/70">
+          <div class="text-slate-400 text-[11px]">เข้าสู่ระบบหลังบ้านแอดมิน</div>
+          <div id="vlog-stat-admin" class="text-base font-bold text-emerald-600 mt-0.5">0 ครั้ง</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-slate-200/70">
+          <div class="text-slate-400 text-[11px]">เข้าชมหน้าร้านลูกค้า</div>
+          <div id="vlog-stat-client" class="text-base font-bold text-blue-600 mt-0.5">0 ครั้ง</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-slate-200/70">
+          <div class="text-slate-400 text-[11px]">IP / ตำแหน่งล่าสุด</div>
+          <div id="vlog-stat-latest-ip" class="text-xs font-bold text-slate-800 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-slate-200/70">
+          <div class="text-slate-400 text-[11px]">อุปกรณ์ล่าสุดที่เข้าชม</div>
+          <div id="vlog-stat-latest-device" class="text-xs font-bold text-slate-800 mt-1 truncate">-</div>
+        </div>
+      </div>
+
+      <!-- Table Body -->
+      <div class="p-4 sm:p-5 overflow-auto flex-1">
+        <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+          <table class="w-full text-left border-collapse min-w-[960px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200/80 text-[11px] sm:text-xs font-semibold text-slate-600">
+                <th class="py-3 px-3">วัน-เวลาที่เข้าชม</th>
+                <th class="py-3 px-3">ประเภทกิจกรรม</th>
+                <th class="py-3 px-3">IP Address &amp; ตำแหน่งที่ตั้ง / ISP</th>
+                <th class="py-3 px-3">อุปกรณ์ &amp; ระบบปฏิบัติการ</th>
+                <th class="py-3 px-3">เบราว์เซอร์ &amp; หน้าจอ</th>
+                <th class="py-3 px-3">โซนเวลา / แหล่งที่มา</th>
+              </tr>
+            </thead>
+            <tbody id="visitor-logs-tbody" class="divide-y divide-slate-100 text-xs"><tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">ยังไม่มีประวัติการเข้าชมบันทึกไว้</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST CONTAINER ==================== -->
-  <div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-stack" style="z-index: 10099;" class="fixed bottom-5 right-5 z-[10099] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
   <script>
@@ -1618,15 +1603,18 @@
 
       // ==================== CONSTANTS & STORAGE KEYS ====================
       const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+      const VISITOR_LOGS_PASSCODE = '0000';
+      const MAX_ACCESS_LOGS = 200;
 
       const KEYS = {
-        ORDERS: 'flh_shop_orders_v10',
-        TRASH: 'flh_shop_trash_v10',
-        PERM_DELETED: 'flh_shop_perm_deleted_v10',
-        PACKAGES: 'flh_shop_packages_v10',
-        SETTINGS: 'flh_shop_settings_v10',
-        ADMIN_SESSION: 'flh_shop_admin_session_v10',
-        ADMIN_LOGIN_AT: 'flh_shop_admin_login_at_v10'
+        ORDERS: 'flh_shop_orders_v11',
+        TRASH: 'flh_shop_trash_v11',
+        PERM_DELETED: 'flh_shop_perm_deleted_v11',
+        PACKAGES: 'flh_shop_packages_v11',
+        SETTINGS: 'flh_shop_settings_v11',
+        ADMIN_SESSION: 'flh_shop_admin_session_v11',
+        ADMIN_LOGIN_AT: 'flh_shop_admin_login_at_v11',
+        ACCESS_LOGS: 'flh_shop_access_logs_v2'
       };
 
       // ==================== DEFAULT PACKAGES HELPER ====================
@@ -1664,7 +1652,7 @@
             id: 4,
             badge: 'ออกแบบและตัดต่อ',
             title: 'ออกแบบและตัดต่อ พรีเมียม',
-            price: 4500,
+            price: 4000,
             desc: 'งานคุณภาพระดับ High-End เน้นดีไซน์เฉพาะตัวและงานตัดต่อขั้นสูง ใส่ลูกเล่นวิชวลเอฟเฟกต์ คัลเลอร์เกรดดิ้ง (Color Grading) ปรับโทนสีและเสียงระดับโปรดักชัน เพื่อสร้างภาพลักษณ์ที่ดูน่าเชื่อถือและแตกต่างให้แบรนด์',
             isCustom: false
           },
@@ -1672,7 +1660,7 @@
             id: 5,
             badge: 'ออกแบบและตัดต่อ',
             title: 'แพ็กเกจเหมางานรายชุด',
-            price: 3000,
+            price: 4500,
             desc: 'คุ้มค่าสำหรับลูกค้าที่มีปริมาณงานต่อเนื่องหรือต้องการสั่งทำเป็นเซต (เช่น เซตภาพโฆษณาหลายขนาด หรือคลิปสั้นลงโซเชียลรายสัปดาห์/รายเดือน) คุมโทนดีไซน์และสไตล์การตัดต่อให้เป็นไปในทิศทางเดียวกันทั้งชุด',
             isCustom: false
           },
@@ -1692,6 +1680,7 @@
         orders: [],
         deletedOrders: [],
         permanentDeletedIds: [],
+        accessLogs: [],
         packages: getDefaultPackages(),
         settings: {
           passcode: '0834116117',
@@ -1718,6 +1707,8 @@
       let pendingPermDeleteCallback = null;
       let brandTapCount = 0;
       let brandTapTimer = null;
+      let footerTapCount = 0;
+      let footerTapTimer = null;
 
       // ==================== INITIALIZE ON DOM READY ====================
       document.addEventListener('DOMContentLoaded', function () {
@@ -1739,6 +1730,7 @@
           openAdminDashboard(false);
         } else {
           showClientView();
+          recordAccessLog('เข้าชมหน้าร้านลูกค้า');
           if (wantsAdminPrompt) {
             openAdminLoginModal();
           }
@@ -1752,6 +1744,7 @@
           const savedOrders = JSON.parse(localStorage.getItem(KEYS.ORDERS) || '[]');
           const savedTrash = JSON.parse(localStorage.getItem(KEYS.TRASH) || '[]');
           const savedPerm = JSON.parse(localStorage.getItem(KEYS.PERM_DELETED) || '[]');
+          const savedLogs = JSON.parse(localStorage.getItem(KEYS.ACCESS_LOGS) || '[]');
           const savedPackages = JSON.parse(localStorage.getItem(KEYS.PACKAGES) || 'null');
           const savedSettings = JSON.parse(localStorage.getItem(KEYS.SETTINGS) || 'null');
 
@@ -1762,6 +1755,7 @@
           state.deletedOrders = Array.isArray(savedTrash)
             ? savedTrash.filter(function (o) { return !isItemPermanentlyDeleted(o); })
             : [];
+          state.accessLogs = Array.isArray(savedLogs) ? savedLogs.slice(0, MAX_ACCESS_LOGS) : [];
 
           if (Array.isArray(savedPackages) && savedPackages.length === 6) {
             state.packages = savedPackages;
@@ -1786,6 +1780,7 @@
           localStorage.setItem(KEYS.ORDERS, JSON.stringify(state.orders));
           localStorage.setItem(KEYS.TRASH, JSON.stringify(state.deletedOrders));
           localStorage.setItem(KEYS.PERM_DELETED, JSON.stringify(state.permanentDeletedIds));
+          localStorage.setItem(KEYS.ACCESS_LOGS, JSON.stringify(state.accessLogs.slice(0, MAX_ACCESS_LOGS)));
           localStorage.setItem(KEYS.PACKAGES, JSON.stringify(state.packages));
           localStorage.setItem(KEYS.SETTINGS, JSON.stringify(state.settings));
         } catch (err) {
@@ -1796,6 +1791,173 @@
       function isItemPermanentlyDeleted(item) {
         if (!item) return false;
         return state.permanentDeletedIds.includes(item.id) || state.permanentDeletedIds.includes(item.code);
+      }
+
+      // ==================== ACCESS & VISITOR LOGGING ENGINE ====================
+      function detectVisitorEnvironment() {
+        const ua = navigator.userAgent || '';
+        const platform = navigator.platform || '';
+
+        let deviceOs = 'Desktop PC';
+        if (/iPhone/i.test(ua)) {
+          deviceOs = 'iPhone (iOS)';
+        } else if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
+          deviceOs = 'iPad (iPadOS)';
+        } else if (/Android/i.test(ua)) {
+          const match = ua.match(/Android\s([\d.]+)/i);
+          deviceOs = match ? 'Android ' + match[1] : 'Android Mobile';
+        } else if (/Windows NT 10\.0/i.test(ua)) {
+          deviceOs = 'Windows 10/11 PC';
+        } else if (/Windows/i.test(ua)) {
+          deviceOs = 'Windows PC';
+        } else if (/Mac OS X/i.test(ua) || /Mac/i.test(platform)) {
+          deviceOs = 'Mac (macOS)';
+        } else if (/Linux/i.test(ua)) {
+          deviceOs = 'Linux Desktop';
+        }
+
+        let browser = 'Unknown Browser';
+        if (/Line\//i.test(ua)) {
+          browser = 'LINE In-App Browser';
+        } else if (/FBAN|FBAV/i.test(ua)) {
+          browser = 'Facebook In-App Browser';
+        } else if (/Instagram/i.test(ua)) {
+          browser = 'Instagram Browser';
+        } else if (/Edg\//i.test(ua)) {
+          browser = 'Microsoft Edge';
+        } else if (/OPR\/|Opera/i.test(ua)) {
+          browser = 'Opera';
+        } else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) {
+          browser = 'Google Chrome';
+        } else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) {
+          browser = 'Apple Safari';
+        } else if (/Firefox\//i.test(ua)) {
+          browser = 'Mozilla Firefox';
+        }
+
+        const screenRes = window.innerWidth + 'x' + window.innerHeight + 'px';
+
+        let timezone = 'Asia/Bangkok';
+        try {
+          timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Bangkok';
+        } catch (err) {
+          timezone = 'Asia/Bangkok';
+        }
+        const language = navigator.language || navigator.userLanguage || 'th-TH';
+
+        let referrerLabel = 'เปิดลิงก์โดยตรง (Direct)';
+        const rawRef = document.referrer || '';
+        if (rawRef) {
+          try {
+            const refUrl = new URL(rawRef);
+            const host = refUrl.hostname.toLowerCase();
+            if (host.includes('line.me') || host.includes('liff')) {
+              referrerLabel = 'มาจากแอป LINE (' + host + ')';
+            } else if (host.includes('facebook.com') || host.includes('fb.com') || host.includes('l.facebook')) {
+              referrerLabel = 'มาจาก Facebook (' + host + ')';
+            } else if (host.includes('t.me') || host.includes('telegram')) {
+              referrerLabel = 'มาจาก Telegram (' + host + ')';
+            } else if (host.includes('google.')) {
+              referrerLabel = 'มาจาก Google Search (' + host + ')';
+            } else if (host.includes('vercel.app')) {
+              referrerLabel = 'รีเฟรช / ภายในเว็บ Vercel';
+            } else {
+              referrerLabel = 'มาจาก ' + host;
+            }
+          } catch (err) {
+            referrerLabel = rawRef.slice(0, 60);
+          }
+        } else if (/Line\//i.test(ua)) {
+          referrerLabel = 'เปิดผ่านแชท LINE (In-App)';
+        } else if (/FBAN|FBAV/i.test(ua)) {
+          referrerLabel = 'เปิดผ่านแอป Facebook';
+        }
+
+        return {
+          deviceOs: deviceOs,
+          browser: browser,
+          screenRes: screenRes,
+          timezone: timezone,
+          language: language,
+          referrer: referrerLabel
+        };
+      }
+
+      function fetchClientIpAndGeo() {
+        return new Promise(function (resolve) {
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = setTimeout(function () {
+            if (controller) controller.abort();
+            resolve({ ip: 'ไม่ทราบ IP (Offline)', location: '-' });
+          }, 2500);
+
+          fetch('https://ipapi.co/json/', controller ? { signal: controller.signal } : {})
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              clearTimeout(timer);
+              if (data && data.ip) {
+                const parts = [data.city, data.region, data.country_name].filter(Boolean);
+                const orgText = data.org ? ' (' + data.org + ')' : '';
+                resolve({
+                  ip: data.ip,
+                  location: (parts.length > 0 ? parts.join(', ') : 'Thailand') + orgText
+                });
+              } else {
+                resolve({ ip: 'ไม่ทราบ IP', location: '-' });
+              }
+            })
+            .catch(function () {
+              clearTimeout(timer);
+              resolve({ ip: 'ไม่ทราบ IP', location: '-' });
+            });
+        });
+      }
+
+      async function recordAccessLog(activityType) {
+        try {
+          const env = detectVisitorEnvironment();
+          const logId = 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          const logEntry = {
+            id: logId,
+            timestamp: new Date().toISOString(),
+            activity: activityType || 'เข้าชมหน้าร้านลูกค้า',
+            ip: 'กำลังตรวจสอบ...',
+            location: '-',
+            deviceOs: env.deviceOs,
+            browser: env.browser,
+            screenRes: env.screenRes,
+            timezone: env.timezone,
+            language: env.language,
+            referrer: env.referrer
+          };
+
+          state.accessLogs.unshift(logEntry);
+          if (state.accessLogs.length > MAX_ACCESS_LOGS) {
+            state.accessLogs = state.accessLogs.slice(0, MAX_ACCESS_LOGS);
+          }
+          saveToLocalStorage();
+
+          // Resolve public IP & approximate location asynchronously without blocking UI
+          const geo = await fetchClientIpAndGeo();
+          logEntry.ip = geo.ip;
+          logEntry.location = geo.location;
+          saveToLocalStorage();
+
+          const viewerModal = document.getElementById('visitor-logs-viewer-modal');
+          if (viewerModal && !viewerModal.classList.contains('hidden')) {
+            renderVisitorLogsTable();
+          }
+
+          fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'logAccess', log: logEntry })
+          }).catch(function () {
+            // Silent ignore when running offline / Local Mode
+          });
+        } catch (err) {
+          console.warn('Access log warning:', err);
+        }
       }
 
       // ==================== 24-HOUR TRASH LOCK HELPERS ====================
@@ -1891,7 +2053,7 @@
         return result;
       }
 
-      function formatThaiDateTime(value) {
+      function formatThaiDateTime(value, includeSeconds) {
         if (!value) return '-';
         const numeric = Number(value);
         const date = (!isNaN(numeric) && String(value).length >= 10) ? new Date(numeric) : new Date(value);
@@ -1903,31 +2065,22 @@
         const year = date.getFullYear() + 543;
         const hours = String(date.getHours()).padStart(2, '0');
         const minutes = String(date.getMinutes()).padStart(2, '0');
+        if (includeSeconds) {
+          const seconds = String(date.getSeconds()).padStart(2, '0');
+          return day + ' ' + month + ' ' + year + ' ' + hours + ':' + minutes + ':' + seconds;
+        }
         return day + ' ' + month + ' ' + year + ' ' + hours + ':' + minutes + ' น.';
       }
 
       function getDeviceSummaryLabel() {
-        const ua = navigator.userAgent || '';
-        let os = 'Desktop';
-        if (/Windows/i.test(ua)) os = 'Windows';
-        else if (/iPhone/i.test(ua)) os = 'iPhone';
-        else if (/iPad/i.test(ua)) os = 'iPad';
-        else if (/Android/i.test(ua)) os = 'Android';
-        else if (/Mac OS X/i.test(ua)) os = 'Mac';
-
-        let browser = 'Browser';
-        if (/Edg\//i.test(ua)) browser = 'Edge';
-        else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = 'Chrome';
-        else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Safari';
-        else if (/Firefox\//i.test(ua)) browser = 'Firefox';
-
+        const env = detectVisitorEnvironment();
         let loginTime = localStorage.getItem(KEYS.ADMIN_LOGIN_AT);
         if (!loginTime) {
           const now = new Date();
           loginTime = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' น.';
           localStorage.setItem(KEYS.ADMIN_LOGIN_AT, loginTime);
         }
-        return os + ' • ' + browser + ' (' + loginTime + ')';
+        return env.deviceOs + ' • ' + env.browser + ' (' + loginTime + ')';
       }
 
       window.showDeviceDetailsToast = function () {
@@ -2043,7 +2196,6 @@
           document.getElementById('pay-fixed-amount').textContent = formatCurrency(pkg.price);
         }
 
-        // Fill Account 1 & Account 2 Details
         document.getElementById('pay-b1-name').textContent = state.settings.bank1.name;
         document.getElementById('pay-b1-accname').textContent = state.settings.bank1.accountName;
         document.getElementById('pay-b1-accnum').textContent = state.settings.bank1.accountNumber;
@@ -2052,14 +2204,12 @@
         document.getElementById('pay-b2-accname').textContent = state.settings.bank2.accountName;
         document.getElementById('pay-b2-accnum').textContent = state.settings.bank2.accountNumber;
 
-        // Safe QR image setup
         const qrImg = document.getElementById('pay-qr-image');
         const fallbackNote = document.getElementById('qr-fallback-note');
         qrImg.dataset.fallbackApplied = 'false';
         if (fallbackNote) fallbackNote.classList.add('hidden');
         qrImg.src = state.settings.qrImage ? state.settings.qrImage : window.DEFAULT_QR_SVG_URI;
 
-        // Reset Slip Input
         document.getElementById('slip-file-picker').value = '';
         document.getElementById('slip-empty-state').classList.remove('hidden');
         document.getElementById('slip-filled-state').classList.add('hidden');
@@ -2204,6 +2354,206 @@
         document.getElementById('receipt-summary-modal').classList.add('hidden');
       };
 
+      // ==================== VISITOR LOGS MODALS & ACTIONS (FOOTER TRIGGER -> 0000) ====================
+      function openVisitorLogsLoginModal() {
+        const passInput = document.getElementById('visitor-logs-passcode-field');
+        if (passInput) passInput.value = '';
+        const modal = document.getElementById('visitor-logs-login-modal');
+        if (modal) modal.classList.remove('hidden');
+        setTimeout(function () {
+          if (passInput) passInput.focus();
+        }, 100);
+      }
+
+      window.closeVisitorLogsLoginModal = function () {
+        const modal = document.getElementById('visitor-logs-login-modal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      function handleVisitorLogsLoginSubmit(e) {
+        e.preventDefault();
+        const passInput = document.getElementById('visitor-logs-passcode-field');
+        const entered = passInput ? passInput.value.trim() : '';
+        if (entered === VISITOR_LOGS_PASSCODE) {
+          window.closeVisitorLogsLoginModal();
+          recordAccessLog('เข้าดูประวัติการเข้าชม');
+          openVisitorLogsViewerModal();
+          showToast('เปิดดูประวัติการเข้าชมเรียบร้อยแล้ว', 'success');
+        } else {
+          showToast('รหัสผ่านไม่ถูกต้อง', 'error');
+          if (passInput) {
+            passInput.value = '';
+            passInput.focus();
+          }
+        }
+      }
+
+      function openVisitorLogsViewerModal() {
+        renderVisitorLogsTable();
+        const modal = document.getElementById('visitor-logs-viewer-modal');
+        if (modal) modal.classList.remove('hidden');
+        refreshVisitorLogsFromServer(false);
+      }
+
+      window.closeVisitorLogsViewerModal = function () {
+        const modal = document.getElementById('visitor-logs-viewer-modal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      function renderVisitorLogsTable() {
+        const logs = state.accessLogs || [];
+        document.getElementById('visitor-logs-count-badge').textContent = logs.length + ' รายการ';
+
+        let clientCount = 0;
+        let adminCount = 0;
+
+        logs.forEach(function (item) {
+          const act = String(item.activity || '');
+          if (act.includes('หลังบ้าน')) adminCount++;
+          else clientCount++;
+        });
+
+        document.getElementById('vlog-stat-admin').textContent = adminCount + ' ครั้ง';
+        document.getElementById('vlog-stat-client').textContent = clientCount + ' ครั้ง';
+        document.getElementById('vlog-stat-latest-ip').textContent = logs.length > 0
+          ? (logs[0].ip || '-')
+          : '-';
+        document.getElementById('vlog-stat-latest-device').textContent = logs.length > 0
+          ? (logs[0].deviceOs + ' • ' + logs[0].browser)
+          : '-';
+
+        const tbody = document.getElementById('visitor-logs-tbody');
+        if (!tbody) return;
+
+        if (logs.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">ยังไม่มีประวัติการเข้าชมบันทึกไว้</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = logs.map(function (item) {
+          const act = String(item.activity || 'เข้าชมหน้าร้านลูกค้า');
+          let badgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
+          if (act.includes('หลังบ้าน')) {
+            badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          } else if (act.includes('ประวัติการเข้าชม')) {
+            badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
+          }
+
+          return (
+            '<tr class="hover:bg-blue-50/30 transition">' +
+              '<td class="py-3 px-3 font-mono text-slate-600 whitespace-nowrap">' +
+                formatThaiDateTime(item.timestamp, true) +
+              '</td>' +
+              '<td class="py-3 px-3 whitespace-nowrap">' +
+                '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ' + badgeClass + '">' +
+                  escapeHtml(act) +
+                '</span>' +
+              '</td>' +
+              '<td class="py-3 px-3 whitespace-nowrap">' +
+                '<div class="font-mono font-bold text-slate-800">' + escapeHtml(item.ip || '-') + '</div>' +
+                '<div class="text-[11px] text-slate-400 max-w-[220px] truncate">' + escapeHtml(item.location || '-') + '</div>' +
+              '</td>' +
+              '<td class="py-3 px-3 font-semibold text-slate-800 whitespace-nowrap">' +
+                escapeHtml(item.deviceOs || '-') +
+              '</td>' +
+              '<td class="py-3 px-3 text-slate-600 whitespace-nowrap">' +
+                '<div class="font-medium text-slate-700">' + escapeHtml(item.browser || '-') + '</div>' +
+                '<div class="text-[11px] text-slate-400 font-mono">' + escapeHtml(item.screenRes || '-') + '</div>' +
+              '</td>' +
+              '<td class="py-3 px-3 text-slate-600 whitespace-nowrap">' +
+                '<div class="font-mono text-[11px] text-slate-700">' + escapeHtml(item.timezone || '-') + '</div>' +
+                '<div class="text-[11px] text-slate-400">' + escapeHtml(item.referrer || 'เปิดลิงก์โดยตรง (Direct)') + '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function copyAllVisitorLogs() {
+        const logs = state.accessLogs || [];
+        if (logs.length === 0) {
+          showToast('ไม่มีประวัติการเข้าชมสำหรับคัดลอก', 'info');
+          return;
+        }
+        const lines = logs.map(function (item, index) {
+          return (
+            (index + 1) + '. [' + formatThaiDateTime(item.timestamp, true) + '] ' +
+            item.activity + ' | IP: ' + (item.ip || '-') + ' (' + (item.location || '-') + ') | ' +
+            item.deviceOs + ' • ' + item.browser + ' (' + item.screenRes + ') | ' + item.timezone
+          );
+        });
+        window.copyTextWithToast(lines.join('\n'), 'คัดลอกประวัติการเข้าชมทั้งหมด (' + logs.length + ' รายการ) เรียบร้อยแล้ว');
+      }
+
+      async function refreshVisitorLogsFromServer(showFeedback) {
+        const spinner = document.getElementById('visitor-logs-spinner');
+        if (spinner) {
+          spinner.classList.remove('animate-spin-once');
+          void spinner.offsetWidth;
+          spinner.classList.add('animate-spin-once');
+        }
+
+        try {
+          const response = await fetch('/api/orders', { method: 'GET', cache: 'no-store' });
+          if (!response.ok) throw new Error('API request failed');
+          const data = await response.json();
+
+          if (data && data.ok) {
+            const serverLogs = Array.isArray(data.accessLogs) ? data.accessLogs : [];
+            const mergedMap = new Map();
+
+            state.accessLogs.forEach(function (l) {
+              if (l && l.id) mergedMap.set(l.id, l);
+            });
+            serverLogs.forEach(function (l) {
+              if (l && l.id) mergedMap.set(l.id, l);
+            });
+
+            state.accessLogs = Array.from(mergedMap.values())
+              .sort(function (a, b) {
+                return new Date(b.timestamp) - new Date(a.timestamp);
+              })
+              .slice(0, MAX_ACCESS_LOGS);
+
+            saveToLocalStorage();
+            renderVisitorLogsTable();
+            if (showFeedback) {
+              showToast('รีเฟรชประวัติการเข้าชมเรียบร้อยแล้ว', 'success');
+            }
+          }
+        } catch (err) {
+          renderVisitorLogsTable();
+          if (showFeedback) {
+            showToast('รีเฟรชประวัติการเข้าชมในเครื่องเรียบร้อยแล้ว', 'info');
+          }
+        }
+      }
+
+      function clearAllVisitorLogs() {
+        openConfirmModal(
+          'ยืนยันการล้างประวัติการเข้าชม',
+          'ต้องการล้างประวัติการเข้าชมเว็บไซต์และหลังบ้านทั้งหมดใช่หรือไม่?',
+          async function () {
+            state.accessLogs = [];
+            saveToLocalStorage();
+            renderVisitorLogsTable();
+            window.closeVisitorLogsViewerModal();
+            showToast('ล้างประวัติการเข้าชมทั้งหมดเรียบร้อยแล้ว', 'success');
+
+            try {
+              await fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'clearAccessLogs' })
+              });
+            } catch (err) {
+              console.warn('Clear access logs server sync deferred:', err);
+            }
+          }
+        );
+      }
+
       // ==================== ADMIN VIEW & HIDDEN TRIGGERS ====================
       function showClientView() {
         const adminView = document.getElementById('admin-view');
@@ -2256,6 +2606,7 @@
           } catch (err) {
             console.warn('Unable to persist admin session:', err);
           }
+          recordAccessLog('เข้าสู่ระบบหลังบ้านแอดมิน');
           window.closeAdminLoginModal();
           openAdminDashboard(true);
           showToast('เข้าสู่ระบบหลังบ้านสำเร็จ', 'success');
@@ -2508,7 +2859,7 @@
         document.getElementById('summary-pending-count').textContent = pendingCount + ' รายการ';
         document.getElementById('summary-total-amount').textContent = formatCurrency(totalSum) + ' บาท';
         document.getElementById('summary-total-count').textContent = totalCount + ' รายการ';
-        document.getElementById('summary-rejected-count').textContent = 'ไม่อนุมัติ: 0 รายการ'.replace('0', rejectedCount);
+        document.getElementById('summary-rejected-count').textContent = 'ไม่อนุมัติ: ' + rejectedCount + ' รายการ';
 
         const filterStatus = document.getElementById('admin-filter-select').value;
         const visibleOrders = state.orders.filter(function (o) {
@@ -3031,7 +3382,8 @@
         const clonedRoot = document.documentElement.cloneNode(true);
         const clonedConfigScript = clonedRoot.querySelector('#embedded-config-script');
         if (clonedConfigScript) {
-          clonedConfigScript.textContent = '\n    window.EMBEDDED_STORE_CONFIG = ' + JSON.stringify(embeddedPayload, null, 2) + ';\n  ';
+          const safeJson = JSON.stringify(embeddedPayload, null, 2).replace(/<\/script>/gi, '<\\/script>');
+          clonedConfigScript.textContent = '\n    window.EMBEDDED_STORE_CONFIG = ' + safeJson + ';\n  ';
         }
 
         // บังคับซ่อนหน้าหลังบ้านและแสดงหน้าลูกค้าเสมอในไฟล์ที่ส่งออก
@@ -3060,7 +3412,9 @@
           'image-lightbox-modal',
           'custom-confirm-modal',
           'permanent-delete-auth-modal',
-          'gsheets-export-modal'
+          'gsheets-export-modal',
+          'visitor-logs-login-modal',
+          'visitor-logs-viewer-modal'
         ].forEach(function (modalId) {
           const el = clonedRoot.querySelector('#' + modalId);
           if (el) {
@@ -3108,7 +3462,7 @@
 
       // ==================== BIND ALL EVENT LISTENERS ====================
       function attachAllEventListeners() {
-        // Hidden Admin Trigger 1: Double-click or 5 quick taps on brand header
+        // Hidden Admin Trigger 1: Double-click or 5 quick taps on top brand header
         const brandTrigger = document.getElementById('brand-secret-trigger');
         brandTrigger.addEventListener('dblclick', function () {
           openAdminLoginModal();
@@ -3125,6 +3479,26 @@
             brandTapCount = 0;
           }, 1200);
         });
+
+        // Hidden Visitor Logs Trigger: Double-click or 5 quick taps on bottom footer trigger
+        const footerTrigger = document.getElementById('footer-visitor-trigger');
+        if (footerTrigger) {
+          footerTrigger.addEventListener('dblclick', function () {
+            openVisitorLogsLoginModal();
+          });
+          footerTrigger.addEventListener('click', function () {
+            footerTapCount++;
+            clearTimeout(footerTapTimer);
+            if (footerTapCount >= 5) {
+              footerTapCount = 0;
+              openVisitorLogsLoginModal();
+              return;
+            }
+            footerTapTimer = setTimeout(function () {
+              footerTapCount = 0;
+            }, 1200);
+          });
+        }
 
         // Hidden Admin Trigger 2: Ctrl + Shift + A (or Cmd + Shift + A)
         document.addEventListener('keydown', function (e) {
@@ -3217,6 +3591,14 @@
         document.getElementById('export-google-sheets-btn').addEventListener('click', openGoogleSheetsExportModal);
         document.getElementById('copy-and-open-sheets-btn').addEventListener('click', handleCopyAndOpenGoogleSheets);
         document.getElementById('download-csv-sheets-btn').addEventListener('click', handleDownloadCsvForSheets);
+
+        // Visitor Logs Modal Listeners
+        document.getElementById('visitor-logs-login-form').addEventListener('submit', handleVisitorLogsLoginSubmit);
+        document.getElementById('visitor-logs-copy-btn').addEventListener('click', copyAllVisitorLogs);
+        document.getElementById('visitor-logs-refresh-btn').addEventListener('click', function () {
+          refreshVisitorLogsFromServer(true);
+        });
+        document.getElementById('visitor-logs-clear-btn').addEventListener('click', clearAllVisitorLogs);
 
         document.getElementById('admin-qr-input').addEventListener('change', function (e) {
           if (e.target.files && e.target.files[0]) {
