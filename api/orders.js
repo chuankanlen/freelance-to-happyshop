@@ -1,11 +1,58 @@
-import { Redis } from '@upstash/redis';
-
-const redis = Redis.fromEnv();
 const DB_KEY = 'flh_shop_persistent_db_v1';
 const MAX_VISITOR_LOGS = 200;
 
+function getUpstashConfig() {
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.KV_REST_API_URL ||
+    process.env.REDIS_URL;
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.KV_REST_API_TOKEN ||
+    process.env.REDIS_TOKEN;
+
+  if (!url || !token) {
+    throw new Error('Missing Upstash Redis environment variables');
+  }
+  return { url: url.replace(/\/$/, ''), token };
+}
+
+async function redisCommand(commandArgs) {
+  const { url, token } = getUpstashConfig();
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(commandArgs)
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`Upstash HTTP ${response.status}: ${errText}`);
+  }
+
+  const json = await response.json();
+  if (json.error) {
+    throw new Error(json.error);
+  }
+  return json.result;
+}
+
 async function getDatabase() {
-  let data = await redis.get(DB_KEY);
+  const raw = await redisCommand(['GET', DB_KEY]);
+  let data = null;
+  if (typeof raw === 'string' && raw.trim()) {
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      data = null;
+    }
+  } else if (raw && typeof raw === 'object') {
+    data = raw;
+  }
+
   if (!data || typeof data !== 'object') {
     data = {
       orders: [],
@@ -14,6 +61,7 @@ async function getDatabase() {
       visitorLogs: []
     };
   }
+
   return {
     orders: Array.isArray(data.orders) ? data.orders : [],
     deletedOrders: Array.isArray(data.deletedOrders) ? data.deletedOrders : [],
@@ -23,8 +71,7 @@ async function getDatabase() {
 }
 
 async function saveDatabase(db) {
-  // บันทึกถาวรโดยไม่ตั้งเวลาหมดอายุ (no expiry)
-  await redis.set(DB_KEY, db);
+  await redisCommand(['SET', DB_KEY, JSON.stringify(db)]);
 }
 
 export default async function handler(req, res) {
@@ -39,7 +86,6 @@ export default async function handler(req, res) {
   try {
     const db = await getDatabase();
 
-    // 1. ดึงข้อมูลทั้งหมด (ออเดอร์ + ถังขยะ + ประวัติเข้าชมหลังบ้าน)
     if (req.method === 'GET') {
       return res.status(200).json({
         ok: true,
@@ -51,12 +97,10 @@ export default async function handler(req, res) {
       });
     }
 
-    // 2. จัดการคำสั่งบันทึก/อัปเดตข้อมูล
     if (req.method === 'POST') {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
       const { action } = body;
 
-      // สร้างออเดอร์ใหม่
       if (action === 'create' && body.order) {
         const exists = db.orders.some(o => o.id === body.order.id);
         if (!exists && !db.permanentDeletedIds.includes(body.order.id)) {
@@ -66,7 +110,6 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true, connected: true, orders: db.orders });
       }
 
-      // อัปเดตสถานะออเดอร์ (pending / verified / rejected)
       if (action === 'updateStatus' && body.id && body.status) {
         db.orders = db.orders.map(o =>
           o.id === body.id ? { ...o, status: body.status, updatedAt: new Date().toISOString() } : o
@@ -75,7 +118,6 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true, connected: true, orders: db.orders });
       }
 
-      // ย้ายออเดอร์ลงถังขยะ (เริ่มนับถอยหลัง 24 ชม.)
       if (action === 'softDelete' && body.id) {
         const target = db.orders.find(o => o.id === body.id);
         if (target) {
@@ -95,7 +137,6 @@ export default async function handler(req, res) {
         });
       }
 
-      // กู้คืนออเดอร์จากถังขยะ
       if (action === 'restore' && body.id) {
         const target = db.deletedOrders.find(d => d.id === body.id);
         if (target) {
@@ -112,7 +153,6 @@ export default async function handler(req, res) {
         });
       }
 
-      // ลบออเดอร์ถาวรรายรายการ
       if (action === 'permanentDelete' && body.id) {
         db.orders = db.orders.filter(o => o.id !== body.id);
         db.deletedOrders = db.deletedOrders.filter(d => d.id !== body.id);
@@ -129,7 +169,6 @@ export default async function handler(req, res) {
         });
       }
 
-      // ล้างประวัติในถังขยะทั้งหมดถาวร
       if (action === 'clearTrash') {
         const trashIds = db.deletedOrders.map(d => d.id);
         db.permanentDeletedIds = Array.from(new Set([...db.permanentDeletedIds, ...trashIds]));
@@ -143,9 +182,7 @@ export default async function handler(req, res) {
         });
       }
 
-      // บันทึกประวัติการเข้าชม / เข้าหลังบ้านข้ามเครื่อง
       if (action === 'logVisitor' && body.log) {
-        // ดึง IP จริงจาก Vercel Header หากฝั่งหน้าเว็บดึง IP ไม่ได้
         const forwardedIp = req.headers['x-forwarded-for']
           ? String(req.headers['x-forwarded-for']).split(',')[0].trim()
           : (req.headers['x-real-ip'] || '');
@@ -167,7 +204,6 @@ export default async function handler(req, res) {
         });
       }
 
-      // ล้างประวัติการเข้าชมทั้งหมดบนคลาวด์
       if (action === 'clearVisitorLogs') {
         db.visitorLogs = [];
         await saveDatabase(db);
