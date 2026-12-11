@@ -160,7 +160,10 @@
         </div>
         <p class="text-xs text-slate-500">อัปเดตข้อมูลล่าสุดเมื่อ <span id="lastUpdatedTime">-</span></p>
       </div>
-      <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button onclick="rescanLegacyDatabase()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200 text-xs font-medium px-3.5 py-2.5 rounded-xl transition cursor-pointer whitespace-nowrap">
+          🔍 สแกนดึงข้อมูลเก่า FL-HS
+        </button>
         <button onclick="loadAdminData(true)" class="btn-minimal bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
           ↻ รีเฟรชยอดโอน
         </button>
@@ -203,7 +206,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="font-bold text-slate-900 text-lg">รายการแจ้งโอนเงินของลูกค้า</h3>
-          <p class="text-xs text-slate-500">ตรวจสอบสลิป จัดการสถานะ และส่งออกรายการไปยัง Google Sheets</p>
+          <p class="text-xs text-slate-500">ตรวจสอบสลิป กดอนุมัติ / ไม่อนุมัติ และส่งออกรายการไปยัง Google Sheets</p>
         </div>
         <div class="flex items-center gap-2.5">
           <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
@@ -213,6 +216,7 @@
             <option value="all">แสดงทั้งหมด</option>
             <option value="pending">รอตรวจสอบ</option>
             <option value="approved">อนุมัติแล้ว</option>
+            <option value="rejected">ไม่อนุมัติ</option>
           </select>
         </div>
       </div>
@@ -364,7 +368,7 @@
               <input id="passTrashInput" type="text" maxlength="10" pattern="\d{10}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-mono tracking-wider outline-none focus:border-rose-500">
             </div>
             <div>
-              <label class="block text-xs text-slate-500 mb-1">3. รหัสผ่านดูประวัติเครื่อง/IP เข้าชมเว็บ (กดแถบล่างสุด)</label>
+              <label class="block text-xs text-slate-500 mb-1">3. รหัสผ่านดู/ลบประวัติเครื่องเข้าชมเว็บ (กดแถบล่างสุด)</label>
               <input id="passLogsInput" type="text" maxlength="10" pattern="\d{10}" onkeydown="if(event.key==='Enter') saveAccountAndSecurity()" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-mono tracking-wider outline-none focus:border-emerald-500">
             </div>
           </div>
@@ -378,7 +382,7 @@
 
   </main>
 
-  <!-- FOOTER (คลิก/ดับเบิลคลิกเพื่อดูประวัติเครื่องและ IP เข้าชมเว็บและหลังบ้าน ไม่เกี่ยวกับเข้าหลังบ้าน) -->
+  <!-- FOOTER (คลิกเพื่อดู/ลบประวัติเครื่องและ IP เข้าชมเว็บและหลังบ้าน ไม่เกี่ยวกับเข้าหลังบ้าน) -->
   <footer class="bg-white border-t border-slate-200/80 py-5 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
       <div id="secretLogsTrigger" class="cursor-pointer select-none hover:text-slate-600 transition-colors" title="คลิกเพื่อตรวจสอบประวัติการเข้าชม">
@@ -545,7 +549,7 @@
     </form>
   </div>
 
-  <!-- ==================== MODAL รหัสผ่านจุดที่ 3: ดูประวัติเครื่องและ IP เข้าชม ==================== -->
+  <!-- ==================== MODAL รหัสผ่านจุดที่ 3: ดู/ลบประวัติเครื่องและ IP เข้าชม ==================== -->
   <div id="logsAuthModal" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <form onsubmit="event.preventDefault(); verifyAndLoadLogs();" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -560,13 +564,13 @@
     </form>
   </div>
 
-  <!-- ==================== MODAL แสดงรายการประวัติเครื่อง/IP (แยกหน้าเว็บ vs หลังบ้าน) ==================== -->
+  <!-- ==================== MODAL แสดงรายการประวัติเครื่อง/IP (พร้อมปุ่มลบประวัติได้) ==================== -->
   <div id="accessLogsModal" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-bold text-slate-900 text-base">🛡 ประวัติอุปกรณ์และ IP ที่เข้าใช้งาน</h3>
-          <p class="text-xs text-slate-500">แยกบันทึกการเข้าดูหน้าเว็บไซต์และการเข้าสู่ระบบหลังบ้าน</p>
+          <p class="text-xs text-slate-500">แยกบันทึกการเข้าดูหน้าเว็บไซต์และการเข้าสู่ระบบหลังบ้าน (สามารถลบได้)</p>
         </div>
         <button onclick="document.getElementById('accessLogsModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">✕</button>
       </div>
@@ -575,6 +579,12 @@
       <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl text-xs font-medium">
         <button id="tabVisitorLogs" onclick="switchLogTab('visitor')" class="py-2 rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer">เข้าชมหน้าเว็บ (<span id="visitorLogCount">0</span>)</button>
         <button id="tabAdminLogs" onclick="switchLogTab('admin')" class="py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer">เข้าสู่ระบบหลังบ้าน (<span id="adminLogCount">0</span>)</button>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="deleteAccessLog('ALL')" class="text-xs text-rose-500 hover:text-rose-700 font-medium bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg transition cursor-pointer">
+          🗑 ล้างประวัติในแท็บนี้ทั้งหมด
+        </button>
       </div>
 
       <div id="visitorLogsContainer" class="max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-2xl px-3"></div>
@@ -599,6 +609,11 @@
     let selectedAccountTab = 'acc1';
     let currentSlipBase64 = '';
     let lastCreatedOrder = null;
+
+    let logsSessionPassword = '';
+    let currentLogsTab = 'visitor';
+    let cachedVisitorLogs = [];
+    let cachedAdminLogs = [];
 
     let adminSessionPassword = '';
     let adminOrders = [];
@@ -892,7 +907,7 @@
       }
     });
 
-    // ==================== จุดที่ 3: ดูประวัติเครื่อง/IP เข้าชมผ่านแถบ Footer ====================
+    // ==================== จุดที่ 3: ดู/ลบประวัติเครื่องและ IP เข้าชมผ่านแถบ Footer ====================
     document.getElementById('secretLogsTrigger').addEventListener('click', () => {
       const input = document.getElementById('logsAuthInput');
       input.value = '';
@@ -916,8 +931,12 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'รหัสผ่านไม่ถูกต้อง');
 
+        logsSessionPassword = pass;
+        cachedVisitorLogs = data.visitorLogs || [];
+        cachedAdminLogs = data.adminLogs || [];
+
         document.getElementById('logsAuthModal').classList.add('hidden');
-        renderLogsLists(data.visitorLogs || [], data.adminLogs || []);
+        renderLogsLists();
         document.getElementById('accessLogsModal').classList.remove('hidden');
         showToast('ยืนยันรหัสผ่านดูประวัติเข้าชมสำเร็จ', 'success');
       } catch (err) {
@@ -929,40 +948,67 @@
       }
     }
 
-    function renderLogsLists(visitorLogs, adminLogs) {
-      document.getElementById('visitorLogCount').innerText = visitorLogs.length;
-      document.getElementById('adminLogCount').innerText = adminLogs.length;
+    function renderLogsLists() {
+      document.getElementById('visitorLogCount').innerText = cachedVisitorLogs.length;
+      document.getElementById('adminLogCount').innerText = cachedAdminLogs.length;
 
       const vContainer = document.getElementById('visitorLogsContainer');
-      vContainer.innerHTML = visitorLogs.length === 0
+      vContainer.innerHTML = cachedVisitorLogs.length === 0
         ? '<div class="py-6 text-center text-xs text-slate-400">ยังไม่มีประวัติเข้าชมหน้าเว็บ</div>'
-        : visitorLogs.map(l => `
+        : cachedVisitorLogs.map(l => `
           <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
             <div>
               <p class="font-semibold text-slate-800">${l.device}</p>
-              <p class="text-[11px] text-slate-400">IP: ${l.ip}</p>
+              <p class="text-[11px] text-slate-400">IP: ${l.ip} • ${l.time}</p>
             </div>
-            <span class="text-slate-500 whitespace-nowrap">${l.time}</span>
+            <button onclick="deleteAccessLog('${l.id}')" class="text-rose-500 hover:bg-rose-50 px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer shrink-0">ลบ</button>
           </div>
         `).join('');
 
       const aContainer = document.getElementById('adminLogsContainer');
-      aContainer.innerHTML = adminLogs.length === 0
+      aContainer.innerHTML = cachedAdminLogs.length === 0
         ? '<div class="py-6 text-center text-xs text-slate-400">ยังไม่มีประวัติเข้าสู่ระบบหลังบ้าน</div>'
-        : adminLogs.map(l => `
+        : cachedAdminLogs.map(l => `
           <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
             <div>
               <p class="font-semibold text-blue-700">${l.device}</p>
-              <p class="text-[11px] text-slate-400">IP: ${l.ip}</p>
+              <p class="text-[11px] text-slate-400">IP: ${l.ip} • ${l.time}</p>
             </div>
-            <span class="text-slate-500 whitespace-nowrap">${l.time}</span>
+            <button onclick="deleteAccessLog('${l.id}')" class="text-rose-500 hover:bg-rose-50 px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer shrink-0">ลบ</button>
           </div>
         `).join('');
 
-      switchLogTab('visitor');
+      switchLogTab(currentLogsTab);
+    }
+
+    async function deleteAccessLog(logId) {
+      try {
+        const res = await fetch('/api/data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'deleteLog',
+            password: logsSessionPassword,
+            logType: currentLogsTab,
+            logId
+          })
+        });
+        if (!res.ok) throw new Error('ลบประวัติไม่สำเร็จ');
+
+        if (currentLogsTab === 'visitor') {
+          cachedVisitorLogs = logId === 'ALL' ? [] : cachedVisitorLogs.filter(i => String(i.id) !== String(logId));
+        } else {
+          cachedAdminLogs = logId === 'ALL' ? [] : cachedAdminLogs.filter(i => String(i.id) !== String(logId));
+        }
+        renderLogsLists();
+        showToast(logId === 'ALL' ? 'ล้างประวัติในแท็บนี้ทั้งหมดแล้ว' : 'ลบรายการประวัติแล้ว', 'info');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
     }
 
     function switchLogTab(tab) {
+      currentLogsTab = tab;
       const tV = document.getElementById('tabVisitorLogs');
       const tA = document.getElementById('tabAdminLogs');
       if (tab === 'visitor') {
@@ -987,7 +1033,7 @@
       btn.innerText = 'กำลังเข้าสู่ระบบ...';
 
       adminSessionPassword = pass;
-      const ok = await loadAdminData(false, true);
+      const ok = await loadAdminData(false, 'login');
 
       btn.disabled = false;
       btn.innerText = 'เข้าสู่ระบบหลังบ้าน';
@@ -1023,9 +1069,22 @@
       return data;
     }
 
-    async function loadAdminData(showNotify = false, isLogin = false) {
+    async function rescanLegacyDatabase() {
+      showToast('กำลังสแกนหาข้อมูลเก่าทั้งหมดใน FL-HS...', 'info');
+      const data = await loadAdminData(false, 'rescanLegacy');
+      if (data && data.scanReport) {
+        const foundCount = data.scanReport.foundKeys.length;
+        if (foundCount > 0) {
+          showToast(`ดึงข้อมูลเก่าสำเร็จจาก ${foundCount} คีย์ รวม ${data.orders.length} รายการ`, 'success');
+        } else {
+          showToast(`สแกนแล้ว ${data.scanReport.totalKeys} คีย์ (พบออเดอร์ทั้งหมด ${data.orders.length} รายการ)`, 'warning');
+        }
+      }
+    }
+
+    async function loadAdminData(showNotify = false, customAction = 'getAll') {
       const deviceInfo = getRealDeviceInfo();
-      const data = await callAdminAPI(isLogin ? 'login' : 'getAll', { deviceInfo });
+      const data = await callAdminAPI(customAction, { deviceInfo });
       if (!data || data.error) return false;
 
       adminOrders = data.orders || [];
@@ -1045,7 +1104,7 @@
       renderAdminPasswordsAndAccounts(data.passwords || {});
 
       if (showNotify) showToast('รีเฟรชข้อมูลล่าสุดเรียบร้อยแล้ว', 'info');
-      return true;
+      return data;
     }
 
     function updateSummaryCards() {
@@ -1079,29 +1138,37 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map(o => `
-        <tr class="hover:bg-blue-50/30 transition-colors">
-          <td class="py-3.5 px-3 font-semibold text-blue-600 text-xs">${o.id}</td>
-          <td class="py-3.5 px-3 text-xs text-slate-500">${o.createdAt || '-'}</td>
-          <td class="py-3.5 px-3 text-xs font-medium text-slate-800 max-w-[160px]">${o.packageName}</td>
-          <td class="py-3.5 px-3 text-xs font-bold text-slate-900">${Number(o.amount).toLocaleString()} บาท</td>
-          <td class="py-3.5 px-3 text-xs text-slate-500 max-w-[160px]">${o.accountUsed || '-'}</td>
-          <td class="py-3.5 px-3">
-            <button onclick="viewOrderSlip('${o.id}')" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ดูสลิป</button>
-          </td>
-          <td class="py-3.5 px-3">
-            ${o.status === 'approved'
-              ? '<span class="bg-emerald-50 text-emerald-600 text-xs px-2.5 py-1 rounded-full font-medium">● อนุมัติแล้ว</span>'
-              : '<span class="bg-amber-50 text-amber-600 text-xs px-2.5 py-1 rounded-full font-medium">● รอตรวจสอบ</span>'}
-          </td>
-          <td class="py-3.5 px-3 text-right space-x-1.5 whitespace-nowrap">
-            ${o.status === 'approved'
-              ? `<button onclick="changeOrderStatus('${o.id}', 'pending')" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ยกเลิกอนุมัติ</button>`
-              : `<button onclick="changeOrderStatus('${o.id}', 'approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">อนุมัติ</button>`}
-            <button onclick="moveOrderToTrash('${o.id}')" class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-500 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">ลบ</button>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = filtered.map(o => {
+        let statusBadge = '<span class="bg-amber-50 text-amber-600 text-xs px-2.5 py-1 rounded-full font-medium">● รอตรวจสอบ</span>';
+        if (o.status === 'approved') {
+          statusBadge = '<span class="bg-emerald-50 text-emerald-600 text-xs px-2.5 py-1 rounded-full font-medium">● อนุมัติแล้ว</span>';
+        } else if (o.status === 'rejected') {
+          statusBadge = '<span class="bg-rose-50 text-rose-600 text-xs px-2.5 py-1 rounded-full font-medium">● ไม่อนุมัติ</span>';
+        }
+
+        return `
+          <tr class="hover:bg-blue-50/30 transition-colors">
+            <td class="py-3.5 px-3 font-semibold text-blue-600 text-xs">${o.id}</td>
+            <td class="py-3.5 px-3 text-xs text-slate-500">${o.createdAt || '-'}</td>
+            <td class="py-3.5 px-3 text-xs font-medium text-slate-800 max-w-[160px]">${o.packageName}</td>
+            <td class="py-3.5 px-3 text-xs font-bold text-slate-900">${Number(o.amount).toLocaleString()} บาท</td>
+            <td class="py-3.5 px-3 text-xs text-slate-500 max-w-[160px]">${o.accountUsed || '-'}</td>
+            <td class="py-3.5 px-3">
+              <button onclick="viewOrderSlip('${o.id}')" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ดูสลิป</button>
+            </td>
+            <td class="py-3.5 px-3 whitespace-nowrap">${statusBadge}</td>
+            <td class="py-3.5 px-3 text-right space-x-1 whitespace-nowrap">
+              ${o.status !== 'approved'
+                ? `<button onclick="changeOrderStatus('${o.id}', 'approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">อนุมัติ</button>`
+                : `<button onclick="changeOrderStatus('${o.id}', 'pending')" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-600 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">รอตรวจ</button>`}
+              ${o.status !== 'rejected'
+                ? `<button onclick="changeOrderStatus('${o.id}', 'rejected')" class="bg-orange-50 hover:bg-orange-500 hover:text-white text-orange-600 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">ไม่อนุมัติ</button>`
+                : ''}
+              <button onclick="moveOrderToTrash('${o.id}')" class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-500 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">ลบ</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderTrashTable() {
@@ -1185,7 +1252,12 @@
       adminOrders = adminOrders.map(o => o.id === orderId ? { ...o, status } : o);
       updateSummaryCards();
       renderOrdersTable();
-      showToast(status === 'approved' ? `อนุมัติออเดอร์ ${orderId} แล้ว` : `ยกเลิกอนุมัติ ${orderId} แล้ว`, status === 'approved' ? 'success' : 'warning');
+      const msgMap = {
+        approved: `อนุมัติออเดอร์ ${orderId} แล้ว`,
+        rejected: `เปลี่ยนสถานะ ${orderId} เป็นไม่อนุมัติแล้ว`,
+        pending: `เปลี่ยนสถานะ ${orderId} เป็นรอตรวจสอบแล้ว`
+      };
+      showToast(msgMap[status] || 'อัปเดตสถานะแล้ว', status === 'approved' ? 'success' : 'warning');
       callAdminAPI('toggleStatus', { orderId, status });
     }
 
@@ -1347,7 +1419,7 @@
     function exportCSV() {
       let csv = '\uFEFFรหัสออเดอร์,วัน-เวลา,รายการแพ็กเกจ,ยอดโอน (บาท),บัญชีที่โอน,สถานะ\n';
       adminOrders.forEach(o => {
-        const statusTh = o.status === 'approved' ? 'อนุมัติแล้ว' : 'รอตรวจสอบ';
+        const statusTh = o.status === 'approved' ? 'อนุมัติแล้ว' : (o.status === 'rejected' ? 'ไม่อนุมัติ' : 'รอตรวจสอบ');
         csv += `"${o.id}","${o.createdAt}","${o.packageName}","${o.amount}","${o.accountUsed}","${statusTh}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
