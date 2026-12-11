@@ -14,8 +14,36 @@
       background-size: 20px 20px;
       color: #0f172a;
     }
-    .card-shadow {
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+    .card-minimal {
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.45);
+      box-shadow: 0 14px 30px -8px rgba(37, 99, 235, 0.12);
+    }
+    .btn-minimal {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-minimal:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
+    }
+    .btn-minimal:active {
+      transform: translateY(0px) scale(0.99);
+    }
+    .step-box {
+      transition: all 0.22s ease;
+    }
+    .step-box:hover {
+      background-color: #f8fafc;
+      border-color: #bfdbfe;
+      transform: translateY(-2px);
     }
   </style>
 </head>
@@ -24,17 +52,17 @@
   <!-- HEADER -->
   <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3 select-none cursor-pointer" id="secretLogoTrigger" title="Freelance & Happy Shop">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-lg shadow-sm">
+      <div class="flex items-center gap-3 select-none cursor-pointer group" id="secretLogoTrigger" title="Freelance & Happy Shop">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-lg shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-blue-700">
           FH
         </div>
         <div>
-          <h1 class="font-bold text-slate-900 text-base leading-tight">Freelance & Happy Shop</h1>
+          <h1 class="font-bold text-slate-900 text-base leading-tight group-hover:text-blue-600 transition-colors">Freelance & Happy Shop</h1>
           <p class="text-xs text-slate-500">ออกแบบและตัดต่อ • แจ้งโอนเงิน</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 bg-blue-50/80 border border-blue-100 text-blue-600 px-3.5 py-1.5 rounded-full text-xs font-medium">
+      <div class="flex items-center gap-2 bg-blue-50/80 border border-blue-100 text-blue-600 px-3.5 py-1.5 rounded-full text-xs font-medium hover:bg-blue-100/70 transition-colors">
         <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
         พร้อมให้บริการ
       </div>
@@ -45,7 +73,7 @@
   <main id="storefrontView" class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
     
     <!-- ขั้นตอนการสั่งซื้อ -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 card-shadow">
+    <section class="card-minimal rounded-3xl p-6 sm:p-8">
       <div class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-600 text-xs font-medium px-3 py-1 rounded-full mb-4 border border-blue-100">
         <span>ⓘ</span> ขั้นตอนการสั่งซื้อและแจ้งโอน
       </div>
@@ -57,15 +85,15 @@
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-4">
+        <div class="step-box bg-slate-50/80 border border-slate-200/70 rounded-2xl p-4">
           <h3 class="font-semibold text-blue-600 text-sm mb-1">1. ทักแชทตกลงรายละเอียด</h3>
           <p class="text-xs text-slate-500 leading-relaxed">ติดต่อ LINE หรือ Telegram ด้านล่างเพื่อคุยรายละเอียดงานออกแบบและตัดต่อก่อนโอน</p>
         </div>
-        <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-4">
+        <div class="step-box bg-slate-50/80 border border-slate-200/70 rounded-2xl p-4">
           <h3 class="font-semibold text-blue-600 text-sm mb-1">2. เลือกแพ็กเกจ & โอน 2 บัญชี</h3>
           <p class="text-xs text-slate-500 leading-relaxed">เลือกแพ็กเกจด้านล่าง เลือกบัญชีที่ 1 หรือ 2 และแนบสลิปการโอนเงิน</p>
         </div>
-        <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-4">
+        <div class="step-box bg-slate-50/80 border border-slate-200/70 rounded-2xl p-4">
           <h3 class="font-semibold text-blue-600 text-sm mb-1">3. รับรหัส FLH ส่งกลับแชท</h3>
           <p class="text-xs text-slate-500 leading-relaxed">คัดลอกใบสรุปรายการ FLH-XXXXXX ส่งกลับให้แอดมินในแชทเพื่อยืนยัน</p>
         </div>
@@ -85,25 +113,24 @@
       </div>
 
       <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- แพ็กเกจจะถูกโหลดจาก API -->
         <div class="col-span-full text-center py-12 text-slate-400 text-sm">กำลังโหลดข้อมูลแพ็กเกจ...</div>
       </div>
     </section>
 
     <!-- ช่องทางติดต่อแอดมิน -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 card-shadow flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <section class="card-minimal rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div>
         <h3 class="font-bold text-slate-900 text-base">ช่องทางติดต่อแอดมินเพื่อตกลงงานและส่งรหัสออเดอร์</h3>
         <p class="text-xs text-slate-500">กดปุ่มเพื่อคัดลอกไอดีแล้วส่งข้อความหาแอดมินได้ทันที</p>
       </div>
       <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-        <div class="flex items-center justify-between gap-3 bg-emerald-50/70 border border-emerald-200 px-4 py-2 rounded-2xl flex-1 md:flex-initial">
+        <div class="flex items-center justify-between gap-3 bg-emerald-50/70 border border-emerald-200 hover:border-emerald-400 px-4 py-2 rounded-2xl flex-1 md:flex-initial transition-all">
           <span class="text-sm font-semibold text-emerald-700">LINE: @618jbdwh</span>
-          <button onclick="copyText('@618jbdwh', this)" class="bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs px-3 py-1 rounded-lg font-medium transition">คัดลอก</button>
+          <button onclick="copyText('@618jbdwh', this)" class="bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs px-3 py-1 rounded-lg font-medium transition-all cursor-pointer">คัดลอก</button>
         </div>
-        <div class="flex items-center justify-between gap-3 bg-sky-50/70 border border-sky-200 px-4 py-2 rounded-2xl flex-1 md:flex-initial">
+        <div class="flex items-center justify-between gap-3 bg-sky-50/70 border border-sky-200 hover:border-sky-400 px-4 py-2 rounded-2xl flex-1 md:flex-initial transition-all">
           <span class="text-sm font-semibold text-sky-700">Telegram: @citypty</span>
-          <button onclick="copyText('@citypty', this)" class="bg-white border border-sky-200 text-sky-700 hover:bg-sky-600 hover:text-white text-xs px-3 py-1 rounded-lg font-medium transition">คัดลอก</button>
+          <button onclick="copyText('@citypty', this)" class="bg-white border border-sky-200 text-sky-700 hover:bg-sky-600 hover:text-white text-xs px-3 py-1 rounded-lg font-medium transition-all cursor-pointer">คัดลอก</button>
         </div>
       </div>
     </section>
@@ -113,20 +140,23 @@
   <main id="adminView" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
     
     <!-- แถบหัวข้อแอดมิน -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 card-shadow flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <section class="card-minimal rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div>
         <div class="flex flex-wrap items-center gap-2.5 mb-1">
           <h2 class="text-xl font-bold text-slate-900">ระบบหลังบ้านแอดมิน</h2>
           <span class="bg-emerald-50 text-emerald-600 border border-emerald-200 text-xs font-medium px-2.5 py-0.5 rounded-full">● Vercel Online</span>
-          <span id="deviceInfoBadge" class="bg-slate-100 text-slate-600 text-xs px-2.5 py-0.5 rounded-full"></span>
+          <span id="deviceInfoBadge" class="bg-slate-100 text-slate-600 text-xs px-3 py-0.5 rounded-full font-medium"></span>
         </div>
         <p class="text-xs text-slate-500">อัปเดตข้อมูลล่าสุดเมื่อ <span id="lastUpdatedTime">-</span></p>
       </div>
-      <div class="flex items-center gap-2.5">
-        <button onclick="loadAdminData()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openAccessLogsModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+          🛡 ประวัติการเข้าใช้งาน
+        </button>
+        <button onclick="loadAdminData()" class="btn-minimal bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
           ↻ รีเฟรชยอดโอน
         </button>
-        <button onclick="logoutAdmin()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2.5 rounded-xl transition">
+        <button onclick="logoutAdmin()" class="bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 text-sm font-medium px-4 py-2.5 rounded-xl transition cursor-pointer">
           ออกจากหลังบ้าน
         </button>
       </div>
@@ -134,7 +164,7 @@
 
     <!-- การ์ดสรุปยอดเงิน 3 ช่อง -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-white rounded-3xl border border-slate-200/80 p-6 card-shadow">
+      <div class="card-minimal card-hover rounded-3xl p-6">
         <div class="flex items-center justify-between mb-3">
           <span class="bg-emerald-50 text-emerald-600 text-xs font-medium px-3 py-1 rounded-full">ยอดเงินที่อนุมัติแล้วทั้งหมด</span>
           <span id="approvedCount" class="text-xs text-slate-400">0 รายการ</span>
@@ -142,7 +172,7 @@
         <div id="approvedTotal" class="text-3xl font-bold text-emerald-600 text-center py-2">0 บาท</div>
       </div>
 
-      <div class="bg-white rounded-3xl border border-slate-200/80 p-6 card-shadow">
+      <div class="card-minimal card-hover rounded-3xl p-6">
         <div class="flex items-center justify-between mb-3">
           <span class="bg-amber-50 text-amber-600 text-xs font-medium px-3 py-1 rounded-full">ยอดรอตรวจสอบ</span>
           <span id="pendingCount" class="text-xs text-slate-400">0 รายการ</span>
@@ -150,7 +180,7 @@
         <div id="pendingTotal" class="text-3xl font-bold text-amber-500 text-center py-2">0 บาท</div>
       </div>
 
-      <div class="bg-white rounded-3xl border border-slate-200/80 p-6 card-shadow">
+      <div class="card-minimal card-hover rounded-3xl p-6">
         <div class="flex items-center justify-between mb-3">
           <span class="bg-blue-50 text-blue-600 text-xs font-medium px-3 py-1 rounded-full">ยอดรวมทั้งหมดทุกรายการ</span>
           <span id="allCount" class="text-xs text-slate-400">0 รายการ</span>
@@ -161,17 +191,17 @@
     </section>
 
     <!-- ตารางรายการแจ้งโอนเงินของลูกค้า -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 p-6 card-shadow space-y-4">
+    <section class="card-minimal rounded-3xl p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="font-bold text-slate-900 text-lg">รายการแจ้งโอนเงินของลูกค้า</h3>
           <p class="text-xs text-slate-500">ตรวจสอบสลิป จัดการสถานะ และส่งออกรายการไปยัง Google Sheets</p>
         </div>
         <div class="flex items-center gap-2.5">
-          <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+          <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
             📄 ส่งออก Google Sheets
           </button>
-          <select id="statusFilter" onchange="renderOrdersTable()" class="bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium px-3.5 py-2.5 rounded-xl outline-none">
+          <select id="statusFilter" onchange="renderOrdersTable()" class="bg-slate-50 border border-slate-200 hover:border-blue-300 text-slate-700 text-xs font-medium px-3.5 py-2.5 rounded-xl outline-none cursor-pointer transition">
             <option value="all">แสดงทั้งหมด</option>
             <option value="pending">รอตรวจสอบ</option>
             <option value="approved">อนุมัติแล้ว</option>
@@ -199,7 +229,7 @@
     </section>
 
     <!-- ประวัติการลบรายการ (ถังขยะ) -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 p-6 card-shadow space-y-4">
+    <section class="card-minimal rounded-3xl p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-lg">🗑</div>
@@ -211,7 +241,7 @@
             <p class="text-xs text-slate-500">ป้องกันการลบพลาด: ลบถาวรได้เมื่อครบ 24 ชม. หรือยืนยันรหัสผ่านแอดมินทันที</p>
           </div>
         </div>
-        <button onclick="emptyTrashWithPassword()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-medium px-4 py-2 rounded-xl transition">
+        <button onclick="requestPasswordConfirm('emptyAllTrash')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-medium px-4 py-2 rounded-xl transition cursor-pointer">
           🔒 ล้างประวัติถาวร
         </button>
       </div>
@@ -236,13 +266,13 @@
     </section>
 
     <!-- ตั้งค่าแพ็กเกจทั้ง 6 รายการ -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 p-6 card-shadow space-y-5">
+    <section class="card-minimal rounded-3xl p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 class="font-bold text-slate-900 text-lg">ตั้งค่าแพ็กเกจทั้ง 6 รายการ</h3>
           <p class="text-xs text-slate-500">แก้ไขชื่อแพ็กเกจ ราคา และคำอธิบายได้ตามต้องการ (บันทึกขึ้นคลาวด์ทันที)</p>
         </div>
-        <button onclick="saveAdminPackages()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-xl transition shadow-sm">
+        <button onclick="saveAdminPackages()" class="btn-minimal bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-xl cursor-pointer">
           บันทึกข้อมูลแพ็กเกจ
         </button>
       </div>
@@ -251,7 +281,7 @@
     </section>
 
     <!-- ตั้งค่าบัญชีรับเงินทั้ง 2 บัญชีและระบบความปลอดภัย -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 p-6 card-shadow space-y-5">
+    <section class="card-minimal rounded-3xl p-6 space-y-5">
       <div>
         <h3 class="font-bold text-slate-900 text-lg">ตั้งค่าบัญชีรับเงินทั้ง 2 บัญชีและระบบความปลอดภัย</h3>
         <p class="text-xs text-slate-500">อัปโหลดรูป QR Code ต้นฉบับ แก้ไขข้อมูลบัญชีธนาคาร และเปลี่ยนรหัสผ่านเข้าสู่ระบบหลังบ้าน</p>
@@ -259,33 +289,33 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- บัญชีที่ 1 -->
-        <div class="border border-slate-200/80 rounded-2xl p-5 space-y-3.5">
+        <div class="border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 space-y-3.5 transition-colors">
           <div class="flex items-center justify-between">
             <span class="font-bold text-blue-600 text-sm">บัญชีที่ 1 (TrueMoney Wallet / พร้อมเพย์)</span>
             <span class="bg-blue-50 text-blue-600 text-xs px-2.5 py-0.5 rounded-full font-medium">QR Code</span>
           </div>
           <div>
             <label class="block text-xs text-slate-500 mb-1">ชื่อช่องทางรับเงิน</label>
-            <input id="acc1Channel" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500">
+            <input id="acc1Channel" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500 transition-colors">
           </div>
           <div>
             <label class="block text-xs text-slate-500 mb-1">ชื่อบัญชี</label>
-            <input id="acc1Name" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500">
+            <input id="acc1Name" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500 transition-colors">
           </div>
           <div>
             <label class="block text-xs text-slate-500 mb-1">เลขบัญชี / พร้อมเพย์</label>
-            <input id="acc1Number" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500">
+            <input id="acc1Number" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500 transition-colors">
           </div>
           <div>
             <label class="block text-xs text-slate-500 mb-1">รูป QR Code ต้นฉบับ (เลือกไฟล์ / ลากวาง / Ctrl+V)</label>
-            <div class="border-2 border-dashed border-slate-200 rounded-2xl p-4 text-center space-y-3">
+            <div class="border-2 border-dashed border-slate-200 hover:border-blue-300 rounded-2xl p-4 text-center space-y-3 transition-colors">
               <img id="adminQrPreview" src="" alt="QR Preview" class="mx-auto max-h-44 rounded-xl hidden border border-slate-200">
               <div class="flex items-center justify-center gap-2">
                 <label class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-4 py-2 rounded-xl cursor-pointer transition">
                   เลือกรูป QR Code
                   <input type="file" accept="image/*" class="hidden" onchange="handleQrUpload(event)">
                 </label>
-                <button type="button" onclick="clearQrImage()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium px-4 py-2 rounded-xl transition">
+                <button type="button" onclick="clearQrImage()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium px-4 py-2 rounded-xl transition cursor-pointer">
                   ล้างรูปที่อัปโหลด
                 </button>
               </div>
@@ -295,31 +325,31 @@
 
         <!-- บัญชีที่ 2 & รหัสผ่าน -->
         <div class="flex flex-col justify-between gap-5">
-          <div class="border border-slate-200/80 rounded-2xl p-5 space-y-3.5">
+          <div class="border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 space-y-3.5 transition-colors">
             <div class="flex items-center justify-between">
               <span class="font-bold text-blue-600 text-sm">บัญชีที่ 2 (ธนาคารเกียรตินาคินภัทร)</span>
               <span class="bg-blue-50 text-blue-600 text-xs px-2.5 py-0.5 rounded-full font-medium">โอนเลขบัญชี</span>
             </div>
             <div>
               <label class="block text-xs text-slate-500 mb-1">ชื่อธนาคาร</label>
-              <input id="acc2Bank" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500">
+              <input id="acc2Bank" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500 transition-colors">
             </div>
             <div>
               <label class="block text-xs text-slate-500 mb-1">ชื่อบัญชี</label>
-              <input id="acc2Name" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500">
+              <input id="acc2Name" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500 transition-colors">
             </div>
             <div>
               <label class="block text-xs text-slate-500 mb-1">เลขที่บัญชี</label>
-              <input id="acc2Number" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500">
+              <input id="acc2Number" type="text" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-blue-500 transition-colors">
             </div>
           </div>
 
-          <div class="border border-slate-200/80 rounded-2xl p-5 space-y-3">
+          <div class="border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 space-y-3 transition-colors">
             <label class="block font-bold text-slate-800 text-sm">รหัสผ่านเข้าสู่ระบบหลังบ้าน (10 หลัก)</label>
-            <input id="adminNewPassword" type="text" maxlength="10" pattern="\d{10}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-wider outline-none focus:border-blue-500" placeholder="ตัวเลข 10 หลัก">
+            <input id="adminNewPassword" type="text" maxlength="10" pattern="\d{10}" onkeydown="if(event.key==='Enter') saveAccountAndSecurity()" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-wider outline-none focus:border-blue-500 transition-colors" placeholder="ตัวเลข 10 หลัก">
           </div>
 
-          <button onclick="saveAccountAndSecurity()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl transition shadow-sm">
+          <button onclick="saveAccountAndSecurity()" class="btn-minimal w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl cursor-pointer">
             บันทึกการตั้งค่าบัญชีและรหัสผ่าน
           </button>
         </div>
@@ -331,7 +361,7 @@
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200/80 py-5 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <div id="secretFooterTrigger" class="cursor-pointer select-none">
+      <div id="secretFooterTrigger" class="cursor-pointer select-none hover:text-slate-600 transition-colors">
         ● © 2026 Freelance & Happy Shop • ระบบแจ้งโอนเงินอัตโนมัติ
       </div>
       <div class="flex items-center gap-3">
@@ -345,7 +375,7 @@
   <!-- ==================== MODAL ชำระเงิน & แนบสลิป ==================== -->
   <div id="paymentModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative my-8 space-y-5">
-      <button onclick="closePaymentModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">✕</button>
+      <button onclick="closePaymentModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition cursor-pointer">✕</button>
 
       <div>
         <span class="text-xs font-semibold text-blue-600">ชำระเงิน & แนบสลิป</span>
@@ -357,14 +387,14 @@
         <p class="text-xs text-slate-500 mb-1">ยอดที่ต้องโอนชำระ</p>
         <div id="fixedPriceDisplay" class="text-3xl font-bold text-blue-600">1,800 <span class="text-sm font-normal text-slate-600">บาท</span></div>
         <div id="customPriceInputBox" class="hidden mt-2">
-          <input id="customPriceInput" type="number" min="5000" placeholder="ระบุยอดโอน (ขั้นต่ำ 5,000 บาท)" class="w-full text-center font-bold text-blue-600 text-xl border border-blue-200 rounded-xl py-2 outline-none focus:border-blue-500 bg-white">
+          <input id="customPriceInput" type="number" min="5000" onkeydown="if(event.key==='Enter') submitOrder()" placeholder="ระบุยอดโอน (ขั้นต่ำ 5,000 บาท)" class="w-full text-center font-bold text-blue-600 text-xl border border-blue-200 rounded-xl py-2 outline-none focus:border-blue-500 bg-white">
         </div>
       </div>
 
       <!-- แท็บเลือกบัญชี -->
       <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl text-xs font-medium">
-        <button id="tabAcc1" onclick="switchPaymentTab('acc1')" class="py-2 rounded-lg bg-white text-blue-600 shadow-xs transition">บัญชีที่ 1 (สแกน QR)</button>
-        <button id="tabAcc2" onclick="switchPaymentTab('acc2')" class="py-2 rounded-lg text-slate-500 transition">บัญชีที่ 2 (เลขบัญชี)</button>
+        <button id="tabAcc1" onclick="switchPaymentTab('acc1')" class="py-2 rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer">บัญชีที่ 1 (สแกน QR)</button>
+        <button id="tabAcc2" onclick="switchPaymentTab('acc2')" class="py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer">บัญชีที่ 2 (เลขบัญชี)</button>
       </div>
 
       <!-- รายละเอียดบัญชีที่ 1 -->
@@ -395,7 +425,7 @@
             <p class="text-[11px] text-slate-400">เลขที่บัญชี</p>
             <p id="modalAcc2Number" class="text-base font-bold text-blue-600 tracking-wide">2065056192</p>
           </div>
-          <button type="button" onclick="copyText(document.getElementById('modalAcc2Number').innerText, this)" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3.5 py-2 rounded-xl transition">
+          <button type="button" onclick="copyText(document.getElementById('modalAcc2Number').innerText, this)" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3.5 py-2 rounded-xl transition cursor-pointer">
             คัดลอกเลขบัญชี
           </button>
         </div>
@@ -404,7 +434,7 @@
       <!-- แนบสลิป -->
       <div class="space-y-1.5">
         <label class="block text-xs font-semibold text-slate-700">แนบหลักฐานสลิปการโอนเงิน <span class="text-rose-500">*</span></label>
-        <div id="slipDropZone" onclick="document.getElementById('slipFileInput').click()" class="border-2 border-dashed border-slate-200 hover:border-blue-400 rounded-2xl p-4 text-center cursor-pointer transition">
+        <div id="slipDropZone" onclick="document.getElementById('slipFileInput').click()" class="border-2 border-dashed border-slate-200 hover:border-blue-400 hover:bg-blue-50/30 rounded-2xl p-4 text-center cursor-pointer transition">
           <img id="slipPreviewImg" src="" class="max-h-36 mx-auto rounded-xl hidden mb-2">
           <p id="slipPlaceholderText" class="text-xs text-blue-600 font-medium">คลิกเลือกรูปสลิป ลากวาง หรือกด Ctrl + V เพื่อวางรูป</p>
           <p class="text-[11px] text-slate-400 mt-0.5">รองรับไฟล์ภาพสลิปทุกธนาคาร (บีบอัดขนาดอัตโนมัติ)</p>
@@ -412,42 +442,99 @@
         </div>
       </div>
 
-      <button id="submitOrderBtn" onclick="submitOrder()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl transition shadow-sm">
+      <button id="submitOrderBtn" onclick="submitOrder()" class="btn-minimal w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl cursor-pointer">
         ยืนยันแจ้งโอนเงิน & รับรหัสออเดอร์
       </button>
     </div>
   </div>
 
-  <!-- ==================== MODAL รหัสออเดอร์สำเร็จ ==================== -->
+  <!-- ==================== MODAL รหัสออเดอร์สำเร็จ (เพิ่มเวลา & รายละเอียดบัญชี) ==================== -->
   <div id="successModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
       <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto">✓</div>
-      <h3 class="text-lg font-bold text-slate-900">แจ้งโอนเงินเรียบร้อยแล้ว!</h3>
-      <p class="text-xs text-slate-500">กรุณาคัดลอกรหัสออเดอร์ด้านล่างส่งให้แอดมินในแชท LINE หรือ Telegram</p>
-      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
-        <p class="text-xs text-blue-600 mb-1">รหัสออเดอร์ของคุณ</p>
-        <p id="generatedOrderCode" class="text-2xl font-bold text-blue-700 tracking-wider">FLH-XXXXXX</p>
+      <div>
+        <h3 class="text-lg font-bold text-slate-900">แจ้งโอนเงินเรียบร้อยแล้ว!</h3>
+        <p class="text-xs text-slate-500 mt-1">กรุณาคัดลอกใบสรุปรายการด้านล่างส่งให้แอดมินในแชท LINE หรือ Telegram</p>
       </div>
-      <button onclick="copyOrderSummary()" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-3 rounded-xl transition">
+
+      <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 space-y-3">
+        <div>
+          <p class="text-[11px] text-blue-600">รหัสออเดอร์ของคุณ</p>
+          <p id="generatedOrderCode" class="text-2xl font-bold text-blue-700 tracking-wider">FLH-XXXXXX</p>
+        </div>
+        <div class="border-t border-blue-200/70 pt-3 text-left text-xs space-y-1.5 text-slate-700">
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500 shrink-0">วัน-เวลาที่แจ้งโอน:</span>
+            <span id="summaryTime" class="font-semibold text-slate-900 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500 shrink-0">แพ็กเกจ:</span>
+            <span id="summaryPackage" class="font-semibold text-slate-900 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500 shrink-0">ยอดโอนชำระ:</span>
+            <span id="summaryAmount" class="font-bold text-blue-600 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500 shrink-0">โอนเข้าบัญชี:</span>
+            <span id="summaryAccount" class="font-semibold text-slate-900 text-right">-</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="copySummaryBtn" onclick="copyOrderSummary(this)" class="btn-minimal w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-3 rounded-xl cursor-pointer">
         คัดลอกใบสรุปรายการส่งแชท
       </button>
-      <button onclick="document.getElementById('successModal').classList.add('hidden')" class="w-full bg-slate-100 text-slate-600 text-xs font-medium py-2.5 rounded-xl">
+      <button onclick="document.getElementById('successModal').classList.add('hidden')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium py-2.5 rounded-xl transition cursor-pointer">
         ปิดหน้าต่าง
       </button>
     </div>
   </div>
 
-  <!-- ==================== MODAL เข้าสู่ระบบหลังบ้าน (ซ่อน) ==================== -->
+  <!-- ==================== MODAL เข้าสู่ระบบหลังบ้าน (กด Enter ได้) ==================== -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+    <form onsubmit="event.preventDefault(); verifyAdminLogin();" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-slate-900 text-base">เข้าสู่ระบบหลังบ้านแอดมิน</h3>
-        <button onclick="document.getElementById('adminLoginModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">✕</button>
+        <button type="button" onclick="document.getElementById('adminLoginModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
       </div>
-      <p class="text-xs text-slate-500">กรุณากรอกรหัสผ่านความปลอดภัย 10 หลัก (ตรวจสอบผ่าน Server)</p>
-      <input id="adminLoginInput" type="password" maxlength="10" placeholder="••••••••••" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-blue-500">
-      <button onclick="verifyAdminLogin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition">
+      <p class="text-xs text-slate-500">กรุณากรอกรหัสผ่านความปลอดภัย 10 หลัก (กด Enter เพื่อเข้าสู่ระบบ)</p>
+      <input id="adminLoginInput" type="password" maxlength="10" autocomplete="off" placeholder="••••••••••" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-blue-500">
+      <button type="submit" id="adminLoginBtn" class="btn-minimal w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl cursor-pointer">
         เข้าสู่ระบบ
+      </button>
+    </form>
+  </div>
+
+  <!-- ==================== MODAL ยืนยันรหัสผ่านสำหรับลบถาวร (กด Enter ได้) ==================== -->
+  <div id="confirmPasswordModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <form onsubmit="event.preventDefault(); executeConfirmedAction();" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-rose-600 text-base">ยืนยันรหัสผ่านแอดมิน</h3>
+        <button type="button" onclick="document.getElementById('confirmPasswordModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
+      </div>
+      <p id="confirmActionText" class="text-xs text-slate-500">กรุณากรอกรหัสผ่าน 10 หลักเพื่อยืนยันการลบข้อมูลถาวร (กด Enter เพื่อยืนยัน)</p>
+      <input id="confirmActionInput" type="password" maxlength="10" autocomplete="off" placeholder="••••••••••" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-rose-500">
+      <div class="flex gap-2">
+        <button type="button" onclick="document.getElementById('confirmPasswordModal').classList.add('hidden')" class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium py-3 rounded-xl cursor-pointer">ยกเลิก</button>
+        <button type="submit" class="w-2/3 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold py-3 rounded-xl transition cursor-pointer">ยืนยันลบถาวร</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== MODAL ประวัติการเข้าชม / เข้าใช้งานหลังบ้าน ==================== -->
+  <div id="accessLogsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">🛡 ประวัติการเข้าใช้งานระบบหลังบ้าน</h3>
+          <p class="text-xs text-slate-500">บันทึกอุปกรณ์ เบราว์เซอร์ IP และเวลาที่เข้าสู่ระบบล่าสุด</p>
+        </div>
+        <button onclick="document.getElementById('accessLogsModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="accessLogsList" class="max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-2xl px-3"></div>
+      <button onclick="document.getElementById('accessLogsModal').classList.add('hidden')" class="btn-minimal w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-3 rounded-xl cursor-pointer">
+        รับทราบ & เข้าจัดการระบบ
       </button>
     </div>
   </div>
@@ -465,14 +552,43 @@
     let currentSlipBase64 = '';
     let lastCreatedOrder = null;
 
-    // ตัวแปรแอดมิน (เก็บใน Memory ชั่วคราวระหว่างเปิดหน้า ไม่เก็บใน LocalStorage ป้องกันคนแงะ F12)
     let adminSessionPassword = '';
     let adminOrders = [];
     let adminTrash = [];
     let adminPackages = [];
     let adminAccounts = {};
+    let adminAccessLogs = [];
+    let pendingConfirmAction = null;
 
-    // โหลดข้อมูลหน้าบ้านตอนเปิดเว็บ
+    // ตรวจจับชื่อระบบปฏิบัติการและเบราว์เซอร์จริง (แทน Win32)
+    function getRealDeviceInfo() {
+      const ua = navigator.userAgent;
+      let os = 'Unknown OS';
+      if (/Windows NT 10\.0/.test(ua)) os = 'Windows 10/11 PC';
+      else if (/Windows/.test(ua)) os = 'Windows PC';
+      else if (/iPhone/.test(ua)) os = 'iPhone (iOS)';
+      else if (/iPad/.test(ua)) os = 'iPad (iPadOS)';
+      else if (/Android/.test(ua)) os = 'Android Mobile';
+      else if (/Mac OS X/.test(ua)) os = 'Mac / macOS';
+
+      let browser = 'Browser';
+      if (/Edg\//.test(ua)) browser = 'Microsoft Edge';
+      else if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) browser = 'Google Chrome';
+      else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) browser = 'Safari';
+      else if (/Firefox\//.test(ua)) browser = 'Firefox';
+
+      return `${os} • ${browser}`;
+    }
+
+    // ปิด Modal ด้วยปุ่ม Escape
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['paymentModal', 'successModal', 'adminLoginModal', 'confirmPasswordModal', 'accessLogsModal', 'slipViewerModal'].forEach(id => {
+          document.getElementById(id).classList.add('hidden');
+        });
+      }
+    });
+
     async function initStorefront() {
       try {
         const res = await fetch('/api/data');
@@ -488,23 +604,23 @@
     function renderStorePackages() {
       const grid = document.getElementById('packagesGrid');
       grid.innerHTML = storePackages.map((pkg, idx) => `
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 card-shadow flex flex-col justify-between hover:border-blue-300 transition">
+        <div class="card-minimal card-hover rounded-3xl p-6 flex flex-col justify-between group">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="bg-blue-50 text-blue-600 text-xs font-semibold px-3 py-1 rounded-full">รายการที่ ${idx + 1}</span>
+              <span class="bg-blue-50 group-hover:bg-blue-600 group-hover:text-white text-blue-600 text-xs font-semibold px-3 py-1 rounded-full transition-colors">รายการที่ ${idx + 1}</span>
               <span class="bg-slate-100 text-slate-500 text-xs px-3 py-1 rounded-full">ออกแบบและตัดต่อ</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">${pkg.name}</h3>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2">${pkg.name}</h3>
             <p class="text-xs text-slate-500 leading-relaxed mb-5">${pkg.desc}</p>
           </div>
           <div class="space-y-3">
-            <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl py-3.5 text-center">
+            <div class="bg-slate-50/90 group-hover:bg-blue-50/40 border border-slate-200/70 group-hover:border-blue-100 rounded-2xl py-3.5 text-center transition-colors">
               <p class="text-[11px] text-slate-400 mb-0.5">ราคาแพ็กเกจ</p>
               <p class="text-2xl font-bold text-blue-600">
                 ${pkg.isStartingPrice ? `เริ่มต้น ${Number(pkg.price).toLocaleString()} <span class="text-xs font-medium text-slate-600">บาท เป็นต้นไป</span>` : `${Number(pkg.price).toLocaleString()} <span class="text-xs font-medium text-slate-600">บาท</span>`}
               </p>
             </div>
-            <button onclick="openPaymentModal(${pkg.id})" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3 rounded-2xl transition shadow-xs">
+            <button onclick="openPaymentModal(${pkg.id})" class="btn-minimal w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3 rounded-2xl cursor-pointer">
               เลือกรายการ & แนบสลิป
             </button>
           </div>
@@ -512,7 +628,6 @@
       `).join('');
     }
 
-    // ระบบบีบอัดรูปภาพอัตโนมัติ (Canvas)
     function compressImage(file, maxWidth = 900) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -538,7 +653,6 @@
       });
     }
 
-    // เปิด Modal ชำระเงิน
     function openPaymentModal(pkgId) {
       selectedPackage = storePackages.find(p => p.id === pkgId);
       if (!selectedPackage) return;
@@ -554,7 +668,6 @@
         document.getElementById('fixedPriceDisplay').innerHTML = `${Number(selectedPackage.price).toLocaleString()} <span class="text-sm font-normal text-slate-600">บาท</span>`;
       }
 
-      // เติมข้อมูลบัญชี
       const a1 = storeAccounts.acc1 || {};
       const a2 = storeAccounts.acc2 || {};
       document.getElementById('modalAcc1Channel').innerText = a1.channel || 'TrueMoney Wallet / พร้อมเพย์';
@@ -574,7 +687,6 @@
       document.getElementById('modalAcc2Name').innerText = a2.name || '';
       document.getElementById('modalAcc2Number').innerText = a2.number || '';
 
-      // รีเซ็ตสลิป
       currentSlipBase64 = '';
       document.getElementById('slipPreviewImg').classList.add('hidden');
       document.getElementById('slipPlaceholderText').innerText = 'คลิกเลือกรูปสลิป ลากวาง หรือกด Ctrl + V เพื่อวางรูป';
@@ -592,13 +704,13 @@
       const t1 = document.getElementById('tabAcc1');
       const t2 = document.getElementById('tabAcc2');
       if (tab === 'acc1') {
-        t1.className = 'py-2 rounded-lg bg-white text-blue-600 shadow-xs transition';
-        t2.className = 'py-2 rounded-lg text-slate-500 transition';
+        t1.className = 'py-2 rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer';
+        t2.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer';
         document.getElementById('acc1Content').classList.remove('hidden');
         document.getElementById('acc2Content').classList.add('hidden');
       } else {
-        t2.className = 'py-2 rounded-lg bg-white text-blue-600 shadow-xs transition';
-        t1.className = 'py-2 rounded-lg text-slate-500 transition';
+        t2.className = 'py-2 rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer';
+        t1.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer';
         document.getElementById('acc2Content').classList.remove('hidden');
         document.getElementById('acc1Content').classList.add('hidden');
       }
@@ -613,7 +725,6 @@
       document.getElementById('slipPlaceholderText').innerText = 'เปลี่ยนรูปสลิป';
     }
 
-    // รองรับวางรูป Ctrl+V
     window.addEventListener('paste', async (e) => {
       if (document.getElementById('paymentModal').classList.contains('hidden')) return;
       const items = e.clipboardData?.items || [];
@@ -652,7 +763,13 @@
 
         lastCreatedOrder = data.order;
         closePaymentModal();
+
         document.getElementById('generatedOrderCode').innerText = data.order.id;
+        document.getElementById('summaryTime').innerText = data.order.createdAt;
+        document.getElementById('summaryPackage').innerText = data.order.packageName;
+        document.getElementById('summaryAmount').innerText = `${Number(data.order.amount).toLocaleString()} บาท`;
+        document.getElementById('summaryAccount').innerText = data.order.accountUsed;
+
         document.getElementById('successModal').classList.remove('hidden');
       } catch (err) {
         alert(err.message);
@@ -662,11 +779,13 @@
       }
     }
 
-    function copyOrderSummary() {
+    function copyOrderSummary(btn) {
       if (!lastCreatedOrder) return;
-      const text = `แจ้งโอนเงิน Freelance & Happy Shop\nรหัสออเดอร์: ${lastCreatedOrder.id}\nแพ็กเกจ: ${lastCreatedOrder.packageName}\nยอดโอน: ${Number(lastCreatedOrder.amount).toLocaleString()} บาท`;
+      const text = `แจ้งโอนเงิน Freelance & Happy Shop\nรหัสออเดอร์: ${lastCreatedOrder.id}\nวัน-เวลา: ${lastCreatedOrder.createdAt}\nแพ็กเกจ: ${lastCreatedOrder.packageName}\nยอดโอน: ${Number(lastCreatedOrder.amount).toLocaleString()} บาท\nโอนเข้าบัญชี: ${lastCreatedOrder.accountUsed}`;
       navigator.clipboard.writeText(text);
-      alert('คัดลอกใบสรุปรายการเรียบร้อย สามารถวางส่งให้แอดมินในแชทได้ทันที');
+      const old = btn.innerText;
+      btn.innerText = '✓ คัดลอกใบสรุปรายการเรียบร้อยแล้ว!';
+      setTimeout(() => btn.innerText = old, 2000);
     }
 
     function copyText(text, btn) {
@@ -677,6 +796,13 @@
     }
 
     // ==================== ระบบซ่อนทางเข้าหลังบ้าน ====================
+    function openAdminLoginModal() {
+      const input = document.getElementById('adminLoginInput');
+      input.value = '';
+      document.getElementById('adminLoginModal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 50); // โฟกัสช่องกรอกทันทีเพื่อให้พิมพ์และกด Enter ได้เลย
+    }
+
     let logoClickCount = 0;
     let logoClickTimer = null;
     document.getElementById('secretLogoTrigger').addEventListener('click', () => {
@@ -685,29 +811,55 @@
       logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1500);
       if (logoClickCount >= 5) {
         logoClickCount = 0;
-        document.getElementById('adminLoginInput').value = '';
-        document.getElementById('adminLoginModal').classList.remove('hidden');
+        openAdminLoginModal();
       }
     });
 
-    document.getElementById('secretFooterTrigger').addEventListener('dblclick', () => {
-      document.getElementById('adminLoginInput').value = '';
-      document.getElementById('adminLoginModal').classList.remove('hidden');
-    });
+    document.getElementById('secretFooterTrigger').addEventListener('dblclick', openAdminLoginModal);
 
     async function verifyAdminLogin() {
       const pass = document.getElementById('adminLoginInput').value.trim();
       if (!pass) return;
+      const btn = document.getElementById('adminLoginBtn');
+      btn.disabled = true;
+      btn.innerText = 'กำลังตรวจสอบ...';
+
       adminSessionPassword = pass;
-      const ok = await loadAdminData();
+      const ok = await loadAdminData(true); // true = บันทึกประวัติการเข้าใช้งานด้วย
+
+      btn.disabled = false;
+      btn.innerText = 'เข้าสู่ระบบ';
+
       if (ok) {
         document.getElementById('adminLoginModal').classList.add('hidden');
         document.getElementById('storefrontView').classList.add('hidden');
         document.getElementById('adminView').classList.remove('hidden');
+        openAccessLogsModal(); // เด้งหน้าประวัติการเข้าใช้งานหลังใส่รหัสผ่านทันที
       } else {
         adminSessionPassword = '';
         alert('รหัสผ่านไม่ถูกต้อง');
+        document.getElementById('adminLoginInput').focus();
       }
+    }
+
+    function openAccessLogsModal() {
+      const list = document.getElementById('accessLogsList');
+      if (!adminAccessLogs || adminAccessLogs.length === 0) {
+        list.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">ยังไม่มีประวัติการเข้าใช้งาน</div>`;
+      } else {
+        list.innerHTML = adminAccessLogs.map((log, idx) => `
+          <div class="py-3 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <p class="font-semibold text-slate-800">
+                ${log.device} ${idx === 0 ? '<span class="ml-1.5 bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full text-[10px]">เซสชันปัจจุบัน</span>' : ''}
+              </p>
+              <p class="text-[11px] text-slate-400">IP: ${log.ip}</p>
+            </div>
+            <span class="text-slate-500 font-medium whitespace-nowrap">${log.time}</span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('accessLogsModal').classList.remove('hidden');
     }
 
     function logoutAdmin() {
@@ -727,17 +879,21 @@
       return await res.json();
     }
 
-    async function loadAdminData() {
-      const data = await callAdminAPI('getAll');
+    async function loadAdminData(isLogin = false) {
+      const deviceInfo = getRealDeviceInfo();
+      const data = await callAdminAPI(isLogin ? 'login' : 'getAll', { deviceInfo });
       if (!data) return false;
 
       adminOrders = data.orders || [];
       adminTrash = data.trash || [];
       adminPackages = data.packages || [];
       adminAccounts = data.accounts || {};
+      adminAccessLogs = data.accessLogs || [];
 
-      document.getElementById('lastUpdatedTime').innerText = new Date().toLocaleTimeString('th-TH') + ' น.';
-      document.getElementById('deviceInfoBadge').innerText = `🖥 ${navigator.platform} • ${new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น.`;
+      const nowTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' น.';
+      const shortTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+      document.getElementById('lastUpdatedTime').innerText = nowTime;
+      document.getElementById('deviceInfoBadge').innerText = `🖥 ${deviceInfo} • ${shortTime}`;
 
       updateSummaryCards();
       renderOrdersTable();
@@ -779,14 +935,14 @@
       }
 
       tbody.innerHTML = filtered.map(o => `
-        <tr class="hover:bg-slate-50/70">
+        <tr class="hover:bg-blue-50/30 transition-colors">
           <td class="py-3.5 px-3 font-semibold text-blue-600 text-xs">${o.id}</td>
           <td class="py-3.5 px-3 text-xs text-slate-500">${o.createdAt}</td>
           <td class="py-3.5 px-3 text-xs font-medium text-slate-800 max-w-[160px]">${o.packageName}</td>
           <td class="py-3.5 px-3 text-xs font-bold text-slate-900">${Number(o.amount).toLocaleString()} บาท</td>
           <td class="py-3.5 px-3 text-xs text-slate-500 max-w-[160px]">${o.accountUsed}</td>
           <td class="py-3.5 px-3">
-            <button onclick="viewSlip('${o.slip}')" class="bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs px-3 py-1 rounded-lg font-medium">ดูสลิป</button>
+            <button onclick="viewSlip('${o.slip}')" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ดูสลิป</button>
           </td>
           <td class="py-3.5 px-3">
             ${o.status === 'approved'
@@ -795,9 +951,9 @@
           </td>
           <td class="py-3.5 px-3 text-right space-x-1.5 whitespace-nowrap">
             ${o.status === 'approved'
-              ? `<button onclick="changeOrderStatus('${o.id}', 'pending')" class="bg-amber-50 hover:bg-amber-100 text-amber-600 text-xs px-3 py-1 rounded-lg font-medium">ยกเลิกอนุมัติ</button>`
-              : `<button onclick="changeOrderStatus('${o.id}', 'approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-1 rounded-lg font-medium">อนุมัติ</button>`}
-            <button onclick="moveOrderToTrash('${o.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-500 text-xs px-2.5 py-1 rounded-lg font-medium">ลบ</button>
+              ? `<button onclick="changeOrderStatus('${o.id}', 'pending')" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ยกเลิกอนุมัติ</button>`
+              : `<button onclick="changeOrderStatus('${o.id}', 'approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">อนุมัติ</button>`}
+            <button onclick="moveOrderToTrash('${o.id}')" class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-500 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">ลบ</button>
           </td>
         </tr>
       `).join('');
@@ -814,17 +970,17 @@
       tbody.innerHTML = adminTrash.map(t => {
         const hoursPassed = ((Date.now() - t.deletedTimestamp) / (1000 * 60 * 60)).toFixed(1);
         return `
-          <tr>
+          <tr class="hover:bg-slate-50 transition-colors">
             <td class="py-3 px-3 text-xs font-semibold text-slate-600">${t.id}</td>
             <td class="py-3 px-3 text-xs text-slate-500">${t.deletedAt}</td>
             <td class="py-3 px-3 text-xs text-amber-600">ผ่านไปแล้ว ${hoursPassed} / 24 ชม.</td>
             <td class="py-3 px-3 text-xs text-slate-700">${t.packageName}</td>
             <td class="py-3 px-3 text-xs font-bold">${Number(t.amount).toLocaleString()} บาท</td>
             <td class="py-3 px-3 text-xs text-slate-500">${t.accountUsed}</td>
-            <td class="py-3 px-3"><button onclick="viewSlip('${t.slip}')" class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-lg">ดูสลิป</button></td>
+            <td class="py-3 px-3"><button onclick="viewSlip('${t.slip}')" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">ดูสลิป</button></td>
             <td class="py-3 px-3 text-right space-x-1.5">
-              <button onclick="restoreFromTrash('${t.id}')" class="bg-blue-50 text-blue-600 text-xs px-2.5 py-1 rounded-lg">กู้คืน</button>
-              <button onclick="deletePermanentSingle('${t.id}')" class="bg-rose-50 text-rose-600 text-xs px-2.5 py-1 rounded-lg">ลบถาวร</button>
+              <button onclick="restoreFromTrash('${t.id}')" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">กู้คืน</button>
+              <button onclick="requestPasswordConfirm('deleteSingle', '${t.id}')" class="bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">ลบถาวร</button>
             </td>
           </tr>
         `;
@@ -834,7 +990,7 @@
     function renderAdminPackagesForm() {
       const grid = document.getElementById('adminPackagesGrid');
       grid.innerHTML = adminPackages.map((pkg, i) => `
-        <div class="border border-slate-200/80 rounded-2xl p-5 space-y-3">
+        <div class="border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 space-y-3 transition-colors">
           <div class="flex items-center justify-between">
             <span class="font-bold text-blue-600 text-sm">รายการที่ ${i + 1}</span>
             ${pkg.isStartingPrice ? '<span class="bg-blue-50 text-blue-600 text-[11px] px-2.5 py-0.5 rounded-full">กำหนดราคาขั้นต่ำ</span>' : ''}
@@ -893,17 +1049,31 @@
       loadAdminData();
     }
 
-    async function deletePermanentSingle(orderId) {
-      const confirmPass = prompt('กรุณากรอกรหัสผ่านแอดมิน 10 หลักเพื่อยืนยันการลบถาวร:');
-      if (confirmPass !== adminSessionPassword) return alert('รหัสผ่านไม่ถูกต้อง');
-      await callAdminAPI('deletePermanent', { orderId });
-      loadAdminData();
+    // เปิด Modal ยืนยันรหัสผ่านแบบกด Enter ได้
+    function requestPasswordConfirm(type, orderId = null) {
+      pendingConfirmAction = { type, orderId };
+      const input = document.getElementById('confirmActionInput');
+      input.value = '';
+      document.getElementById('confirmActionText').innerText = type === 'emptyAllTrash'
+        ? 'ยืนยันรหัสผ่าน 10 หลักเพื่อล้างประวัติในถังขยะทั้งหมดถาวร (กด Enter เพื่อยืนยัน)'
+        : `ยืนยันรหัสผ่าน 10 หลักเพื่อลบออเดอร์ ${orderId} ถาวร (กด Enter เพื่อยืนยัน)`;
+      document.getElementById('confirmPasswordModal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
     }
 
-    async function emptyTrashWithPassword() {
-      const confirmPass = prompt('กรุณากรอกรหัสผ่านแอดมิน 10 หลักเพื่อล้างประวัติถาวรทั้งหมด:');
-      if (confirmPass !== adminSessionPassword) return alert('รหัสผ่านไม่ถูกต้อง');
-      await callAdminAPI('deletePermanent', {});
+    async function executeConfirmedAction() {
+      const pass = document.getElementById('confirmActionInput').value.trim();
+      if (pass !== adminSessionPassword) {
+        alert('รหัสผ่านไม่ถูกต้อง');
+        document.getElementById('confirmActionInput').focus();
+        return;
+      }
+      document.getElementById('confirmPasswordModal').classList.add('hidden');
+      if (pendingConfirmAction?.type === 'deleteSingle') {
+        await callAdminAPI('deletePermanent', { orderId: pendingConfirmAction.orderId });
+      } else if (pendingConfirmAction?.type === 'emptyAllTrash') {
+        await callAdminAPI('deletePermanent', {});
+      }
       loadAdminData();
     }
 
@@ -978,7 +1148,6 @@
       a.click();
     }
 
-    // เริ่มต้นโหลดหน้าเว็บ
     initStorefront();
   </script>
 </body>
