@@ -16,7 +16,7 @@ const DEFAULT_ACCOUNTS = {
     channel: 'TrueMoney Wallet / พร้อมเพย์',
     name: 'ธีรวัฒน์ กงเพชร',
     number: '140-**********-912',
-    qrImage: '' // เก็บ Base64 รูป QR Code
+    qrImage: ''
   },
   acc2: {
     bank: 'ธนาคารเกียรตินาคินภัทร (KKP)',
@@ -25,12 +25,51 @@ const DEFAULT_ACCOUNTS = {
   }
 };
 
-export default async function handler(req, res) {
-  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+function parseUserAgent(ua = '') {
+  let os = 'Desktop PC';
+  if (/Windows NT 10\.0/.test(ua)) os = 'Windows 10/11 PC';
+  else if (/Windows/.test(ua)) os = 'Windows PC';
+  else if (/iPhone/.test(ua)) os = 'iPhone (iOS)';
+  else if (/iPad/.test(ua)) os = 'iPad (iPadOS)';
+  else if (/Android/.test(ua)) os = 'Android Mobile';
+  else if (/Mac OS X/.test(ua)) os = 'Mac / macOS';
 
+  let browser = 'Browser';
+  if (/Edg\//.test(ua)) browser = 'Microsoft Edge';
+  else if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) browser = 'Google Chrome';
+  else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) browser = 'Safari';
+  else if (/Firefox\//.test(ua)) browser = 'Firefox';
+
+  return `${os} • ${browser}`;
+}
+
+export default async function handler(req, res) {
   try {
-    let packages = await redis.get('fhs_packages');
-    let accounts = await redis.get('fhs_accounts');
+    // ตรวจสอบรหัสผ่านจุดที่ 3 เพื่อดูประวัติเครื่องที่เข้าชมเว็บและหลังบ้าน
+    if (req.method === 'POST' && req.body?.action === 'getLogs') {
+      const savedLogsPass = (await redis.get('fhs_logs_password')) || '9988776655';
+      if (String(req.body.password) !== String(savedLogsPass)) {
+        return res.status(401).json({ error: 'รหัสผ่านดูประวัติการเข้าชมไม่ถูกต้อง' });
+      }
+
+      const [visitorLogs, adminLogs] = await Promise.all([
+        redis.get('fhs_visitor_logs'),
+        redis.get('fhs_access_logs')
+      ]);
+
+      return res.status(200).json({
+        success: true,
+        visitorLogs: Array.isArray(visitorLogs) ? visitorLogs : [],
+        adminLogs: Array.isArray(adminLogs) ? adminLogs : []
+      });
+    }
+
+    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+
+    let [packages, accounts] = await Promise.all([
+      redis.get('fhs_packages'),
+      redis.get('fhs_accounts')
+    ]);
 
     if (!packages) {
       packages = DEFAULT_PACKAGES;
@@ -40,6 +79,24 @@ export default async function handler(req, res) {
       accounts = DEFAULT_ACCOUNTS;
       await redis.set('fhs_accounts', accounts);
     }
+
+    // บันทึกประวัติเครื่องและ IP ที่เข้ามาเปิดหน้าเว็บ
+    const ua = req.headers['user-agent'] || '';
+    const forwarded = req.headers['x-forwarded-for'];
+    const ip = forwarded ? forwarded.split(',')[0].trim() : (req.socket?.remoteAddress || 'Unknown IP');
+    const nowStr = new Date().toLocaleString('th-TH', {
+      timeZone: 'Asia/Bangkok',
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
+    }) + ' น.';
+
+    const visitorLogs = (await redis.get('fhs_visitor_logs')) || [];
+    visitorLogs.unshift({
+      id: Date.now(),
+      device: parseUserAgent(ua),
+      ip,
+      time: nowStr
+    });
+    await redis.set('fhs_visitor_logs', visitorLogs.slice(0, 40));
 
     return res.status(200).json({ packages, accounts });
   } catch (error) {
