@@ -45,23 +45,24 @@
       border-color: #bfdbfe;
       transform: translateY(-2px);
     }
-    @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-24px); }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(24px); }
       to { opacity: 1; transform: translateX(0); }
     }
     .toast-enter {
-      animation: slideInLeft 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: slideInRight 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
-  <!-- TOAST NOTIFICATION CONTAINER (มุมซ้ายล่าง) -->
-  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-xs w-full"></div>
+  <!-- TOAST NOTIFICATION CONTAINER (มุมขวาล่าง) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-xs w-full items-end"></div>
 
   <!-- HEADER -->
   <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- ทางเข้าหลังบ้านทางเดียว: คลิกที่โลโก้ FH 5 ครั้งติดกัน -->
       <div class="flex items-center gap-3 select-none cursor-pointer group" id="secretLogoTrigger" title="Freelance & Happy Shop">
         <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-lg shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:bg-blue-700">
           FH
@@ -149,7 +150,7 @@
   <!-- ==================== ADMIN VIEW (ระบบหลังบ้าน) ==================== -->
   <main id="adminView" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
     
-    <!-- แถบหัวข้อแอดมิน (จัดเรียงปุ่มบรรทัดเดียวตามภาพ) -->
+    <!-- แถบหัวข้อแอดมิน -->
     <section class="card-minimal rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <div class="flex flex-wrap items-center gap-2.5 mb-1">
@@ -245,7 +246,7 @@
               <h3 class="font-bold text-slate-900 text-base">ประวัติการลบรายการ (ถังขยะ)</h3>
               <span id="trashCountBadge" class="bg-slate-100 text-slate-600 text-xs px-2.5 py-0.5 rounded-full">0 รายการ</span>
             </div>
-            <p class="text-xs text-slate-500">ป้องกันการลบพลาด: ลบถาวรได้เมื่อครบ 24 ชม. หรือยืนยันรหัสผ่านแอดมินทันที</p>
+            <p class="text-xs text-slate-500">ป้องกันการลบพลาด: ลบถาวรได้เมื่อครบ 24 ชม. หรือยืนยันรหัสผ่านล้างประวัติทันที</p>
           </div>
         </div>
         <button onclick="requestPasswordConfirm('emptyAllTrash')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-medium px-4 py-2 rounded-xl transition cursor-pointer">
@@ -287,11 +288,11 @@
       <div id="adminPackagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ตั้งค่าบัญชีรับเงินทั้ง 2 บัญชีและระบบความปลอดภัย -->
+    <!-- ตั้งค่าบัญชีรับเงินทั้ง 2 บัญชีและระบบความปลอดภัยแยก 3 จุด -->
     <section class="card-minimal rounded-3xl p-6 space-y-5">
       <div>
-        <h3 class="font-bold text-slate-900 text-lg">ตั้งค่าบัญชีรับเงินทั้ง 2 บัญชีและระบบความปลอดภัย</h3>
-        <p class="text-xs text-slate-500">อัปโหลดรูป QR Code ต้นฉบับ แก้ไขข้อมูลบัญชีธนาคาร และเปลี่ยนรหัสผ่านเข้าสู่ระบบหลังบ้าน</p>
+        <h3 class="font-bold text-slate-900 text-lg">ตั้งค่าบัญชีรับเงินทั้ง 2 บัญชีและรหัสผ่านความปลอดภัย 3 จุด</h3>
+        <p class="text-xs text-slate-500">อัปโหลดรูป QR Code ต้นฉบับ แก้ไขข้อมูลบัญชีธนาคาร และแยกตั้งรหัสผ่าน 10 หลักสำหรับแต่ละส่วน</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -330,9 +331,9 @@
           </div>
         </div>
 
-        <!-- บัญชีที่ 2 & รหัสผ่าน -->
-        <div class="flex flex-col justify-between gap-5">
-          <div class="border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 space-y-3.5 transition-colors">
+        <!-- บัญชีที่ 2 & รหัสผ่าน 3 จุด -->
+        <div class="flex flex-col justify-between gap-4">
+          <div class="border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 space-y-3 transition-colors">
             <div class="flex items-center justify-between">
               <span class="font-bold text-blue-600 text-sm">บัญชีที่ 2 (ธนาคารเกียรตินาคินภัทร)</span>
               <span class="bg-blue-50 text-blue-600 text-xs px-2.5 py-0.5 rounded-full font-medium">โอนเลขบัญชี</span>
@@ -351,13 +352,25 @@
             </div>
           </div>
 
+          <!-- กล่องตั้งรหัสผ่านแยก 3 จุด -->
           <div class="border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 space-y-3 transition-colors">
-            <label class="block font-bold text-slate-800 text-sm">รหัสผ่านเข้าสู่ระบบหลังบ้าน (10 หลัก)</label>
-            <input id="adminNewPassword" type="text" maxlength="10" pattern="\d{10}" onkeydown="if(event.key==='Enter') saveAccountAndSecurity()" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-wider outline-none focus:border-blue-500 transition-colors" placeholder="ตัวเลข 10 หลัก">
+            <h4 class="font-bold text-slate-800 text-sm">ตั้งรหัสผ่านความปลอดภัยแยก 3 จุด (ตัวเลข 10 หลัก)</h4>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">1. รหัสผ่านเข้าสู่ระบบหลังบ้าน (กดโลโก้ FH 5 ครั้ง)</label>
+              <input id="passAdminInput" type="text" maxlength="10" pattern="\d{10}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-mono tracking-wider outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">2. รหัสผ่านล้างประวัติในถังขยะถาวร</label>
+              <input id="passTrashInput" type="text" maxlength="10" pattern="\d{10}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-mono tracking-wider outline-none focus:border-rose-500">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 mb-1">3. รหัสผ่านดูประวัติเครื่อง/IP เข้าชมเว็บ (กดแถบล่างสุด)</label>
+              <input id="passLogsInput" type="text" maxlength="10" pattern="\d{10}" onkeydown="if(event.key==='Enter') saveAccountAndSecurity()" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-mono tracking-wider outline-none focus:border-emerald-500">
+            </div>
           </div>
 
           <button onclick="saveAccountAndSecurity()" class="btn-minimal w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl cursor-pointer">
-            บันทึกการตั้งค่าบัญชีและรหัสผ่าน
+            บันทึกการตั้งค่าบัญชีและรหัสผ่านทั้ง 3 จุด
           </button>
         </div>
       </div>
@@ -365,10 +378,10 @@
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER (คลิก/ดับเบิลคลิกเพื่อดูประวัติเครื่องและ IP เข้าชมเว็บและหลังบ้าน ไม่เกี่ยวกับเข้าหลังบ้าน) -->
   <footer class="bg-white border-t border-slate-200/80 py-5 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <div id="secretFooterTrigger" class="cursor-pointer select-none hover:text-slate-600 transition-colors">
+      <div id="secretLogsTrigger" class="cursor-pointer select-none hover:text-slate-600 transition-colors" title="คลิกเพื่อตรวจสอบประวัติการเข้าชม">
         ● © 2026 Freelance & Happy Shop • ระบบแจ้งโอนเงินอัตโนมัติ
       </div>
       <div class="flex items-center gap-3">
@@ -404,11 +417,14 @@
         <button id="tabAcc2" onclick="switchPaymentTab('acc2')" class="py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer">บัญชีที่ 2 (เลขบัญชี)</button>
       </div>
 
-      <!-- รายละเอียดบัญชีที่ 1 -->
+      <!-- รายละเอียดบัญชีที่ 1 + ปุ่มกดขยาย QR -->
       <div id="acc1Content" class="border border-slate-200/80 rounded-2xl p-4 text-center space-y-3">
         <p id="modalAcc1Channel" class="text-sm font-bold text-blue-600">TrueMoney Wallet / พร้อมเพย์</p>
-        <div id="modalQrWrapper" class="flex flex-col items-center">
-          <img id="modalQrImg" src="" alt="QR Code" class="max-h-48 rounded-xl border border-slate-200 hidden">
+        <div id="modalQrWrapper" class="flex flex-col items-center space-y-2.5">
+          <img id="modalQrImg" src="" alt="QR Code" onclick="zoomQrImage()" class="max-h-48 rounded-xl border border-slate-200 hidden cursor-zoom-in hover:opacity-95 transition">
+          <button id="zoomQrBtn" type="button" onclick="zoomQrImage()" class="hidden inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-medium px-3.5 py-1.5 rounded-full transition cursor-pointer">
+            🔍 ขยายดู QR ขนาดใหญ่
+          </button>
           <div id="modalNoQrText" class="text-xs text-slate-400 py-8 bg-slate-50 w-full rounded-xl">ยังไม่ได้อัปโหลดรูป QR Code</div>
         </div>
         <div class="pt-2 border-t border-slate-100">
@@ -498,29 +514,29 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL เข้าสู่ระบบหลังบ้าน ==================== -->
+  <!-- ==================== MODAL รหัสผ่านจุดที่ 1: เข้าสู่ระบบหลังบ้าน (โลโก้ FH) ==================== -->
   <div id="adminLoginModal" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <form onsubmit="event.preventDefault(); verifyAdminLogin();" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-slate-900 text-base">เข้าสู่ระบบหลังบ้านแอดมิน</h3>
         <button type="button" onclick="document.getElementById('adminLoginModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
       </div>
-      <p class="text-xs text-slate-500">กรุณากรอกรหัสผ่านความปลอดภัย 10 หลัก (กด Enter เพื่อเข้าสู่ระบบ)</p>
+      <p class="text-xs text-slate-500">กรุณากรอกรหัสผ่านเข้าหลังบ้าน 10 หลัก (กด Enter เพื่อยืนยัน)</p>
       <input id="adminLoginInput" type="password" maxlength="10" autocomplete="off" placeholder="••••••••••" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-blue-500">
       <button type="submit" id="adminLoginBtn" class="btn-minimal w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl cursor-pointer">
-        เข้าสู่ระบบ
+        เข้าสู่ระบบหลังบ้าน
       </button>
     </form>
   </div>
 
-  <!-- ==================== MODAL ยืนยันรหัสผ่านสำหรับลบถาวร ==================== -->
+  <!-- ==================== MODAL รหัสผ่านจุดที่ 2: ล้างประวัติถาวร ==================== -->
   <div id="confirmPasswordModal" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <form onsubmit="event.preventDefault(); executeConfirmedAction();" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-rose-600 text-base">ยืนยันรหัสผ่านแอดมิน</h3>
+        <h3 class="font-bold text-rose-600 text-base">ยืนยันรหัสผ่านล้างประวัติถาวร</h3>
         <button type="button" onclick="document.getElementById('confirmPasswordModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
       </div>
-      <p id="confirmActionText" class="text-xs text-slate-500">กรุณากรอกรหัสผ่าน 10 หลักเพื่อยืนยันการลบข้อมูลถาวร</p>
+      <p id="confirmActionText" class="text-xs text-slate-500">กรุณากรอกรหัสผ่านสำหรับล้างประวัติ 10 หลัก (กด Enter เพื่อยืนยัน)</p>
       <input id="confirmActionInput" type="password" maxlength="10" autocomplete="off" placeholder="••••••••••" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-rose-500">
       <div class="flex gap-2">
         <button type="button" onclick="document.getElementById('confirmPasswordModal').classList.add('hidden')" class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium py-3 rounded-xl cursor-pointer">ยกเลิก</button>
@@ -529,9 +545,51 @@
     </form>
   </div>
 
-  <!-- ==================== MODAL ดูสลิปขนาดใหญ่ ==================== -->
-  <div id="slipViewerModal" onclick="this.classList.add('hidden')" class="fixed inset-0 z-40 hidden bg-slate-900/80 flex items-center justify-center p-4 cursor-zoom-out">
-    <img id="fullSlipImg" src="" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl">
+  <!-- ==================== MODAL รหัสผ่านจุดที่ 3: ดูประวัติเครื่องและ IP เข้าชม ==================== -->
+  <div id="logsAuthModal" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <form onsubmit="event.preventDefault(); verifyAndLoadLogs();" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-base">ตรวจสอบประวัติเครื่องและ IP เข้าชม</h3>
+        <button type="button" onclick="document.getElementById('logsAuthModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">กรุณากรอกรหัสผ่านดูประวัติเข้าชม 10 หลัก (กด Enter เพื่อยืนยัน)</p>
+      <input id="logsAuthInput" type="password" maxlength="10" autocomplete="off" placeholder="••••••••••" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-widest outline-none focus:border-emerald-500">
+      <button type="submit" id="logsAuthBtn" class="btn-minimal w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl cursor-pointer">
+        ดูประวัติการเข้าชม
+      </button>
+    </form>
+  </div>
+
+  <!-- ==================== MODAL แสดงรายการประวัติเครื่อง/IP (แยกหน้าเว็บ vs หลังบ้าน) ==================== -->
+  <div id="accessLogsModal" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">🛡 ประวัติอุปกรณ์และ IP ที่เข้าใช้งาน</h3>
+          <p class="text-xs text-slate-500">แยกบันทึกการเข้าดูหน้าเว็บไซต์และการเข้าสู่ระบบหลังบ้าน</p>
+        </div>
+        <button onclick="document.getElementById('accessLogsModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <!-- แท็บสลับดูประวัติหน้าเว็บ / หลังบ้าน -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl text-xs font-medium">
+        <button id="tabVisitorLogs" onclick="switchLogTab('visitor')" class="py-2 rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer">เข้าชมหน้าเว็บ (<span id="visitorLogCount">0</span>)</button>
+        <button id="tabAdminLogs" onclick="switchLogTab('admin')" class="py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer">เข้าสู่ระบบหลังบ้าน (<span id="adminLogCount">0</span>)</button>
+      </div>
+
+      <div id="visitorLogsContainer" class="max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-2xl px-3"></div>
+      <div id="adminLogsContainer" class="hidden max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-2xl px-3"></div>
+
+      <button onclick="document.getElementById('accessLogsModal').classList.add('hidden')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-3 rounded-xl transition cursor-pointer">
+        ปิดหน้าต่าง
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ดูสลิป / QR ขนาดใหญ่ ==================== -->
+  <div id="slipViewerModal" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 hidden bg-slate-900/85 backdrop-blur-xs flex flex-col items-center justify-center p-4 cursor-zoom-out gap-3">
+    <img id="fullSlipImg" src="" class="max-h-[82vh] max-w-full rounded-2xl shadow-2xl bg-white">
+    <span class="text-xs text-white/80 bg-black/40 px-3.5 py-1.5 rounded-full">คลิกที่ใดก็ได้เพื่อปิดภาพขยาย</span>
   </div>
 
   <script>
@@ -549,7 +607,7 @@
     let adminAccounts = {};
     let pendingConfirmAction = null;
 
-    // ==================== TOAST NOTIFICATION (เด้งแจ้งเตือนทางซ้ายล่าง) ====================
+    // ==================== TOAST NOTIFICATION (เด้งทางขวาล่าง) ====================
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -567,7 +625,7 @@
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translateX(-16px)';
+        toast.style.transform = 'translateX(16px)';
         toast.style.transition = 'all 0.25s ease';
         setTimeout(() => toast.remove(), 250);
       }, 2600);
@@ -594,7 +652,7 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        ['paymentModal', 'successModal', 'adminLoginModal', 'confirmPasswordModal', 'slipViewerModal'].forEach(id => {
+        ['paymentModal', 'successModal', 'adminLoginModal', 'confirmPasswordModal', 'logsAuthModal', 'accessLogsModal', 'slipViewerModal'].forEach(id => {
           document.getElementById(id).classList.add('hidden');
         });
       }
@@ -688,9 +746,11 @@
       if (a1.qrImage) {
         document.getElementById('modalQrImg').src = a1.qrImage;
         document.getElementById('modalQrImg').classList.remove('hidden');
+        document.getElementById('zoomQrBtn').classList.remove('hidden');
         document.getElementById('modalNoQrText').classList.add('hidden');
       } else {
         document.getElementById('modalQrImg').classList.add('hidden');
+        document.getElementById('zoomQrBtn').classList.add('hidden');
         document.getElementById('modalNoQrText').classList.remove('hidden');
       }
 
@@ -704,6 +764,13 @@
 
       switchPaymentTab('acc1');
       document.getElementById('paymentModal').classList.remove('hidden');
+    }
+
+    function zoomQrImage() {
+      const qrSrc = document.getElementById('modalQrImg').src;
+      if (!qrSrc) return;
+      document.getElementById('fullSlipImg').src = qrSrc;
+      document.getElementById('slipViewerModal').classList.remove('hidden');
     }
 
     function closePaymentModal() {
@@ -805,7 +872,7 @@
       showToast(toastMsg, 'success');
     }
 
-    // ==================== ระบบหลังบ้าน (ลื่นไหลแบบ Optimistic UI) ====================
+    // ==================== จุดที่ 1: เข้าหลังบ้านผ่านโลโก้ FH 5 ครั้งเท่านั้น ====================
     function openAdminLoginModal() {
       const input = document.getElementById('adminLoginInput');
       input.value = '';
@@ -825,8 +892,93 @@
       }
     });
 
-    document.getElementById('secretFooterTrigger').addEventListener('dblclick', openAdminLoginModal);
+    // ==================== จุดที่ 3: ดูประวัติเครื่อง/IP เข้าชมผ่านแถบ Footer ====================
+    document.getElementById('secretLogsTrigger').addEventListener('click', () => {
+      const input = document.getElementById('logsAuthInput');
+      input.value = '';
+      document.getElementById('logsAuthModal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    });
 
+    async function verifyAndLoadLogs() {
+      const pass = document.getElementById('logsAuthInput').value.trim();
+      if (!pass) return;
+      const btn = document.getElementById('logsAuthBtn');
+      btn.disabled = true;
+      btn.innerText = 'กำลังตรวจสอบ...';
+
+      try {
+        const res = await fetch('/api/data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'getLogs', password: pass })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'รหัสผ่านไม่ถูกต้อง');
+
+        document.getElementById('logsAuthModal').classList.add('hidden');
+        renderLogsLists(data.visitorLogs || [], data.adminLogs || []);
+        document.getElementById('accessLogsModal').classList.remove('hidden');
+        showToast('ยืนยันรหัสผ่านดูประวัติเข้าชมสำเร็จ', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+        document.getElementById('logsAuthInput').focus();
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'ดูประวัติการเข้าชม';
+      }
+    }
+
+    function renderLogsLists(visitorLogs, adminLogs) {
+      document.getElementById('visitorLogCount').innerText = visitorLogs.length;
+      document.getElementById('adminLogCount').innerText = adminLogs.length;
+
+      const vContainer = document.getElementById('visitorLogsContainer');
+      vContainer.innerHTML = visitorLogs.length === 0
+        ? '<div class="py-6 text-center text-xs text-slate-400">ยังไม่มีประวัติเข้าชมหน้าเว็บ</div>'
+        : visitorLogs.map(l => `
+          <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <p class="font-semibold text-slate-800">${l.device}</p>
+              <p class="text-[11px] text-slate-400">IP: ${l.ip}</p>
+            </div>
+            <span class="text-slate-500 whitespace-nowrap">${l.time}</span>
+          </div>
+        `).join('');
+
+      const aContainer = document.getElementById('adminLogsContainer');
+      aContainer.innerHTML = adminLogs.length === 0
+        ? '<div class="py-6 text-center text-xs text-slate-400">ยังไม่มีประวัติเข้าสู่ระบบหลังบ้าน</div>'
+        : adminLogs.map(l => `
+          <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <p class="font-semibold text-blue-700">${l.device}</p>
+              <p class="text-[11px] text-slate-400">IP: ${l.ip}</p>
+            </div>
+            <span class="text-slate-500 whitespace-nowrap">${l.time}</span>
+          </div>
+        `).join('');
+
+      switchLogTab('visitor');
+    }
+
+    function switchLogTab(tab) {
+      const tV = document.getElementById('tabVisitorLogs');
+      const tA = document.getElementById('tabAdminLogs');
+      if (tab === 'visitor') {
+        tV.className = 'py-2 rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer';
+        tA.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer';
+        document.getElementById('visitorLogsContainer').classList.remove('hidden');
+        document.getElementById('adminLogsContainer').classList.add('hidden');
+      } else {
+        tA.className = 'py-2 rounded-lg bg-white text-blue-600 shadow-xs transition cursor-pointer';
+        tV.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer';
+        document.getElementById('adminLogsContainer').classList.remove('hidden');
+        document.getElementById('visitorLogsContainer').classList.add('hidden');
+      }
+    }
+
+    // ==================== ระบบหลังบ้าน ====================
     async function verifyAdminLogin() {
       const pass = document.getElementById('adminLoginInput').value.trim();
       if (!pass) return;
@@ -835,10 +987,10 @@
       btn.innerText = 'กำลังเข้าสู่ระบบ...';
 
       adminSessionPassword = pass;
-      const ok = await loadAdminData(false);
+      const ok = await loadAdminData(false, true);
 
       btn.disabled = false;
-      btn.innerText = 'เข้าสู่ระบบ';
+      btn.innerText = 'เข้าสู่ระบบหลังบ้าน';
 
       if (ok) {
         document.getElementById('adminLoginModal').classList.add('hidden');
@@ -866,20 +1018,21 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password: adminSessionPassword, action, payload })
       });
-      if (!res.ok) return null;
-      return await res.json();
+      const data = await res.json().catch(() => null);
+      if (!res.ok) return { error: data?.error || 'เกิดข้อผิดพลาด' };
+      return data;
     }
 
-    async function loadAdminData(showNotify = false) {
-      const data = await callAdminAPI('getAll');
-      if (!data) return false;
+    async function loadAdminData(showNotify = false, isLogin = false) {
+      const deviceInfo = getRealDeviceInfo();
+      const data = await callAdminAPI(isLogin ? 'login' : 'getAll', { deviceInfo });
+      if (!data || data.error) return false;
 
       adminOrders = data.orders || [];
       adminTrash = data.trash || [];
       adminPackages = data.packages || [];
       adminAccounts = data.accounts || {};
 
-      const deviceInfo = getRealDeviceInfo();
       const nowTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' น.';
       const shortTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
       document.getElementById('lastUpdatedTime').innerText = nowTime;
@@ -889,7 +1042,7 @@
       renderOrdersTable();
       renderTrashTable();
       renderAdminPackagesForm();
-      renderAdminAccountsForm(data.currentPassword);
+      renderAdminPasswordsAndAccounts(data.passwords || {});
 
       if (showNotify) showToast('รีเฟรชข้อมูลล่าสุดเรียบร้อยแล้ว', 'info');
       return true;
@@ -929,10 +1082,10 @@
       tbody.innerHTML = filtered.map(o => `
         <tr class="hover:bg-blue-50/30 transition-colors">
           <td class="py-3.5 px-3 font-semibold text-blue-600 text-xs">${o.id}</td>
-          <td class="py-3.5 px-3 text-xs text-slate-500">${o.createdAt}</td>
+          <td class="py-3.5 px-3 text-xs text-slate-500">${o.createdAt || '-'}</td>
           <td class="py-3.5 px-3 text-xs font-medium text-slate-800 max-w-[160px]">${o.packageName}</td>
           <td class="py-3.5 px-3 text-xs font-bold text-slate-900">${Number(o.amount).toLocaleString()} บาท</td>
-          <td class="py-3.5 px-3 text-xs text-slate-500 max-w-[160px]">${o.accountUsed}</td>
+          <td class="py-3.5 px-3 text-xs text-slate-500 max-w-[160px]">${o.accountUsed || '-'}</td>
           <td class="py-3.5 px-3">
             <button onclick="viewOrderSlip('${o.id}')" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ดูสลิป</button>
           </td>
@@ -968,7 +1121,7 @@
             <td class="py-3 px-3 text-xs text-amber-600">ผ่านไปแล้ว ${hoursPassed} / 24 ชม.</td>
             <td class="py-3 px-3 text-xs text-slate-700">${t.packageName}</td>
             <td class="py-3 px-3 text-xs font-bold">${Number(t.amount).toLocaleString()} บาท</td>
-            <td class="py-3 px-3 text-xs text-slate-500">${t.accountUsed}</td>
+            <td class="py-3 px-3 text-xs text-slate-500">${t.accountUsed || '-'}</td>
             <td class="py-3 px-3"><button onclick="viewTrashSlip('${t.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">ดูสลิป</button></td>
             <td class="py-3 px-3 text-right space-x-1.5">
               <button onclick="restoreFromTrash('${t.id}')" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">กู้คืน</button>
@@ -1005,7 +1158,7 @@
       `).join('');
     }
 
-    function renderAdminAccountsForm(currentPassword) {
+    function renderAdminPasswordsAndAccounts(passwords) {
       const a1 = adminAccounts.acc1 || {};
       const a2 = adminAccounts.acc2 || {};
       document.getElementById('acc1Channel').value = a1.channel || '';
@@ -1022,17 +1175,17 @@
       document.getElementById('acc2Bank').value = a2.bank || '';
       document.getElementById('acc2Name').value = a2.name || '';
       document.getElementById('acc2Number').value = a2.number || '';
-      document.getElementById('adminNewPassword').value = currentPassword || '';
+
+      document.getElementById('passAdminInput').value = passwords.adminPassword || '';
+      document.getElementById('passTrashInput').value = passwords.trashPassword || '';
+      document.getElementById('passLogsInput').value = passwords.logsPassword || '';
     }
 
-    // ==================== OPTIMISTIC UI (เปลี่ยนหน้าจอทันที ไม่หน่วง) ====================
     function changeOrderStatus(orderId, status) {
       adminOrders = adminOrders.map(o => o.id === orderId ? { ...o, status } : o);
       updateSummaryCards();
       renderOrdersTable();
       showToast(status === 'approved' ? `อนุมัติออเดอร์ ${orderId} แล้ว` : `ยกเลิกอนุมัติ ${orderId} แล้ว`, status === 'approved' ? 'success' : 'warning');
-
-      // ส่งอัปเดตไป Server เบื้องหลัง
       callAdminAPI('toggleStatus', { orderId, status });
     }
 
@@ -1051,7 +1204,6 @@
       renderOrdersTable();
       renderTrashTable();
       showToast(`ย้ายออเดอร์ ${orderId} ลงถังขยะแล้ว`, 'info');
-
       callAdminAPI('moveToTrash', { orderId });
     }
 
@@ -1067,40 +1219,46 @@
       renderOrdersTable();
       renderTrashTable();
       showToast(`กู้คืนออเดอร์ ${orderId} กลับมาแล้ว`, 'success');
-
       callAdminAPI('restoreTrash', { orderId });
     }
 
+    // ==================== จุดที่ 2: ยืนยันรหัสผ่านแยกสำหรับล้างประวัติถาวร ====================
     function requestPasswordConfirm(type, orderId = null) {
       pendingConfirmAction = { type, orderId };
       const input = document.getElementById('confirmActionInput');
       input.value = '';
       document.getElementById('confirmActionText').innerText = type === 'emptyAllTrash'
-        ? 'ยืนยันรหัสผ่าน 10 หลักเพื่อล้างประวัติในถังขยะทั้งหมดถาวร (กด Enter)'
-        : `ยืนยันรหัสผ่าน 10 หลักเพื่อลบออเดอร์ ${orderId} ถาวร (กด Enter)`;
+        ? 'กรอกรหัสผ่านล้างประวัติ 10 หลักเพื่อล้างถังขยะทั้งหมดถาวร (กด Enter)'
+        : `กรอกรหัสผ่านล้างประวัติ 10 หลักเพื่อลบออเดอร์ ${orderId} ถาวร (กด Enter)`;
       document.getElementById('confirmPasswordModal').classList.remove('hidden');
       setTimeout(() => input.focus(), 50);
     }
 
-    function executeConfirmedAction() {
+    async function executeConfirmedAction() {
       const pass = document.getElementById('confirmActionInput').value.trim();
-      if (pass !== adminSessionPassword) {
-        showToast('รหัสผ่านไม่ถูกต้อง', 'error');
+      if (!pass) return;
+
+      const res = await callAdminAPI('deletePermanent', {
+        orderId: pendingConfirmAction?.type === 'deleteSingle' ? pendingConfirmAction.orderId : null,
+        confirmTrashPassword: pass
+      });
+
+      if (res?.error) {
+        showToast(res.error, 'error');
         document.getElementById('confirmActionInput').focus();
         return;
       }
+
       document.getElementById('confirmPasswordModal').classList.add('hidden');
       if (pendingConfirmAction?.type === 'deleteSingle') {
         const id = pendingConfirmAction.orderId;
         adminTrash = adminTrash.filter(t => t.id !== id);
         renderTrashTable();
-        showToast(`ลบออเดอร์ ${id} ถาวรแล้ว`, 'warning');
-        callAdminAPI('deletePermanent', { orderId: id });
+        showToast(`ลบออเดอร์ ${id} ถาวรเรียบร้อยแล้ว`, 'warning');
       } else if (pendingConfirmAction?.type === 'emptyAllTrash') {
         adminTrash = [];
         renderTrashTable();
         showToast('ล้างประวัติในถังขยะทั้งหมดถาวรแล้ว', 'warning');
-        callAdminAPI('deletePermanent', {});
       }
     }
 
@@ -1133,9 +1291,12 @@
     }
 
     async function saveAccountAndSecurity() {
-      const newPassword = document.getElementById('adminNewPassword').value.trim();
-      if (!/^\d{10}$/.test(newPassword)) {
-        return showToast('รหัสผ่านต้องเป็นตัวเลข 10 หลักเท่านั้น', 'warning');
+      const newAdminPassword = document.getElementById('passAdminInput').value.trim();
+      const newTrashPassword = document.getElementById('passTrashInput').value.trim();
+      const newLogsPassword = document.getElementById('passLogsInput').value.trim();
+
+      if (!/^\d{10}$/.test(newAdminPassword) || !/^\d{10}$/.test(newTrashPassword) || !/^\d{10}$/.test(newLogsPassword)) {
+        return showToast('รหัสผ่านทั้ง 3 จุดต้องเป็นตัวเลข 10 หลักทั้งหมด', 'warning');
       }
 
       const updatedAccounts = {
@@ -1153,9 +1314,14 @@
       };
 
       adminAccounts = updatedAccounts;
-      adminSessionPassword = newPassword;
-      showToast('บันทึกการตั้งค่าบัญชีและรหัสผ่านเรียบร้อยแล้ว', 'success');
-      await callAdminAPI('saveSettings', { accounts: updatedAccounts, newPassword });
+      await callAdminAPI('saveSettings', {
+        accounts: updatedAccounts,
+        newAdminPassword,
+        newTrashPassword,
+        newLogsPassword
+      });
+      adminSessionPassword = newAdminPassword;
+      showToast('บันทึกการตั้งค่าบัญชีและรหัสผ่านทั้ง 3 จุดเรียบร้อยแล้ว', 'success');
     }
 
     function viewOrderSlip(orderId) {
@@ -1163,6 +1329,8 @@
       if (order?.slip) {
         document.getElementById('fullSlipImg').src = order.slip;
         document.getElementById('slipViewerModal').classList.remove('hidden');
+      } else {
+        showToast('ไม่พบไฟล์ภาพสลิปในรายการนี้', 'warning');
       }
     }
 
@@ -1171,6 +1339,8 @@
       if (order?.slip) {
         document.getElementById('fullSlipImg').src = order.slip;
         document.getElementById('slipViewerModal').classList.remove('hidden');
+      } else {
+        showToast('ไม่พบไฟล์ภาพสลิปในรายการนี้', 'warning');
       }
     }
 
