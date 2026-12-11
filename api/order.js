@@ -22,13 +22,13 @@ export default async function handler(req, res) {
     }
 
     const packages = (await redis.get('fhs_packages')) || [];
+    const accounts = (await redis.get('fhs_accounts')) || {};
     const selectedPkg = packages.find(p => p.id === Number(packageId));
 
     if (!selectedPkg) {
       return res.status(400).json({ error: 'ไม่พบแพ็กเกจที่เลือก' });
     }
 
-    // ป้องกันคนแก้ตัวเลขราคาหน้าเว็บผ่าน F12
     let finalAmount = Number(selectedPkg.price);
     if (selectedPkg.isStartingPrice) {
       const parsedCustom = Number(customAmount);
@@ -45,8 +45,13 @@ export default async function handler(req, res) {
       month: 'short',
       year: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
+      second: '2-digit'
     }) + ' น.';
+
+    const acc1Label = `บัญชีที่ 1 (${accounts.acc1?.channel || 'TrueMoney Wallet / พร้อมเพย์'})`;
+    const acc2Label = `บัญชีที่ 2 (${accounts.acc2?.bank || 'ธนาคารเกียรตินาคินภัทร (KKP)'})`;
+    const targetAccountName = accountUsed === 'acc1' ? acc1Label : acc2Label;
 
     const newOrder = {
       id: orderId,
@@ -54,16 +59,26 @@ export default async function handler(req, res) {
       timestamp: Date.now(),
       packageName: selectedPkg.name,
       amount: finalAmount,
-      accountUsed: accountUsed === 'acc1' ? 'บัญชีที่ 1 (TrueMoney / พร้อมเพย์)' : 'บัญชีที่ 2 (ธนาคารเกียรตินาคินภัทร (KKP))',
+      accountUsed: targetAccountName,
       slip: slipBase64,
-      status: 'pending' // pending, approved, rejected
+      status: 'pending'
     };
 
     const orders = (await redis.get('fhs_orders')) || [];
     orders.unshift(newOrder);
     await redis.set('fhs_orders', orders);
 
-    return res.status(200).json({ success: true, order: { id: newOrder.id, packageName: newOrder.packageName, amount: newOrder.amount } });
+    // ส่งรายละเอียดครบถ้วนกลับไปแสดงใน Modal ใบสรุปรายการ
+    return res.status(200).json({
+      success: true,
+      order: {
+        id: newOrder.id,
+        createdAt: newOrder.createdAt,
+        packageName: newOrder.packageName,
+        amount: newOrder.amount,
+        accountUsed: newOrder.accountUsed
+      }
+    });
   } catch (error) {
     return res.status(500).json({ error: 'เกิดข้อผิดพลาดในการบันทึกข้อมูล' });
   }
