@@ -8,6 +8,23 @@ async function getAdminPassword() {
   return process.env.ADMIN_PASSWORD || '0834116117';
 }
 
+// ฟังก์ชันค้นหาข้อมูลเก่าที่อาจเก็บไว้ในชื่อคีย์เดิมของ Upstash Redis
+async function fetchOrdersWithLegacyFallback() {
+  let orders = await redis.get('fhs_orders');
+  if (Array.isArray(orders) && orders.length > 0) return orders;
+
+  // ตรวจสอบชื่อคีย์เก่าที่อาจเคยใช้ก่อนหน้า
+  const legacyKeys = ['orders', 'fhs_orders_list', 'flh_orders', 'payment_orders'];
+  for (const key of legacyKeys) {
+    const oldData = await redis.get(key);
+    if (Array.isArray(oldData) && oldData.length > 0) {
+      await redis.set('fhs_orders', oldData);
+      return oldData;
+    }
+  }
+  return Array.isArray(orders) ? orders : [];
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
@@ -19,41 +36,18 @@ export default async function handler(req, res) {
   }
 
   try {
-    // บันทึกประวัติการเข้าใช้งานเมื่อกด Login หรือโหลดข้อมูลครั้งแรก
-    if (action === 'login') {
-      const accessLogs = (await redis.get('fhs_access_logs')) || [];
-      const forwarded = req.headers['x-forwarded-for'];
-      const ip = forwarded ? forwarded.split(',')[0].trim() : (req.socket?.remoteAddress || 'Unknown IP');
-      const nowStr = new Date().toLocaleString('th-TH', {
-        timeZone: 'Asia/Bangkok',
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      }) + ' น.';
-
-      accessLogs.unshift({
-        id: Date.now(),
-        device: payload?.deviceInfo || 'Unknown Device',
-        ip,
-        time: nowStr
-      });
-
-      // เก็บประวัติล่าสุด 20 รายการ
-      await redis.set('fhs_access_logs', accessLogs.slice(0, 20));
-    }
-
     if (action === 'login' || action === 'getAll') {
-      const orders = (await redis.get('fhs_orders')) || [];
-      let trash = (await redis.get('fhs_trash')) || [];
-      const packages = (await redis.get('fhs_packages')) || [];
-      const accounts = (await redis.get('fhs_accounts')) || {};
-      const accessLogs = (await redis.get('fhs_access_logs')) || [];
+      // ดึงข้อมูลพร้อมกันแบบ Parallel เพื่อความเร็วสูงสุด
+      const [orders, rawTrash, packages, accounts] = await Promise.all([
+        fetchOrdersWithLegacyFallback(),
+        redis.get('fhs_trash'),
+        redis.get('fhs_packages'),
+        redis.get('fhs_accounts')
+      ]);
 
+      let trash = Array.isArray(rawTrash) ? rawTrash : [];
       const now = Date.now();
-      const filteredTrash = trash.filter(item => (now - item.deletedTimestamp) < 24 * 60 * 60 * 1000);
+      const filteredTrash = trash.filter(item => (now - (item.deletedTimestamp || now)) < 24 * 60 * 60 * 1000);
       if (filteredTrash.length !== trash.length) {
         trash = filteredTrash;
         await redis.set('fhs_trash', trash);
@@ -63,16 +57,15 @@ export default async function handler(req, res) {
         success: true,
         orders,
         trash,
-        packages,
-        accounts,
-        accessLogs,
+        packages: packages || [],
+        accounts: accounts || {},
         currentPassword
       });
     }
 
     if (action === 'toggleStatus') {
       const { orderId, status } = payload;
-      const orders = (await redis.get('fhs_orders')) || [];
+      const orders = await fetchOrdersWithLegacyFallback();
       const updated = orders.map(o => o.id === orderId ? { ...o, status } : o);
       await redis.set('fhs_orders', updated);
       return res.status(200).json({ success: true });
@@ -80,8 +73,11 @@ export default async function handler(req, res) {
 
     if (action === 'moveToTrash') {
       const { orderId } = payload;
-      const orders = (await redis.get('fhs_orders')) || [];
-      const trash = (await redis.get('fhs_trash')) || [];
+      const [orders, rawTrash] = await Promise.all([
+        fetchOrdersWithLegacyFallback(),
+        redis.get('fhs_trash')
+      ]);
+      const trash = Array.isArray(rawTrash) ? rawTrash : [];
 
       const target = orders.find(o => o.id === orderId);
       if (target) {
@@ -97,16 +93,21 @@ export default async function handler(req, res) {
           deletedTimestamp: Date.now()
         });
 
-        await redis.set('fhs_orders', remainingOrders);
-        await redis.set('fhs_trash', trash);
+        await Promise.all([
+          redis.set('fhs_orders', remainingOrders),
+          redis.set('fhs_trash', trash)
+        ]);
       }
       return res.status(200).json({ success: true });
     }
 
     if (action === 'restoreTrash') {
       const { orderId } = payload;
-      const orders = (await redis.get('fhs_orders')) || [];
-      const trash = (await redis.get('fhs_trash')) || [];
+      const [orders, rawTrash] = await Promise.all([
+        fetchOrdersWithLegacyFallback(),
+        redis.get('fhs_trash')
+      ]);
+      const trash = Array.isArray(rawTrash) ? rawTrash : [];
 
       const target = trash.find(t => t.id === orderId);
       if (target) {
@@ -114,8 +115,10 @@ export default async function handler(req, res) {
         const { deletedAt, deletedTimestamp, ...restoredOrder } = target;
         orders.unshift(restoredOrder);
 
-        await redis.set('fhs_orders', orders);
-        await redis.set('fhs_trash', remainingTrash);
+        await Promise.all([
+          redis.set('fhs_orders', orders),
+          redis.set('fhs_trash', remainingTrash)
+        ]);
       }
       return res.status(200).json({ success: true });
     }
@@ -138,10 +141,11 @@ export default async function handler(req, res) {
 
     if (action === 'saveSettings') {
       const { accounts, newPassword } = payload;
-      await redis.set('fhs_accounts', accounts);
+      const tasks = [redis.set('fhs_accounts', accounts)];
       if (newPassword && /^\d{10}$/.test(newPassword)) {
-        await redis.set('fhs_admin_password', newPassword);
+        tasks.push(redis.set('fhs_admin_password', newPassword));
       }
+      await Promise.all(tasks);
       return res.status(200).json({ success: true });
     }
 
