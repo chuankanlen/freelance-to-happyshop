@@ -45,23 +45,40 @@ function parseUserAgent(ua = '') {
 
 export default async function handler(req, res) {
   try {
-    // ตรวจสอบรหัสผ่านจุดที่ 3 เพื่อดูประวัติเครื่องที่เข้าชมเว็บและหลังบ้าน
-    if (req.method === 'POST' && req.body?.action === 'getLogs') {
+    if (req.method === 'POST') {
+      const { action, password, logType, logId } = req.body || {};
       const savedLogsPass = (await redis.get('fhs_logs_password')) || '9988776655';
-      if (String(req.body.password) !== String(savedLogsPass)) {
+
+      if (String(password) !== String(savedLogsPass)) {
         return res.status(401).json({ error: 'รหัสผ่านดูประวัติการเข้าชมไม่ถูกต้อง' });
       }
 
-      const [visitorLogs, adminLogs] = await Promise.all([
-        redis.get('fhs_visitor_logs'),
-        redis.get('fhs_access_logs')
-      ]);
+      // ดึงประวัติการเข้าชม
+      if (action === 'getLogs') {
+        const [visitorLogs, adminLogs] = await Promise.all([
+          redis.get('fhs_visitor_logs'),
+          redis.get('fhs_access_logs')
+        ]);
 
-      return res.status(200).json({
-        success: true,
-        visitorLogs: Array.isArray(visitorLogs) ? visitorLogs : [],
-        adminLogs: Array.isArray(adminLogs) ? adminLogs : []
-      });
+        return res.status(200).json({
+          success: true,
+          visitorLogs: Array.isArray(visitorLogs) ? visitorLogs : [],
+          adminLogs: Array.isArray(adminLogs) ? adminLogs : []
+        });
+      }
+
+      // ลบประวัติการเข้าชม (รายรายการ หรือ ล้างทั้งหมดในแท็บ)
+      if (action === 'deleteLog') {
+        const key = logType === 'admin' ? 'fhs_access_logs' : 'fhs_visitor_logs';
+        if (logId === 'ALL') {
+          await redis.set(key, []);
+        } else {
+          const current = (await redis.get(key)) || [];
+          const updated = Array.isArray(current) ? current.filter(item => String(item.id) !== String(logId)) : [];
+          await redis.set(key, updated);
+        }
+        return res.status(200).json({ success: true });
+      }
     }
 
     if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
@@ -91,12 +108,12 @@ export default async function handler(req, res) {
 
     const visitorLogs = (await redis.get('fhs_visitor_logs')) || [];
     visitorLogs.unshift({
-      id: Date.now(),
+      id: Date.now() + Math.floor(Math.random() * 1000),
       device: parseUserAgent(ua),
       ip,
       time: nowStr
     });
-    await redis.set('fhs_visitor_logs', visitorLogs.slice(0, 40));
+    await redis.set('fhs_visitor_logs', visitorLogs.slice(0, 50));
 
     return res.status(200).json({ packages, accounts });
   } catch (error) {
