@@ -10,50 +10,94 @@ async function getAllPasswords() {
   ]);
   return {
     adminPassword: String(adminPass || process.env.ADMIN_PASSWORD || '0834116117'),
-    trashPassword: String(trashPass || '1122334455'),
-    logsPassword: String(logsPass || '9988776655')
+    trashPassword: String(trashPass || '1234567890'),
+    logsPassword: String(logsPass || '1234567890')
   };
 }
 
-// ฟังก์ชันสแกนดึงข้อมูลออเดอร์เก่าทั้งหมดที่อยู่ในฐานข้อมูล FL-HS อัตโนมัติ
-async function fetchOrdersAutoMigrate() {
+function tryParseJSON(item) {
+  if (typeof item === 'string') {
+    try { return JSON.parse(item); } catch { return item; }
+  }
+  return item;
+}
+
+// ฟังก์ชัน Deep Scan ดึงข้อมูลเก่าทุก Type (String, Hash, List, Set) จาก FL-HS
+async function deepScanLegacyOrders(forceRescan = false) {
   let currentOrders = await redis.get('fhs_orders');
-  if (Array.isArray(currentOrders) && currentOrders.length > 0) {
-    return currentOrders;
+  if (!Array.isArray(currentOrders)) currentOrders = [];
+
+  if (!forceRescan && currentOrders.length > 0) {
+    return { orders: currentOrders, scannedKeys: [] };
   }
 
-  // สแกนหาทุกคีย์ใน Redis เพื่อหาข้อมูลออเดอร์เก่า
   const allKeys = await redis.keys('*');
-  let recoveredOrders = [];
+  const systemKeys = new Set([
+    'fhs_packages', 'fhs_accounts', 'fhs_trash',
+    'fhs_visitor_logs', 'fhs_access_logs',
+    'fhs_admin_password', 'fhs_trash_password', 'fhs_logs_password'
+  ]);
+
+  let extractedItems = [...currentOrders];
+  let foundKeys = [];
 
   for (const key of allKeys) {
-    if (['fhs_packages', 'fhs_accounts', 'fhs_trash', 'fhs_visitor_logs', 'fhs_access_logs', 'fhs_admin_password', 'fhs_trash_password', 'fhs_logs_password'].includes(key)) {
-      continue;
-    }
+    if (systemKeys.has(key)) continue;
     try {
-      const val = await redis.get(key);
-      if (Array.isArray(val) && val.length > 0 && val[0]?.id && (val[0]?.amount !== undefined || val[0]?.packageName)) {
-        recoveredOrders = recoveredOrders.concat(val);
-      } else if (val && typeof val === 'object' && Array.isArray(val.orders)) {
-        recoveredOrders = recoveredOrders.concat(val.orders);
+      const keyType = await redis.type(key);
+      let rawRecords = [];
+
+      if (keyType === 'string') {
+        const val = tryParseJSON(await redis.get(key));
+        if (Array.isArray(val)) rawRecords = val;
+        else if (val && typeof val === 'object') {
+          if (Array.isArray(val.orders)) rawRecords = val.orders;
+          else if (val.id || val.amount || val.packageName) rawRecords = [val];
+          else rawRecords = Object.values(val);
+        }
+      } else if (keyType === 'hash') {
+        const hashObj = await redis.hgetall(key);
+        if (hashObj) rawRecords = Object.values(hashObj);
+      } else if (keyType === 'list') {
+        rawRecords = await redis.lrange(key, 0, -1);
+      } else if (keyType === 'set') {
+        rawRecords = await redis.smembers(key);
       }
+
+      let matchedInThisKey = 0;
+      for (const raw of rawRecords) {
+        const item = tryParseJSON(raw);
+        if (item && typeof item === 'object' && (item.amount !== undefined || item.packageName || item.slip || item.orderId)) {
+          extractedItems.push({
+            id: item.id || item.orderId || `FLH-${Math.floor(100000 + Math.random() * 900000)}`,
+            createdAt: item.createdAt || item.time || item.date || '-',
+            packageName: item.packageName || item.package || item.title || 'รายการสั่งซื้อเดิม',
+            amount: Number(item.amount || item.price || 0),
+            accountUsed: item.accountUsed || item.account || '-',
+            slip: item.slip || item.slipBase64 || item.slipImage || '',
+            status: item.status || 'pending'
+          });
+          matchedInThisKey++;
+        }
+      }
+      if (matchedInThisKey > 0) foundKeys.push(`${key} (${matchedInThisKey})`);
     } catch (e) {
-      // ข้ามคีย์ที่ไม่ใช่ JSON Array
+      // ข้ามคีย์ที่ไม่สามารถแปลงข้อมูลได้
     }
   }
 
-  if (recoveredOrders.length > 0) {
-    // กรองรายการซ้ำตาม id
-    const uniqueMap = new Map();
-    recoveredOrders.forEach(item => {
-      if (item && item.id) uniqueMap.set(item.id, item);
-    });
-    const merged = Array.from(uniqueMap.values());
-    await redis.set('fhs_orders', merged);
-    return merged;
+  // กรองรายการซ้ำตาม ID
+  const uniqueMap = new Map();
+  extractedItems.forEach(order => {
+    if (order && order.id) uniqueMap.set(String(order.id), order);
+  });
+  const mergedOrders = Array.from(uniqueMap.values());
+
+  if (mergedOrders.length > currentOrders.length) {
+    await redis.set('fhs_orders', mergedOrders);
   }
 
-  return Array.isArray(currentOrders) ? currentOrders : [];
+  return { orders: mergedOrders, scannedKeys: allKeys, foundKeys };
 }
 
 export default async function handler(req, res) {
@@ -67,7 +111,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    // บันทึกประวัติเครื่องและ IP เมื่อเข้าสู่ระบบหลังบ้าน
     if (action === 'login') {
       const accessLogs = (await redis.get('fhs_access_logs')) || [];
       const forwarded = req.headers['x-forwarded-for'];
@@ -78,18 +121,18 @@ export default async function handler(req, res) {
       }) + ' น.';
 
       accessLogs.unshift({
-        id: Date.now(),
+        id: Date.now() + Math.floor(Math.random() * 1000),
         device: payload?.deviceInfo || 'Unknown Device',
         ip,
         time: nowStr
       });
 
-      await redis.set('fhs_access_logs', accessLogs.slice(0, 40));
+      await redis.set('fhs_access_logs', accessLogs.slice(0, 50));
     }
 
-    if (action === 'login' || action === 'getAll') {
-      const [orders, rawTrash, packages, accounts] = await Promise.all([
-        fetchOrdersAutoMigrate(),
+    if (action === 'login' || action === 'getAll' || action === 'rescanLegacy') {
+      const [{ orders, scannedKeys, foundKeys }, rawTrash, packages, accounts] = await Promise.all([
+        deepScanLegacyOrders(action === 'rescanLegacy'),
         redis.get('fhs_trash'),
         redis.get('fhs_packages'),
         redis.get('fhs_accounts')
@@ -109,13 +152,14 @@ export default async function handler(req, res) {
         trash,
         packages: packages || [],
         accounts: accounts || {},
-        passwords
+        passwords,
+        scanReport: { totalKeys: scannedKeys?.length || 0, foundKeys: foundKeys || [] }
       });
     }
 
     if (action === 'toggleStatus') {
       const { orderId, status } = payload;
-      const orders = await fetchOrdersAutoMigrate();
+      const { orders } = await deepScanLegacyOrders(false);
       const updated = orders.map(o => o.id === orderId ? { ...o, status } : o);
       await redis.set('fhs_orders', updated);
       return res.status(200).json({ success: true });
@@ -123,8 +167,8 @@ export default async function handler(req, res) {
 
     if (action === 'moveToTrash') {
       const { orderId } = payload;
-      const [orders, rawTrash] = await Promise.all([
-        fetchOrdersAutoMigrate(),
+      const [{ orders }, rawTrash] = await Promise.all([
+        deepScanLegacyOrders(false),
         redis.get('fhs_trash')
       ]);
       const trash = Array.isArray(rawTrash) ? rawTrash : [];
@@ -153,8 +197,8 @@ export default async function handler(req, res) {
 
     if (action === 'restoreTrash') {
       const { orderId } = payload;
-      const [orders, rawTrash] = await Promise.all([
-        fetchOrdersAutoMigrate(),
+      const [{ orders }, rawTrash] = await Promise.all([
+        deepScanLegacyOrders(false),
         redis.get('fhs_trash')
       ]);
       const trash = Array.isArray(rawTrash) ? rawTrash : [];
@@ -173,7 +217,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true });
     }
 
-    // ลบถาวรโดยตรวจสอบรหัสผ่านจุดที่ 2 (trashPassword) ฝั่ง Server
     if (action === 'deletePermanent') {
       const { orderId, confirmTrashPassword } = payload || {};
       if (!confirmTrashPassword || String(confirmTrashPassword) !== passwords.trashPassword) {
@@ -194,7 +237,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true });
     }
 
-    // บันทึกบัญชีรับเงินและรหัสผ่านทั้ง 3 จุด
     if (action === 'saveSettings') {
       const { accounts, newAdminPassword, newTrashPassword, newLogsPassword } = payload;
       const tasks = [redis.set('fhs_accounts', accounts)];
