@@ -58,8 +58,7 @@ async function getDatabase() {
       orders: [],
       deletedOrders: [],
       permanentDeletedIds: [],
-      visitorLogs: [],
-      authConfig: {}
+      visitorLogs: []
     };
   }
 
@@ -67,21 +66,12 @@ async function getDatabase() {
     orders: Array.isArray(data.orders) ? data.orders : [],
     deletedOrders: Array.isArray(data.deletedOrders) ? data.deletedOrders : [],
     permanentDeletedIds: Array.isArray(data.permanentDeletedIds) ? data.permanentDeletedIds : [],
-    visitorLogs: Array.isArray(data.visitorLogs) ? data.visitorLogs : [],
-    authConfig: data.authConfig && typeof data.authConfig === 'object' ? data.authConfig : {}
+    visitorLogs: Array.isArray(data.visitorLogs) ? data.visitorLogs : []
   };
 }
 
 async function saveDatabase(db) {
   await redisCommand(['SET', DB_KEY, JSON.stringify(db)]);
-}
-
-function getExpectedPasswords(db) {
-  return {
-    admin: String(process.env.ADMIN_PASSCODE || (db.authConfig && db.authConfig.adminPasscode) || '0834116117'),
-    trash: String(process.env.TRASH_PASSCODE || (db.authConfig && db.authConfig.trashPasscode) || '1111'),
-    logs: String(process.env.LOGS_PASSCODE || (db.authConfig && db.authConfig.logsPasscode) || '0000')
-  };
 }
 
 export default async function handler(req, res) {
@@ -110,35 +100,6 @@ export default async function handler(req, res) {
     if (req.method === 'POST') {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
       const { action } = body;
-
-      // ตรวจสอบรหัสผ่านฝั่ง Server (ไม่เปิดเผยรหัสผ่านในโค้ดหน้าเว็บ)
-      if (action === 'verifyPassword') {
-        const type = String(body.type || 'admin');
-        const inputPass = String(body.password || '').trim();
-        const passwords = getExpectedPasswords(db);
-        const expected = passwords[type] || passwords.admin;
-        const valid = inputPass.length > 0 && inputPass === expected;
-
-        return res.status(200).json({
-          ok: true,
-          connected: true,
-          valid
-        });
-      }
-
-      // อัปเดตรหัสผ่านแอดมินฝั่ง Server
-      if (action === 'updateAdminPassword') {
-        const newPasscode = String(body.newPasscode || '').trim();
-        if (!/^\d{10}$/.test(newPasscode)) {
-          return res.status(400).json({ ok: false, error: 'Invalid passcode format' });
-        }
-        db.authConfig = {
-          ...(db.authConfig || {}),
-          adminPasscode: newPasscode
-        };
-        await saveDatabase(db);
-        return res.status(200).json({ ok: true, connected: true });
-      }
 
       if (action === 'create' && body.order) {
         const exists = db.orders.some(o => o.id === body.order.id);
