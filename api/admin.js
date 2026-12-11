@@ -2,7 +2,6 @@ import { Redis } from '@upstash/redis';
 
 const redis = Redis.fromEnv();
 
-// ดึงรหัสผ่านแอดมิน (ค่าเริ่มต้น 0834116117 หรือตั้งใน Vercel Env: ADMIN_PASSWORD)
 async function getAdminPassword() {
   const savedPass = await redis.get('fhs_admin_password');
   if (savedPass) return String(savedPass);
@@ -15,20 +14,44 @@ export default async function handler(req, res) {
   const { password, action, payload } = req.body;
   const currentPassword = await getAdminPassword();
 
-  // ตรวจสอบรหัสผ่านทุกครั้งที่มีการเรียกใช้งาน API หลังบ้าน
   if (!password || String(password) !== currentPassword) {
     return res.status(401).json({ error: 'รหัสผ่านไม่ถูกต้อง' });
   }
 
   try {
-    // 1. เข้าสู่ระบบ & ดึงข้อมูลทั้งหมด
+    // บันทึกประวัติการเข้าใช้งานเมื่อกด Login หรือโหลดข้อมูลครั้งแรก
+    if (action === 'login') {
+      const accessLogs = (await redis.get('fhs_access_logs')) || [];
+      const forwarded = req.headers['x-forwarded-for'];
+      const ip = forwarded ? forwarded.split(',')[0].trim() : (req.socket?.remoteAddress || 'Unknown IP');
+      const nowStr = new Date().toLocaleString('th-TH', {
+        timeZone: 'Asia/Bangkok',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      }) + ' น.';
+
+      accessLogs.unshift({
+        id: Date.now(),
+        device: payload?.deviceInfo || 'Unknown Device',
+        ip,
+        time: nowStr
+      });
+
+      // เก็บประวัติล่าสุด 20 รายการ
+      await redis.set('fhs_access_logs', accessLogs.slice(0, 20));
+    }
+
     if (action === 'login' || action === 'getAll') {
       const orders = (await redis.get('fhs_orders')) || [];
       let trash = (await redis.get('fhs_trash')) || [];
       const packages = (await redis.get('fhs_packages')) || [];
       const accounts = (await redis.get('fhs_accounts')) || {};
+      const accessLogs = (await redis.get('fhs_access_logs')) || [];
 
-      // ลบรายการในถังขยะที่เกิน 24 ชั่วโมงอัตโนมัติ
       const now = Date.now();
       const filteredTrash = trash.filter(item => (now - item.deletedTimestamp) < 24 * 60 * 60 * 1000);
       if (filteredTrash.length !== trash.length) {
@@ -42,11 +65,11 @@ export default async function handler(req, res) {
         trash,
         packages,
         accounts,
+        accessLogs,
         currentPassword
       });
     }
 
-    // 2. เปลี่ยนสถานะออเดอร์ (อนุมัติ / ยกเลิกอนุมัติ)
     if (action === 'toggleStatus') {
       const { orderId, status } = payload;
       const orders = (await redis.get('fhs_orders')) || [];
@@ -55,7 +78,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true });
     }
 
-    // 3. ย้ายออเดอร์ลงถังขยะ
     if (action === 'moveToTrash') {
       const { orderId } = payload;
       const orders = (await redis.get('fhs_orders')) || [];
@@ -81,7 +103,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true });
     }
 
-    // 4. กู้คืนจากถังขยะ
     if (action === 'restoreTrash') {
       const { orderId } = payload;
       const orders = (await redis.get('fhs_orders')) || [];
@@ -99,7 +120,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true });
     }
 
-    // 5. ลบถาวร (เฉพาะรายการ หรือ ล้างถังขยะทั้งหมด)
     if (action === 'deletePermanent') {
       const { orderId } = payload || {};
       if (orderId) {
@@ -111,13 +131,11 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true });
     }
 
-    // 6. บันทึกการตั้งค่าแพ็กเกจทั้ง 6 รายการ
     if (action === 'savePackages') {
       await redis.set('fhs_packages', payload.packages);
       return res.status(200).json({ success: true });
     }
 
-    // 7. บันทึกบัญชีรับเงินและรหัสผ่านใหม่
     if (action === 'saveSettings') {
       const { accounts, newPassword } = payload;
       await redis.set('fhs_accounts', accounts);
