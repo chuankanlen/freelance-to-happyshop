@@ -3,75 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freelance &amp; Happy Shop - ระบบแจ้งโอนเงินและบันทึกออเดอร์</title>
+  <title>Freelance & Happy Shop - ระบบแจ้งโอนเงินและบันทึกออเดอร์</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    window.DEFAULT_QR_SVG_URI = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">' +
-      '<rect width="260" height="260" rx="18" fill="#ffffff" stroke="#dbeafe" stroke-width="3"/>' +
-      '<rect x="24" y="24" width="64" height="64" rx="8" fill="none" stroke="#1e3a8a" stroke-width="8"/>' +
-      '<rect x="40" y="40" width="32" height="32" rx="3" fill="#1e3a8a"/>' +
-      '<rect x="172" y="24" width="64" height="64" rx="8" fill="none" stroke="#1e3a8a" stroke-width="8"/>' +
-      '<rect x="188" y="40" width="32" height="32" rx="3" fill="#1e3a8a"/>' +
-      '<rect x="24" y="172" width="64" height="64" rx="8" fill="none" stroke="#1e3a8a" stroke-width="8"/>' +
-      '<rect x="40" y="188" width="32" height="32" rx="3" fill="#1e3a8a"/>' +
-      '<g fill="#1e3a8a">' +
-      '<rect x="108" y="28" width="14" height="14"/><rect x="136" y="28" width="14" height="14"/>' +
-      '<rect x="108" y="56" width="28" height="14"/><rect x="122" y="84" width="28" height="14"/>' +
-      '<rect x="28" y="108" width="28" height="14"/><rect x="72" y="108" width="28" height="14"/>' +
-      '<rect x="164" y="108" width="28" height="14"/><rect x="208" y="108" width="28" height="14"/>' +
-      '<rect x="28" y="136" width="14" height="22"/><rect x="64" y="136" width="22" height="14"/>' +
-      '<rect x="172" y="142" width="22" height="22"/><rect x="210" y="142" width="22" height="14"/>' +
-      '<rect x="108" y="172" width="14" height="28"/><rect x="136" y="186" width="28" height="14"/>' +
-      '<rect x="180" y="180" width="18" height="18"/><rect x="212" y="180" width="22" height="22"/>' +
-      '<rect x="108" y="216" width="42" height="16"/><rect x="172" y="216" width="62" height="16"/>' +
-      '</g>' +
-      '<rect x="96" y="104" width="68" height="44" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>' +
-      '<text x="130" y="124" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle">PromptPay</text>' +
-      '<text x="130" y="138" font-family="sans-serif" font-size="9" font-weight="600" fill="#0284c7" text-anchor="middle">TrueMoney</text>' +
-      '</svg>'
-    );
-
-    window.handleQrFallback = function (img) {
-      if (!img || img.dataset.fallbackApplied === 'true') return;
-      img.dataset.fallbackApplied = 'true';
-      img.src = window.DEFAULT_QR_SVG_URI;
-      var note = document.getElementById('qr-fallback-note');
-      if (note) note.classList.remove('hidden');
-    };
-  </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f4f7fc;
-      background-image: radial-gradient(#d7e3f7 1.25px, transparent 1.25px);
-      background-size: 20px 20px;
+      font-family: 'Prompt', sans-serif;
+      background-color: #f8fafc;
       color: #0f172a;
     }
-    .soft-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 20px -4px rgba(37, 99, 235, 0.05);
+    .package-card {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .qr-crisp {
-      image-rendering: -webkit-optimize-contrast;
-      image-rendering: crisp-edges;
+    .package-card:hover {
+      transform: translateY(-2px);
     }
-    @keyframes spinOnce {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
     }
-    .animate-spin-once {
-      animation: spinOnce 0.6s ease-in-out;
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-blue-100 selection:text-blue-900">
@@ -80,17 +39,16 @@
     window.EMBEDDED_STORE_CONFIG = null;
   </script>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Top Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div id="header-brand-box" role="button" tabindex="0" aria-label="Freelance & Happy Shop"
-        class="group flex items-center gap-3 select-none cursor-pointer px-3 py-1.5 -ml-3 rounded-2xl border border-transparent hover:border-blue-100 hover:bg-blue-50/80 hover:-translate-y-0.5 hover:shadow-sm hover:shadow-blue-100/70 active:translate-y-0 active:scale-95 transition-all duration-200">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-500 text-white font-bold text-base flex items-center justify-center shadow-sm shadow-blue-200 group-hover:scale-110 group-hover:-rotate-3 group-hover:ring-4 group-hover:ring-blue-100 transition-all duration-200">
+      <div id="header-brand-box" role="button" tabindex="0" aria-label="Freelance & Happy Shop" class="group flex items-center gap-3 select-none cursor-pointer px-3 py-1.5 -ml-3 rounded-2xl border border-transparent hover:border-blue-100 hover:bg-blue-50/80 hover:-translate-y-0.5 hover:shadow-sm hover:shadow-blue-100/70 active:translate-y-0 active:scale-95 transition-all duration-200">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-500 text-white font-bold text-base flex items-center justify-center shadow-sm shadow-blue-200 group-hover:scale-110 group-hover:-rotate-3 group-hover:ring-4 group-hover:ring-blue-100 group-hover:shadow-md group-hover:shadow-blue-300/60 transition-all duration-200">
           FH
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 leading-tight tracking-tight transition-colors duration-200">
-            Freelance &amp; Happy Shop
+            Freelance & Happy Shop
           </h1>
           <p class="text-[11px] sm:text-xs text-slate-400 group-hover:text-blue-500 leading-tight transition-colors duration-200">
             ออกแบบและตัดต่อ • แจ้งโอนเงิน
@@ -101,195 +59,129 @@
       <div class="flex items-center gap-2.5">
         <div id="cloud-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80">
           <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="cloud-status-text">กำลังเชื่อมต่อ...</span>
+          <span id="cloud-status-text">เปิดให้บริการ • กำลังเชื่อมต่อ...</span>
         </div>
 
-        <button id="btn-exit-admin" type="button"
-          class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+        <button id="btn-exit-admin" onclick="exitAdminMode()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
           ออกจากหลังบ้าน
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
+  <!-- Main Content -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- ==================== 1. CUSTOMER STOREFRONT ==================== -->
-    <section id="client-view" class="space-y-8">
-      <!-- Intro & Steps Banner -->
-      <div class="soft-card rounded-3xl p-5 sm:p-8 space-y-5">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-xs font-semibold">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-            <span>ขั้นตอนการสั่งซื้อและแจ้งโอน</span>
+    <!-- ==================== CUSTOMER STOREFRONT ==================== -->
+    <div id="customer-view" class="space-y-8">
+      <!-- Hero / Step Guide Banner -->
+      <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+          <span>ขั้นตอนการสั่งงานและแจ้งโอน</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
+          ทักแชทตกลงรายละเอียดงานออกแบบและตัดต่อก่อนโอนเงินและแนบสลิป
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+          กรุณาพูดคุยสรุปขอบเขตงาน ระยะเวลา และค่าบริการกับแอดมินผ่านแชทส่วนตัวให้เรียบร้อยก่อนทำการโอนเงิน จากนั้นคลิกเลือกแพ็กเกจราคาที่ตกลงไว้ด้านล่างเพื่อสแกนโอนและแนบสลิป
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+            <div class="text-xs font-bold text-blue-600 mb-1">1. ทักแชทตกลงรายละเอียด</div>
+            <p class="text-xs text-slate-500 leading-relaxed">คุยบรีฟงานออกแบบหรือตัดต่อและยืนยันราคาแพ็กเกจกับแอดมิน</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+            <div class="text-xs font-bold text-blue-600 mb-1">2. กดเลือกแพ็กเกจราคา</div>
+            <p class="text-xs text-slate-500 leading-relaxed">คลิกเลือกการ์ดแพ็กเกจที่ตกลงไว้เพื่อเปิดหน้าต่างโอนเงิน 2 บัญชี</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+            <div class="text-xs font-bold text-blue-600 mb-1">3. โอนเงินและแนบสลิป</div>
+            <p class="text-xs text-slate-500 leading-relaxed">แนบภาพสลิปและรับรหัสอ้างอิง FLH ส่งให้แอดมินยืนยันคิวงาน</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Packages Grid -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">แพ็กเกจออกแบบและตัดต่อ (6 รายการ)</h3>
+            <p class="text-xs text-slate-500">คลิกเลือกแพ็กเกจที่ต้องการเพื่อเปิดหน้าต่างช่องทางโอนเงินและแนบสลิป</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600">
+            คลิกเลือกแพ็กเกจเพื่อโอนเงิน
           </span>
         </div>
 
-        <div class="space-y-2 max-w-4xl">
-          <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 leading-snug tracking-tight">
-            ทักแชทตกลงรายละเอียดงานออกแบบและตัดต่อก่อนโอนเงินและแนบสลิป
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-            กรุณาพูดคุยตกลงรายละเอียดงานและแพ็กเกจกับแอดมินทาง LINE หรือ Telegram ก่อน จากนั้นคลิกเลือกแพ็กเกจด้านล่างเพื่อเปิดช่องทางโอนเงิน 2 บัญชีและแนบสลิปเพื่อรับรหัสอ้างอิง
-            <span class="font-mono font-semibold text-blue-600">FLH-XXXXXX</span> ส่งกลับในแชท
-          </p>
-        </div>
+        <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
-          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-1.5">
-            <div class="text-xs sm:text-sm font-bold text-blue-600">1. ทักแชทตกลงรายละเอียด</div>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              ติดต่อ LINE หรือ Telegram ด้านล่างเพื่อคุยรายละเอียดงานออกแบบและตัดต่อก่อนโอน
-            </p>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-1.5">
-            <div class="text-xs sm:text-sm font-bold text-blue-600">2. คลิกเลือกแพ็กเกจ &amp; โอนเงิน</div>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              กดเลือกการ์ดแพ็กเกจที่ตกลงไว้ หน้าต่างช่องทางโอน 2 บัญชีและแนบสลิปจะเด้งขึ้นมาทันที
-            </p>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-1.5">
-            <div class="text-xs sm:text-sm font-bold text-blue-600">3. รับรหัส FLH ส่งกลับแชท</div>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              คัดลอกใบสรุปรายการ FLH-XXXXXX ส่งกลับให้แอดมินในแชทเพื่อยืนยันคิวงาน
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Packages Section (6 Items) -->
-      <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-0.5">
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <div id="admin-view" class="hidden space-y-6">
+      <!-- Top Summary -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-900">
-              แพ็กเกจออกแบบและตัดต่อ (6 รายการ)
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              คลิกเลือกแพ็กเกจที่ต้องการเพื่อเปิดหน้าต่างโอนเงินและแนบสลิป
-            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-xl font-bold text-slate-900">ระบบหลังบ้านแอดมิน</h2>
+              <span id="admin-device-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium">Desktop</span>
+            </div>
+            <p id="admin-last-sync-text" class="text-xs text-slate-400 mt-0.5">ซิงค์ข้อมูลล่าสุดเมื่อสักครู่</p>
           </div>
-          <div class="self-start sm:self-center">
-            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-medium text-slate-600">
-              โอน 2 บัญชี • แนบสลิปทันที
-            </span>
-          </div>
-        </div>
-
-        <div id="client-packages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-      </div>
-
-      <!-- Contact Card -->
-      <div class="soft-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="text-center sm:text-left">
-          <h4 class="text-sm sm:text-base font-bold text-slate-900">ช่องทางติดต่อแอดมินเพื่อตกลงงานและส่งรหัสออเดอร์</h4>
-          <p class="text-xs text-slate-400 mt-0.5">กดปุ่มเพื่อคัดลอกไอดีแล้วส่งข้อความหาแอดมินได้ทันที</p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" id="btn-copy-line"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 text-xs sm:text-sm font-medium transition active:scale-95">
-            <span class="font-bold">LINE:</span>
-            <span class="font-mono font-semibold">@618jbdwh</span>
-            <span class="px-2 py-0.5 rounded-lg bg-white text-[11px] text-emerald-600 border border-emerald-200">คัดลอก</span>
-          </button>
-
-          <button type="button" id="btn-copy-telegram"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200/80 text-xs sm:text-sm font-medium transition active:scale-95">
-            <span class="font-bold">Telegram:</span>
-            <span class="font-mono font-semibold">@citypty</span>
-            <span class="px-2 py-0.5 rounded-lg bg-white text-[11px] text-sky-600 border border-sky-200">คัดลอก</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. ADMIN DASHBOARD ==================== -->
-    <section id="admin-view" class="hidden space-y-6">
-      <!-- Admin Header -->
-      <div class="soft-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900">ระบบหลังบ้านแอดมิน</h2>
-            <span id="admin-device-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/80">
-              กำลังตรวจสอบอุปกรณ์...
-            </span>
-          </div>
-          <p id="admin-last-sync-text" class="text-xs text-slate-400">
-            ตรวจสอบสลิป อนุมัติยอดโอน จัดการถังขยะ และตั้งค่าบัญชีรับเงิน
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="admin-refresh-btn" type="button"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium shadow-sm shadow-blue-200 transition active:scale-95">
-            <svg id="admin-refresh-spinner" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span>รีเฟรชยอดโอน</span>
-          </button>
-
-          <button id="admin-open-logs-btn" type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-medium transition active:scale-95">
-            <span>ประวัติการเข้าชม</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 3 Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="soft-card rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
-              ยอดเงินที่อนุมัติแล้ว
-            </span>
-            <span id="summary-approved-count" class="text-xs text-slate-400">0 รายการ</span>
-          </div>
-          <div id="summary-approved-amount" class="text-2xl sm:text-3xl font-bold text-emerald-600 text-center pt-1">0 บาท</div>
-        </div>
-
-        <div class="soft-card rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100">
-              ยอดรอตรวจสอบ
-            </span>
-            <span id="summary-pending-count" class="text-xs text-slate-400">0 รายการ</span>
-          </div>
-          <div id="summary-pending-amount" class="text-2xl sm:text-3xl font-bold text-amber-500 text-center pt-1">0 บาท</div>
-        </div>
-
-        <div class="soft-card rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
-              ยอดรวมทั้งหมด
-            </span>
-            <span id="summary-total-count" class="text-xs text-slate-400">0 รายการ</span>
-          </div>
-          <div class="flex flex-col items-center justify-center pt-1">
-            <div id="summary-total-amount" class="text-2xl sm:text-3xl font-bold text-blue-600">0 บาท</div>
-            <span id="summary-rejected-count" class="text-[11px] text-rose-500 font-medium mt-0.5">ไม่อนุมัติ: 0 รายการ</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Orders Management Table -->
-      <div class="soft-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">รายการแจ้งโอนเงินของลูกค้า</h3>
-            <p class="text-xs text-slate-400">ตรวจสอบสลิป อนุมัติยอด และส่งออกรายงาน CSV</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="export-csv-btn" type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium shadow-sm shadow-emerald-200 transition active:scale-95">
-              <span>ส่งออกไฟล์ CSV</span>
+            <button onclick="syncAllFromCloud(true)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-xs">
+              รีเฟรชยอดโอน
             </button>
+            <button onclick="openVisitorLogsLoginModal()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors">
+              ประวัติการเข้าชม
+            </button>
+          </div>
+        </div>
 
-            <select id="admin-filter-select"
-              class="px-3.5 py-2 rounded-2xl border border-blue-100 bg-blue-50/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">ยอดเงินที่อนุมัติแล้ว</span>
+              <span id="stat-approved-count" class="text-xs text-slate-400">0 รายการ</span>
+            </div>
+            <div id="stat-approved-amount" class="text-2xl sm:text-3xl font-bold text-emerald-600 text-center py-2">0 บาท</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">ยอดรอตรวจสอบ</span>
+              <span id="stat-pending-count" class="text-xs text-slate-400">0 รายการ</span>
+            </div>
+            <div id="stat-pending-amount" class="text-2xl sm:text-3xl font-bold text-amber-500 text-center py-2">0 บาท</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">ยอดรวมทั้งหมด</span>
+              <span id="stat-total-count" class="text-xs text-slate-400">0 รายการ</span>
+            </div>
+            <div id="stat-total-amount" class="text-2xl sm:text-3xl font-bold text-blue-600 text-center py-1">0 บาท</div>
+            <div id="stat-rejected-count" class="text-[11px] text-rose-500 text-center font-medium">ไม่อนุมัติ: 0 รายการ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Orders Table -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">รายการแจ้งโอนเงินของลูกค้า</h3>
+            <p class="text-xs text-slate-500">ตรวจสอบสลิป อนุมัติยอด และส่งออกรายงาน CSV</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="admin-search-input" oninput="renderAdminOrders()" placeholder="ค้นหารหัส FLH..." class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
+            <button onclick="exportOrdersCsv()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+              ส่งออกไฟล์ CSV
+            </button>
+            <select id="admin-filter-select" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-500">
               <option value="all">แสดงทั้งหมด</option>
               <option value="pending">รอตรวจสอบ</option>
               <option value="approved">อนุมัติแล้ว</option>
@@ -298,2035 +190,1205 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-2xl border border-slate-100">
-          <table class="w-full text-left border-collapse min-w-[800px]">
-            <thead>
-              <tr class="bg-slate-50/80 border-b border-slate-100 text-[11px] sm:text-xs font-semibold text-slate-500">
-                <th class="py-3 px-3">รหัสออเดอร์</th>
-                <th class="py-3 px-3">วัน-เวลา</th>
-                <th class="py-3 px-3">แพ็กเกจที่เลือก</th>
-                <th class="py-3 px-3 text-center">ยอดโอน (บาท)</th>
-                <th class="py-3 px-3">ช่องทางโอน</th>
-                <th class="py-3 px-3 text-center">หลักฐานสลิป</th>
-                <th class="py-3 px-3 text-center">สถานะ</th>
-                <th class="py-3 px-3 text-right">จัดการ</th>
+        <div class="overflow-x-auto border border-slate-200/80 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 font-semibold">รหัสออเดอร์</th>
+                <th class="p-3.5 font-semibold">วัน-เวลา</th>
+                <th class="p-3.5 font-semibold">แพ็กเกจที่เลือก</th>
+                <th class="p-3.5 font-semibold">ยอดโอน (บาท)</th>
+                <th class="p-3.5 font-semibold">ช่องทางโอน</th>
+                <th class="p-3.5 font-semibold">หลักฐานสลิป</th>
+                <th class="p-3.5 font-semibold">สถานะ</th>
+                <th class="p-3.5 font-semibold text-right">จัดการ</th>
               </tr>
             </thead>
-            <tbody id="admin-orders-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            <tbody id="admin-orders-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Trash Table (24-Hour Lock Protection) -->
-      <div class="soft-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <!-- Trash Table -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h3 class="text-sm sm:text-base font-bold text-slate-900">ประวัติการลบรายการ (ถังขยะ)</h3>
-              <span id="trash-count-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">0 รายการ</span>
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-bold text-slate-900">ประวัติการลบรายการ (ถังขยะ)</h3>
+              <span id="stat-trash-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">0 รายการ</span>
             </div>
-            <p class="text-xs text-slate-400">กู้คืนได้ภายใน 24 ชั่วโมง • การลบถาวรต้องยืนยันรหัสผ่าน</p>
+            <p class="text-xs text-slate-500 mt-0.5">กู้คืนได้ภายใน 24 ชั่วโมง • การลบถาวรต้องยืนยันรหัสผ่าน</p>
           </div>
-
-          <button id="clear-all-trash-btn" type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-xs font-semibold transition active:scale-95">
-            <span>ล้างประวัติถาวรทั้งหมด</span>
+          <button onclick="promptPermanentDelete('all')" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition-colors">
+            ล้างประวัติถาวรทั้งหมด
           </button>
         </div>
 
-        <div class="overflow-x-auto rounded-2xl border border-slate-100">
-          <table class="w-full text-left border-collapse min-w-[840px]">
-            <thead>
-              <tr class="bg-slate-50/80 border-b border-slate-100 text-[11px] sm:text-xs font-semibold text-slate-500">
-                <th class="py-3 px-3">รหัสออเดอร์</th>
-                <th class="py-3 px-3">วัน-เวลาที่ลบ</th>
-                <th class="py-3 px-3">สถานะครบ 24 ชม.</th>
-                <th class="py-3 px-3">รายการแพ็กเกจ</th>
-                <th class="py-3 px-3 text-center">ยอดโอน (บาท)</th>
-                <th class="py-3 px-3">ช่องทางโอน</th>
-                <th class="py-3 px-3 text-center">สลิป</th>
-                <th class="py-3 px-3 text-right">กู้คืน / ลบถาวร</th>
+        <div class="overflow-x-auto border border-slate-200/80 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 font-semibold">รหัสออเดอร์</th>
+                <th class="p-3.5 font-semibold">วัน-เวลาที่ลบ</th>
+                <th class="p-3.5 font-semibold">สถานะครบ 24 ชม.</th>
+                <th class="p-3.5 font-semibold">รายการแพ็กเกจ</th>
+                <th class="p-3.5 font-semibold">ยอดโอน (บาท)</th>
+                <th class="p-3.5 font-semibold">ช่องทางโอน</th>
+                <th class="p-3.5 font-semibold">สลิป</th>
+                <th class="p-3.5 font-semibold text-right">กู้คืน / ลบถาวร</th>
               </tr>
             </thead>
-            <tbody id="admin-trash-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            <tbody id="admin-trash-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Store & Bank Configuration -->
-      <div class="soft-card rounded-3xl p-5 sm:p-6 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- Bank & QR Settings -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">ตั้งค่าบัญชีรับเงินทั้ง 2 บัญชีและรูป QR Code</h3>
-            <p class="text-xs text-slate-400">บันทึกขึ้น Upstash Redis อัตโนมัติ ลูกค้าทุกเครื่องจะเห็นข้อมูลล่าสุดทันที</p>
+            <h3 class="text-base font-bold text-slate-900">ตั้งค่าข้อมูลบัญชีและ QR Code รับเงิน</h3>
+            <p class="text-xs text-slate-500">บันทึกขึ้นคลาวด์อัตโนมัติ ลูกค้าทุกเครื่องเห็นข้อมูลและ QR ล่าสุดทันที</p>
           </div>
-
-          <button id="export-permanent-html-btn" type="button"
-            class="px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition active:scale-95">
+          <button type="button" onclick="exportStandaloneHtml()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
             ส่งออกไฟล์ index.html สำรอง
           </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Account 1 -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-blue-50/40 border border-blue-100 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-sm text-blue-700">บัญชีที่ 1 (QR Code / พร้อมเพย์)</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700">QR Code</span>
-            </div>
-            <div>
-              <label class="block text-xs text-slate-500 mb-1">ชื่อช่องทางรับเงิน</label>
-              <input id="set-b1-name" type="text" class="w-full px-3.5 py-2 rounded-xl border border-blue-100 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-500 mb-1">ชื่อบัญชี</label>
-              <input id="set-b1-accname" type="text" class="w-full px-3.5 py-2 rounded-xl border border-blue-100 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-500 mb-1">เลขบัญชี / พร้อมเพย์</label>
-              <input id="set-b1-accnum" type="text" class="w-full px-3.5 py-2 rounded-xl border border-blue-100 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-400" />
-            </div>
-
-            <div class="pt-1">
-              <label class="block text-xs font-medium text-slate-600 mb-1.5">รูป QR Code บัญชีที่ 1 (เลือกไฟล์ / ลากวาง / Ctrl+V)</label>
-              <div id="admin-qr1-dropzone" class="p-4 rounded-2xl border-2 border-dashed border-blue-200 hover:border-blue-400 bg-white flex flex-col items-center justify-center gap-2.5 text-center transition">
-                <img id="admin-qr1-preview" src="" alt="QR 1" onerror="handleQrFallback(this)" class="hidden max-h-40 rounded-xl qr-crisp border border-slate-100" />
-                <div id="admin-qr1-placeholder" class="py-2 text-xs text-slate-400">
-                  ยังไม่ได้อัปโหลดรูป QR (ระบบจะแสดง QR สำรองอัตโนมัติ)
-                </div>
-                <div class="flex flex-wrap items-center justify-center gap-2">
-                  <label class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium cursor-pointer transition">
-                    เลือกรูป QR Code
-                    <input id="admin-qr1-input" type="file" accept="image/*" class="hidden" />
-                  </label>
-                  <button id="admin-qr1-reset-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium transition">
-                    ลบรูป
-                  </button>
-                </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+            <div class="text-xs font-bold text-blue-600">บัญชีรับเงินที่ 1</div>
+            <input type="text" id="admin-bank1-name" placeholder="ชื่อธนาคาร" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+            <input type="text" id="admin-bank1-accname" placeholder="ชื่อบัญชี" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+            <input type="text" id="admin-bank1-accnum" placeholder="เลขที่บัญชี" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+            <div class="space-y-2">
+              <label class="block text-[11px] font-medium text-slate-600">อัปโหลดรูป QR Code บัญชีที่ 1</label>
+              <input type="file" accept="image/*" onchange="handleAdminQrFileSelected(event, 1)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+              <div id="admin-qr1-preview-wrap" class="hidden flex items-center gap-3 pt-1">
+                <img id="admin-qr1-preview" src="" class="w-16 h-16 object-contain bg-white rounded-lg border border-slate-200 p-1" />
+                <button type="button" onclick="removeAdminQr(1)" class="text-xs text-rose-600 hover:underline">ลบรูป QR</button>
               </div>
             </div>
           </div>
 
-          <!-- Account 2 -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-sm text-sky-800">บัญชีที่ 2 (บัญชีธนาคาร)</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-100 text-sky-700">โอนเลขบัญชี / QR</span>
-            </div>
-            <div>
-              <label class="block text-xs text-slate-500 mb-1">ชื่อธนาคาร</label>
-              <input id="set-b2-name" type="text" class="w-full px-3.5 py-2 rounded-xl border border-sky-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-500 mb-1">ชื่อบัญชี</label>
-              <input id="set-b2-accname" type="text" class="w-full px-3.5 py-2 rounded-xl border border-sky-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-500 mb-1">เลขที่บัญชี</label>
-              <input id="set-b2-accnum" type="text" class="w-full px-3.5 py-2 rounded-xl border border-sky-200 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-400" />
-            </div>
-
-            <div class="pt-1">
-              <label class="block text-xs font-medium text-slate-600 mb-1.5">รูป QR Code บัญชีที่ 2 (ถ้ามี)</label>
-              <div id="admin-qr2-dropzone" class="p-4 rounded-2xl border-2 border-dashed border-sky-200 hover:border-sky-400 bg-white flex flex-col items-center justify-center gap-2.5 text-center transition">
-                <img id="admin-qr2-preview" src="" alt="QR 2" class="hidden max-h-40 rounded-xl qr-crisp border border-slate-100" />
-                <div id="admin-qr2-placeholder" class="py-2 text-xs text-slate-400">
-                  โอนผ่านเลขที่บัญชีด้านบน (หรืออัปโหลด QR เพิ่มเติมได้)
-                </div>
-                <div class="flex flex-wrap items-center justify-center gap-2">
-                  <label class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium cursor-pointer transition">
-                    เลือกรูป QR บัญชี 2
-                    <input id="admin-qr2-input" type="file" accept="image/*" class="hidden" />
-                  </label>
-                  <button id="admin-qr2-reset-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium transition">
-                    ลบรูป
-                  </button>
-                </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+            <div class="text-xs font-bold text-blue-600">บัญชีรับเงินที่ 2</div>
+            <input type="text" id="admin-bank2-name" placeholder="ชื่อธนาคาร" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+            <input type="text" id="admin-bank2-accname" placeholder="ชื่อบัญชี" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+            <input type="text" id="admin-bank2-accnum" placeholder="เลขที่บัญชี" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs" />
+            <div class="space-y-2">
+              <label class="block text-[11px] font-medium text-slate-600">อัปโหลดรูป QR Code บัญชีที่ 2</label>
+              <input type="file" accept="image/*" onchange="handleAdminQrFileSelected(event, 2)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+              <div id="admin-qr2-preview-wrap" class="hidden flex items-center gap-3 pt-1">
+                <img id="admin-qr2-preview" src="" class="w-16 h-16 object-contain bg-white rounded-lg border border-slate-200 p-1" />
+                <button type="button" onclick="removeAdminQr(2)" class="text-xs text-rose-600 hover:underline">ลบรูป QR</button>
               </div>
             </div>
           </div>
         </div>
 
-        <button id="save-settings-btn" type="button"
-          class="w-full py-3 px-5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-blue-200 transition active:scale-[0.99]">
-          บันทึกการตั้งค่าบัญชีและซิงค์ขึ้นคลาวด์ทันที
+        <button type="button" onclick="saveAdminStoreSettings()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors">
+          บันทึกการตั้งค่าบัญชีและ QR Code
         </button>
       </div>
-    </section>
-
+    </div>
   </main>
 
-  <!-- Minimalist Footer -->
-  <footer class="bg-white border-t border-slate-200/80 mt-10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-      <div class="flex items-center gap-4">
-        <button type="button" id="footer-copy-line" class="hover:text-emerald-600 transition">LINE: @618jbdwh</button>
-        <span>•</span>
-        <button type="button" id="footer-copy-telegram" class="hover:text-sky-600 transition">Telegram: @citypty</button>
-      </div>
-
-      <div id="footer-copy-year" role="button" tabindex="0" aria-label="Copyright"
-        class="group inline-flex items-center gap-2 select-none cursor-pointer px-3 py-1.5 rounded-xl border border-transparent hover:border-blue-100 hover:bg-blue-50/70 transition-all duration-200">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-blue-500 transition-colors"></span>
-        <span class="group-hover:text-blue-600 font-medium transition-colors">
-          © 2026 Freelance &amp; Happy Shop • All Rights Reserved
-        </span>
-      </div>
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-200/80 bg-white py-5 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div>Freelance & Happy Shop • ระบบแจ้งโอนเงินและบันทึกออเดอร์</div>
+      <div id="footer-copy-year" class="select-none cursor-default">© 2026 All Rights Reserved</div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL 1: CENTERED PAYMENT & SLIP MODAL ==================== -->
-  <div id="payment-modal" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-xl w-full border border-slate-200 shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
-      <!-- Header -->
-      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-blue-50 to-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-3 shrink-0">
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Payment & Slip Upload Modal (Centered Popup) -->
+  <div id="payment-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 my-auto space-y-5 relative">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-semibold mb-0.5">
-            แจ้งโอนเงิน &amp; แนบสลิป
-          </span>
-          <h3 id="pay-modal-title" class="text-base sm:text-lg font-bold text-slate-900">รายการที่เลือก</h3>
+          <h3 class="text-base font-bold text-slate-900">โอนเงินและแนบสลิป</h3>
+          <p class="text-[11px] text-slate-500">ตรวจสอบยอดโอน ช่องทางชำระเงิน และแนบหลักฐานสลิป</p>
         </div>
-        <button type="button" id="close-payment-modal-btn" aria-label="ปิดหน้าต่าง"
-          class="w-9 h-9 rounded-full bg-white hover:bg-rose-50 hover:text-rose-600 text-slate-500 border border-slate-200 flex items-center justify-center text-sm font-bold shadow-2xs transition">
-          ✕
-        </button>
+        <button type="button" onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">×</button>
       </div>
 
-      <!-- Body: Strictly 1) Selected Package & Price, 2) 2 Payment Channels, 3) Slip Upload -->
-      <form id="order-submit-form" class="p-5 sm:p-6 overflow-y-auto space-y-5">
-
+      <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
         <!-- 1. Selected Package & Price -->
-        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-semibold text-blue-600">แพ็กเกจและยอดที่ต้องโอน</div>
-            <div id="pay-selected-pkg-name" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">-</div>
-            <p id="pay-amount-hint" class="text-[11px] text-slate-500 mt-0.5">ยอดชำระตามแพ็กเกจที่เลือก</p>
+        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-blue-700">แพ็กเกจที่เลือก</span>
+            <span id="modal-package-badge" class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold">แพ็กเกจที่ 1</span>
           </div>
-
-          <div class="shrink-0">
-            <div id="pay-fixed-amount-box" class="px-4 py-2 rounded-xl bg-white border border-blue-200 flex items-baseline justify-end gap-1.5 shadow-2xs">
-              <span id="pay-fixed-amount" class="text-xl sm:text-2xl font-extrabold text-blue-600">0</span>
+          <div id="modal-package-title" class="text-sm font-bold text-slate-900">ออกแบบและตัดต่อ เริ่มต้น</div>
+          <div class="flex items-center justify-between pt-1 border-t border-blue-200/60">
+            <span class="text-xs font-medium text-slate-600">ยอดโอนเงิน (บาท)</span>
+            <div class="flex items-center gap-1.5">
+              <input type="number" id="input-amount" min="1" step="any" required class="w-32 px-3 py-1.5 rounded-xl bg-white border border-blue-300 text-right text-base font-bold text-blue-600 focus:outline-none focus:border-blue-600" />
               <span class="text-xs font-bold text-slate-700">บาท</span>
             </div>
-            <div id="pay-custom-amount-box" class="hidden flex items-center gap-2">
-              <input id="pay-custom-amount-input" type="number" min="5000" step="1"
-                class="w-36 px-3.5 py-2 rounded-xl border border-blue-300 bg-white font-bold text-blue-600 text-lg text-right focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              <span class="text-xs font-bold text-slate-700 shrink-0">บาท</span>
-            </div>
           </div>
+          <p id="amount-hint" class="text-[11px] text-blue-600/80 text-right">ยอดคงที่ตามแพ็กเกจ</p>
         </div>
 
-        <!-- 2. Payment Channels (2 Accounts) -->
-        <div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 space-y-3.5">
+        <!-- 2. Payment Channels (2 Banks) -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900">ช่องทางการโอนเงิน (เลือก 1 บัญชี)</h4>
-            <span class="text-[11px] text-slate-400">2 บัญชีรับเงิน</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/70 rounded-2xl">
-            <button type="button" id="pay-tab-1"
-              class="py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-blue-600 shadow-2xs transition">
-              บัญชีที่ 1 (สแกน QR)
-            </button>
-            <button type="button" id="pay-tab-2"
-              class="py-2 px-2.5 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-700 transition">
-              บัญชีที่ 2 (บัญชีธนาคาร)
-            </button>
-          </div>
-
-          <!-- Account 1 Panel -->
-          <div id="pay-panel-1" class="p-4 rounded-2xl border border-slate-200 bg-white text-center space-y-2.5">
-            <div id="pay-b1-name" class="text-xs sm:text-sm font-bold text-blue-600">TrueMoney Wallet / พร้อมเพย์</div>
-
-            <div class="flex flex-col items-center justify-center">
-              <img id="pay-qr-image" src="" alt="QR Code รับเงิน" onerror="handleQrFallback(this)"
-                class="max-h-48 w-auto rounded-2xl border border-slate-200 qr-crisp mx-auto shadow-2xs cursor-zoom-in" />
-              <div id="qr-fallback-note" class="hidden text-[11px] text-slate-400 mt-1.5">
-                แสดง QR สำรองอัตโนมัติ (สามารถสลับโอนผ่านบัญชีที่ 2 ได้เช่นกัน)
-              </div>
-              <div class="mt-2.5">
-                <button type="button" id="btn-zoom-pay-qr1"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-medium transition">
-                  <span>ขยายดู QR ขนาดใหญ่</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-100 space-y-1">
-              <div id="pay-b1-accname" class="text-sm font-bold text-slate-900">ธีรวัฒน์ กงเพชร</div>
-              <div class="flex items-center justify-center gap-2">
-                <span id="pay-b1-accnum" class="text-xs text-slate-600 font-mono font-semibold">140-*********-912</span>
-                <button type="button" id="btn-copy-acc1"
-                  class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-600 text-[11px] font-medium transition">
-                  คัดลอก
-                </button>
-              </div>
+            <span class="text-xs font-bold text-slate-800">ช่องทางการโอน (2 บัญชี)</span>
+            <div class="flex gap-1.5 p-1 bg-slate-200/70 rounded-xl">
+              <button type="button" id="tab-bank-1" onclick="selectBankTab(1)" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-2xs transition-all">บัญชีที่ 1</button>
+              <button type="button" id="tab-bank-2" onclick="selectBankTab(2)" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">บัญชีที่ 2</button>
             </div>
           </div>
 
-          <!-- Account 2 Panel -->
-          <div id="pay-panel-2" class="hidden p-4 rounded-2xl border border-blue-100 bg-white space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400">ธนาคาร</span>
-              <span id="pay-b2-name" class="text-xs font-bold text-slate-800">ธนาคารเกียรตินาคินภัทร (KKP)</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400">ชื่อบัญชี</span>
-              <span id="pay-b2-accname" class="text-xs font-semibold text-slate-800">ธีรวัฒน์ กงเพชร</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-blue-50/50 border border-blue-100 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-[11px] text-slate-400">เลขที่บัญชี</div>
-                <div id="pay-b2-accnum" class="text-base sm:text-lg font-bold font-mono text-blue-600 tracking-wider">2065056192</div>
+          <div class="flex flex-col sm:flex-row items-center gap-4 bg-white p-3.5 rounded-2xl border border-slate-200/80">
+            <div class="relative w-32 h-32 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+              <img id="display-qr-image" src="" alt="QR Code" onclick="openQrZoomModal()" class="hidden w-full h-full object-contain p-1.5 cursor-zoom-in" />
+              <div id="display-qr-placeholder" class="text-center p-2">
+                <div class="text-[11px] font-bold text-slate-400">QR Code</div>
+                <div class="text-[10px] text-slate-400">โอนผ่านเลขบัญชี</div>
               </div>
-              <button type="button" id="btn-copy-acc2"
-                class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition active:scale-95 shrink-0">
-                คัดลอกเลขบัญชี
-              </button>
             </div>
-            <div id="pay-b2-qr-wrap" class="hidden pt-2 text-center border-t border-slate-100 space-y-2">
-              <img id="pay-qr2-image" src="" alt="QR บัญชี 2" class="max-h-44 w-auto rounded-2xl border border-slate-200 qr-crisp mx-auto cursor-zoom-in" />
-              <button type="button" id="btn-zoom-pay-qr2"
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-medium">
-                ขยายดู QR ขนาดใหญ่
+
+            <div class="flex-1 text-center sm:text-left space-y-1.5 w-full">
+              <div id="display-bank-name" class="text-xs font-bold text-slate-900">ธนาคารกสิกรไทย (KBANK)</div>
+              <div id="display-account-name" class="text-[11px] text-slate-500">ชื่อบัญชี: ธีรวัฒน์ กงเพชร</div>
+              <div class="flex items-center justify-center sm:justify-start gap-2 pt-1">
+                <span id="display-account-number" class="font-mono text-sm font-bold text-slate-800 tracking-wide">000-0-00000-0</span>
+                <button type="button" onclick="copyAccountNumber()" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 text-[11px] font-semibold">คัดลอก</button>
+              </div>
+              <button type="button" id="btn-zoom-qr" onclick="openQrZoomModal()" class="hidden text-[11px] font-semibold text-blue-600 hover:underline pt-0.5">
+                ขยายภาพ QR Code เต็มจอ
               </button>
             </div>
           </div>
         </div>
 
-        <!-- 3. Slip Upload Zone -->
-        <div class="space-y-1.5">
-          <label class="block text-xs font-semibold text-slate-700">
-            แนบหลักฐานสลิปการโอนเงิน <span class="text-rose-500">*</span>
-          </label>
-          <div id="slip-upload-zone"
-            class="rounded-2xl border-2 border-dashed border-blue-200 hover:border-blue-400 bg-blue-50/30 p-5 text-center cursor-pointer transition">
-            <input id="slip-file-picker" type="file" accept="image/*" class="hidden" />
-            <div id="slip-empty-state" class="space-y-1 py-2">
-              <div class="text-xs font-semibold text-blue-600">คลิกเลือกรูปสลิป ลากวาง หรือกด Ctrl + V เพื่อวางรูป</div>
-              <div class="text-[11px] text-slate-400">รองรับไฟล์ภาพสลิปทุกธนาคาร (บีบอัดขนาดอัตโนมัติ)</div>
+        <!-- 3. Slip Upload Box -->
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-1.5">แนบสลิปโอนเงิน *</label>
+          <div id="slip-dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-2xl p-4 text-center bg-slate-50/70 transition-colors">
+            <input type="file" id="input-slip-file" accept="image/*" required onchange="handleSlipFilePreview(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+            <div id="slip-upload-prompt" class="py-2">
+              <div class="text-xs font-bold text-blue-600">คลิกเลือกรูปสลิป หรือวางรูป (Ctrl+V)</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">รองรับไฟล์ภาพ JPG, PNG, WEBP</div>
             </div>
-            <div id="slip-filled-state" class="hidden space-y-2">
-              <img id="slip-preview-image" src="" alt="สลิปโอนเงิน" class="max-h-44 mx-auto rounded-xl border border-slate-200 shadow-xs" />
-              <div class="text-[11px] text-emerald-600 font-semibold">✓ แนบรูปสลิปเรียบร้อยแล้ว (คลิกเพื่อเปลี่ยนรูป)</div>
+            <div id="slip-preview-box" class="hidden flex-col items-center gap-2">
+              <img id="slip-preview-img" src="" alt="Slip Preview" class="max-h-36 rounded-xl border border-slate-200 shadow-xs" />
+              <span class="text-[11px] font-semibold text-blue-600">คลิกเพื่อเปลี่ยนรูปสลิปใหม่</span>
             </div>
           </div>
         </div>
 
-        <!-- Submit & Cancel -->
-        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-          <button type="button" id="cancel-payment-modal-btn"
-            class="sm:w-1/3 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
-            ยกเลิก
-          </button>
-          <button id="confirm-submit-order-btn" type="submit"
-            class="sm:w-2/3 py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-blue-200 transition active:scale-[0.99]">
-            ยืนยันแจ้งโอนเงิน &amp; รับรหัสออเดอร์
-          </button>
-        </div>
-
+        <button type="submit" id="btn-submit-order" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-200 transition-all">
+          ยืนยันการแจ้งโอนเงินและส่งสลิป
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: RECEIPT SUMMARY MODAL ==================== -->
-  <div id="receipt-summary-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl p-6 text-center space-y-4">
-      <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-xl font-bold border border-emerald-200">✓</div>
-      <div class="space-y-1">
-        <h3 class="text-lg font-bold text-slate-900">ส่งหลักฐานการโอนเรียบร้อยแล้ว</h3>
-        <p class="text-xs text-slate-500">กรุณาคัดลอกข้อมูลด้านล่างส่งกลับให้แอดมินทางแชทเพื่อยืนยันคิวงาน</p>
-      </div>
-      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-left space-y-2 text-xs">
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-400">รหัสออเดอร์:</span>
-          <span id="receipt-code-text" class="font-mono font-bold text-blue-600">-</span>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-400">แพ็กเกจ:</span>
-          <span id="receipt-pkg-text" class="font-semibold text-slate-800 text-right">-</span>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-400">ยอดโอน:</span>
-          <span id="receipt-amount-text" class="font-bold text-emerald-600">-</span>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-400">ช่องทาง:</span>
-          <span id="receipt-bank-text" class="text-slate-700 text-right">-</span>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-400">วัน-เวลา:</span>
-          <span id="receipt-time-text" class="text-slate-600">-</span>
-        </div>
-      </div>
-      <div class="flex gap-2.5 pt-1">
-        <button id="copy-receipt-summary-btn" type="button"
-          class="flex-1 py-2.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition">
-          คัดลอกส่งกลับแชท
-        </button>
-        <button type="button" id="close-receipt-modal-btn"
-          class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
-          ปิด
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 3: ADMIN LOGIN MODAL ==================== -->
-  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full border border-slate-200 shadow-2xl p-6 space-y-4">
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">เข้าสู่ระบบผู้ดูแลร้าน</h3>
-        <button type="button" id="close-admin-login-btn" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition">✕</button>
+        <h3 class="text-base font-bold text-slate-900">เข้าสู่ระบบหลังบ้าน</h3>
+        <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">×</button>
       </div>
-      <form id="admin-login-form" class="space-y-3">
-        <div>
-          <label class="block text-xs text-slate-500 mb-1">กรอกรหัสผ่านผู้ดูแลระบบ</label>
-          <input id="admin-passcode-field" type="password" maxlength="10" inputmode="numeric" placeholder="••••••••••"
-            class="w-full px-4 py-2.5 rounded-2xl border border-blue-200 text-center text-lg font-mono tracking-[0.35em] focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        </div>
-        <button id="admin-login-submit-btn" type="submit"
-          class="w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm shadow-blue-200 transition">
+      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-3">
+        <input type="password" id="admin-password-input" required placeholder="กรอกรหัสผ่าน" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-blue-500" />
+        <p id="admin-login-error" class="hidden text-xs text-rose-600 font-medium">รหัสผ่านไม่ถูกต้อง</p>
+        <button type="submit" id="btn-admin-login-submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors">
           เข้าสู่ระบบ
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: VISITOR LOGS LOGIN MODAL ==================== -->
-  <div id="visitor-logs-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full border border-slate-200 shadow-2xl p-6 space-y-4">
+  <!-- Visitor Logs Login Modal -->
+  <div id="visitor-logs-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">ตรวจสอบสิทธิ์การเข้าถึง</h3>
-        <button type="button" id="close-logs-login-btn" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition">✕</button>
+        <button onclick="closeVisitorLogsLoginModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">×</button>
       </div>
-      <form id="visitor-logs-login-form" class="space-y-3">
-        <div>
-          <label class="block text-xs text-slate-500 mb-1">กรอกรหัสผ่าน 4 หลัก</label>
-          <input id="visitor-logs-passcode-field" type="password" maxlength="4" inputmode="numeric" placeholder="••••"
-            class="w-full px-4 py-2.5 rounded-2xl border border-blue-200 text-center text-xl font-mono tracking-[0.5em] focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        </div>
-        <button id="visitor-logs-submit-btn" type="submit"
-          class="w-full py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
-          เปิดดูประวัติการเข้าชม
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 5: VISITOR LOGS VIEWER MODAL ==================== -->
-  <div id="visitor-logs-viewer-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-5xl w-full border border-slate-200 shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]">
-      <div class="px-5 py-4 bg-gradient-to-r from-blue-50 to-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">ประวัติการเข้าชมและเข้าสู่ระบบหลังบ้าน</h3>
-            <span id="visitor-logs-count-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700">0 รายการ</span>
-          </div>
-          <p class="text-xs text-slate-500">ซิงค์ข้อมูลข้ามอุปกรณ์ผ่าน Upstash Redis</p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="visitor-logs-copy-btn" type="button"
-            class="px-3.5 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-medium transition">
-            คัดลอกทั้งหมด
-          </button>
-          <button id="visitor-logs-refresh-btn" type="button"
-            class="px-3.5 py-2 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition">
-            รีเฟรชข้อมูล
-          </button>
-          <button id="visitor-logs-clear-btn" type="button"
-            class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-medium transition">
-            ล้างประวัติ
-          </button>
-          <button type="button" id="close-logs-viewer-btn"
-            class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200 transition">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <div class="p-4 sm:p-5 overflow-auto flex-1">
-        <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
-          <table class="w-full text-left border-collapse min-w-[860px]">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200/80 text-[11px] sm:text-xs font-semibold text-slate-600">
-                <th class="py-3 px-3">วัน-เวลาที่เข้าชม</th>
-                <th class="py-3 px-3">กิจกรรม</th>
-                <th class="py-3 px-3">IP Address &amp; ตำแหน่ง</th>
-                <th class="py-3 px-3">อุปกรณ์</th>
-                <th class="py-3 px-3">เบราว์เซอร์ / หน้าจอ</th>
-                <th class="py-3 px-3">โซนเวลา / แหล่งที่มา</th>
-              </tr>
-            </thead>
-            <tbody id="visitor-logs-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 6: PERMANENT DELETE PASSCODE MODAL ==================== -->
-  <div id="permanent-delete-auth-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full border border-slate-200 shadow-2xl p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h4 id="perm-auth-title" class="text-base font-bold text-rose-600">ยืนยันรหัสผ่านเพื่อลบถาวร</h4>
-        <button type="button" id="close-perm-auth-btn" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition">✕</button>
-      </div>
-      <p id="perm-auth-desc" class="text-xs text-slate-500 leading-relaxed">
-        รายการที่ลบถาวรจะไม่สามารถกู้คืนได้ กรุณากรอกรหัสยืนยัน 4 หลัก
-      </p>
-      <form id="perm-delete-auth-form" class="space-y-3">
-        <input id="perm-delete-passcode-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••"
-          class="w-full px-4 py-2.5 rounded-2xl border border-rose-200 text-center text-xl font-mono tracking-[0.5em] focus:outline-none focus:ring-2 focus:ring-rose-400" />
-        <div class="flex gap-2.5 pt-1">
-          <button type="button" id="cancel-perm-auth-btn"
-            class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-            ยกเลิก
-          </button>
-          <button id="perm-delete-submit-btn" type="submit"
-            class="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
-            ยืนยันลบถาวร
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 7: IMAGE LIGHTBOX VIEWER ==================== -->
-  <div id="image-lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div id="lightbox-inner-box" class="relative max-w-xl w-full bg-white rounded-3xl p-4 space-y-3 text-center">
-      <div class="flex items-center justify-between px-1">
-        <span id="lightbox-title" class="text-sm font-bold text-slate-800">รูปภาพหลักฐาน</span>
-        <button type="button" id="close-lightbox-btn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">✕</button>
-      </div>
-      <div class="max-h-[75vh] overflow-auto flex items-center justify-center bg-slate-50 rounded-2xl p-2">
-        <img id="lightbox-img" src="" alt="Preview" class="max-h-[70vh] w-auto rounded-xl qr-crisp" />
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 8: CUSTOM CONFIRM DIALOG ==================== -->
-  <div id="custom-confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full border border-slate-100 shadow-2xl p-6 space-y-4 text-center">
-      <h4 id="confirm-dialog-title" class="text-base font-bold text-slate-900">ยืนยันการทำรายการ</h4>
-      <p id="confirm-dialog-msg" class="text-xs text-slate-500 leading-relaxed">คุณต้องการดำเนินการนี้ใช่หรือไม่?</p>
-      <div class="flex gap-2.5">
-        <button id="confirm-dialog-cancel" type="button" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-          ยกเลิก
-        </button>
-        <button id="confirm-dialog-ok" type="button" class="flex-1 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+      <form onsubmit="handleVisitorLogsLoginSubmit(event)" class="space-y-3">
+        <input type="password" id="visitor-logs-password-input" maxlength="10" required placeholder="กรอกรหัสผ่าน" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-blue-500" />
+        <p id="visitor-logs-login-error" class="hidden text-xs text-rose-600 font-medium">รหัสผ่านไม่ถูกต้อง</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
           ยืนยัน
         </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Visitor Logs Modal -->
+  <div id="visitor-logs-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">ประวัติการเข้าชมและเข้าสู่ระบบหลังบ้าน</h3>
+          <p class="text-xs text-slate-500">ซิงค์ข้อมูลข้ามอุปกรณ์ผ่าน Upstash Redis</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyAllVisitorLogs()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">คัดลอกทั้งหมด</button>
+          <button onclick="refreshVisitorLogsFromServer()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">รีเฟรชข้อมูล</button>
+          <button onclick="clearAllVisitorLogs()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">ล้างประวัติ</button>
+          <button onclick="closeVisitorLogsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">×</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-50 text-slate-600 sticky top-0">
+            <tr>
+              <th class="p-3 border-b border-slate-200">วัน-เวลา</th>
+              <th class="p-3 border-b border-slate-200">กิจกรรม</th>
+              <th class="p-3 border-b border-slate-200">IP Address & ตำแหน่ง</th>
+              <th class="p-3 border-b border-slate-200">อุปกรณ์</th>
+              <th class="p-3 border-b border-slate-200">เบราว์เซอร์ / หน้าจอ</th>
+            </tr>
+          </thead>
+          <tbody id="visitor-logs-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification Stack -->
-  <div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Permanent Delete Modal -->
+  <div id="perm-delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-rose-600">ยืนยันการลบข้อมูลถาวร</h3>
+        <button onclick="closePermDeleteModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">×</button>
+      </div>
+      <p class="text-xs text-slate-500">รายการที่ลบถาวรจะไม่สามารถกู้คืนได้ กรุณากรอกรหัสยืนยัน 4 หลัก</p>
+      <form onsubmit="handlePermDeleteAuthSubmit(event)" class="space-y-3">
+        <input type="password" id="perm-delete-password-input" maxlength="4" required placeholder="รหัส 4 หลัก" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-center tracking-widest font-bold focus:outline-none focus:border-rose-500" />
+        <p id="perm-delete-error" class="hidden text-xs text-rose-600 font-medium">รหัสยืนยันไม่ถูกต้อง</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-colors">
+          ยืนยันการลบถาวร
+        </button>
+      </form>
+    </div>
+  </div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <!-- Receipt Summary Modal -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+      <h3 class="text-lg font-bold text-slate-900">ส่งข้อมูลแจ้งโอนเรียบร้อยแล้ว</h3>
+      <p class="text-xs text-slate-500">คัดลอกรหัสอ้างอิงด้านล่างส่งให้แอดมินทางแชทเพื่อเริ่มงาน</p>
+      <div id="receipt-summary-box" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-1.5 font-mono text-slate-700"></div>
+      <div class="flex gap-2">
+        <button onclick="copyReceiptSummary()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">คัดลอกส่งแอดมิน</button>
+        <button onclick="closeReceiptSummaryModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div id="image-zoom-modal" onclick="closeImageZoomModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-xs p-4 cursor-zoom-out">
+    <img id="zoom-modal-img" src="" alt="Full View" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl bg-white p-2" />
+  </div>
+
   <script>
-    (function () {
-      'use strict';
-
-      var TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
-      var MAX_ACCESS_LOGS = 150;
-
-      var STORAGE_KEYS = {
-        ORDERS: 'flh_shop_orders_v12',
-        TRASH: 'flh_shop_trash_v12',
-        PERM_DELETED: 'flh_shop_perm_deleted_v12',
-        SETTINGS: 'flh_shop_settings_v12',
-        ACCESS_LOGS: 'flh_shop_access_logs_v12'
-      };
-
-      var DEFAULT_PACKAGES = [
-        {
-          id: 1,
-          badge: 'ออกแบบและตัดต่อ',
-          title: 'ออกแบบและตัดต่อ เริ่มต้น',
-          price: 1800,
-          desc: 'เหมาะสำหรับงานด่วนหรืองานชิ้นเดียวที่ต้องการความคมชัด เช่น ป้ายแบนเนอร์โฆษณา ภาพโปรโมตสินค้า รีทัชปรับแสงสี หรือตัดต่อคลิปสั้นความยาวไม่เกิน 1 นาที พร้อมข้อความและซาวด์พื้นฐาน',
-          isCustom: false
-        },
-        {
-          id: 2,
-          badge: 'ออกแบบและตัดต่อ',
-          title: 'ออกแบบและตัดต่อ ทั่วไป',
-          price: 2500,
-          desc: 'ยกระดับงานกราฟิกและวิดีโอให้โดดเด่น รองรับการจัดวางเลย์เอาต์ภาพโฆษณาชุดย่อย ภาพปกคอนเทนต์ หรือตัดต่อคลิปวิดีโอทั่วไป (1–3 นาที) พร้อมซับไตเติลและกราฟิกประกอบ',
-          isCustom: false
-        },
-        {
-          id: 3,
-          badge: 'ออกแบบและตัดต่อ',
-          title: 'ออกแบบและตัดต่อ มาตรฐาน',
-          price: 3500,
-          desc: 'ครอบคลุมงานออกแบบและตัดต่อเชิงลึก เช่น อาร์ตเวิร์กแคมเปญการตลาด อินโฟกราฟิก หรือตัดต่อวิดีโอรีวิว/พรีเซนเทชัน พร้อมโมชันกราฟิก ทรานซิชัน และมิกซ์เสียงอย่างพิถีพิถัน',
-          isCustom: false
-        },
-        {
-          id: 4,
-          badge: 'ออกแบบและตัดต่อ',
-          title: 'ออกแบบและตัดต่อ มืออาชีพ',
-          price: 4000,
-          desc: 'งานคุณภาพระดับ High-End เน้นดีไซน์เฉพาะตัวและงานตัดต่อขั้นสูง ใส่ลูกเล่นวิชวลเอฟเฟกต์ คัลเลอร์เกรดดิ้ง ปรับโทนสีและเสียงระดับโปรดักชัน เพื่อภาพลักษณ์แบรนด์ที่น่าเชื่อถือ',
-          isCustom: false
-        },
-        {
-          id: 5,
-          badge: 'ออกแบบและตัดต่อ',
-          title: 'ออกแบบและตัดต่อ พรีเมียม',
-          price: 4500,
-          desc: 'คุ้มค่าสำหรับงานต่อเนื่องหรือสั่งทำเป็นเซต คุมโทนดีไซน์และสไตล์การตัดต่อให้เป็นไปในทิศทางเดียวกันทั้งชุด พร้อมไฟล์ต้นฉบับและดูแลปรับแก้รายละเอียด',
-          isCustom: false
-        },
-        {
-          id: 6,
-          badge: 'โปรเจกต์พิเศษ',
-          title: 'แพ็กเกจกำหนดราคาตามตกลง',
-          price: 5000,
-          desc: 'บริการออกแบบและตัดต่อโปรเจกต์ขนาดใหญ่หรืองานสั่งทำพิเศษตามขอบเขตที่ตกลงร่วมกันในแชท ลูกค้าสามารถระบุยอดโอนตามที่ตกลงไว้ได้ตั้งแต่ 5,000 บาทขึ้นไป',
-          isCustom: true
-        }
-      ];
-
-      var state = {
-        packages: DEFAULT_PACKAGES,
-        orders: [],
-        deletedOrders: [],
-        permanentDeletedIds: [],
-        accessLogs: [],
-        settings: {
-          qrImage: '',
-          qrImage2: '',
-          bank1: {
-            name: 'TrueMoney Wallet / พร้อมเพย์',
-            accountName: 'ธีรวัฒน์ กงเพชร',
-            accountNumber: '140-*********-912'
-          },
-          bank2: {
-            name: 'ธนาคารเกียรตินาคินภัทร (KKP)',
-            accountName: 'ธีรวัฒน์ กงเพชร',
-            accountNumber: '2065056192'
-          }
-        },
-        selectedPackageId: null,
-        activePackage: null,
-        selectedAccountTab: 1,
-        compressedSlipData: '',
-        latestReceiptCopyText: '',
-        isOnline: false
-      };
-
-      var pendingConfirmCallback = null;
-      var pendingPermDeleteCallback = null;
-
-      // ==================== HELPERS ====================
-      function byId(id) {
-        return document.getElementById(id);
-      }
-
-      function bindSafe(id, eventName, handler) {
-        var el = byId(id);
-        if (el && typeof handler === 'function') {
-          el.addEventListener(eventName, handler);
-        }
-        return el;
-      }
-
-      function formatCurrency(val) {
-        return (Number(val) || 0).toLocaleString('th-TH');
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function formatThaiDateTime(isoStr, withSeconds) {
-        if (!isoStr) return '-';
-        var d = new Date(isoStr);
-        if (isNaN(d.getTime())) return String(isoStr);
-        var months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-        var day = String(d.getDate()).padStart(2, '0');
-        var mon = months[d.getMonth()];
-        var yr = d.getFullYear() + 543;
-        var hh = String(d.getHours()).padStart(2, '0');
-        var mm = String(d.getMinutes()).padStart(2, '0');
-        if (withSeconds) {
-          var ss = String(d.getSeconds()).padStart(2, '0');
-          return day + ' ' + mon + ' ' + yr + ' ' + hh + ':' + mm + ':' + ss;
-        }
-        return day + ' ' + mon + ' ' + yr + ' ' + hh + ':' + mm + ' น.';
-      }
-
-      function showToast(message, type) {
-        var stack = byId('toast-stack');
-        if (!stack) return;
-        var toast = document.createElement('div');
-        var palette = {
-          success: 'bg-emerald-600 text-white',
-          error: 'bg-rose-600 text-white',
-          info: 'bg-slate-900 text-white'
-        };
-        toast.className = (palette[type] || palette.info) + ' px-4 py-2.5 rounded-2xl text-xs font-medium shadow-lg transition-all duration-300 opacity-0 translate-y-2';
-        toast.textContent = message;
-        stack.appendChild(toast);
-
-        requestAnimationFrame(function () {
-          toast.classList.remove('opacity-0', 'translate-y-2');
-        });
-
-        setTimeout(function () {
-          toast.classList.add('opacity-0', 'translate-y-2');
-          setTimeout(function () {
-            if (toast.parentNode) toast.parentNode.removeChild(toast);
-          }, 300);
-        }, 2800);
-      }
-
-      function copyToClipboard(text, successMsg) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(successMsg || 'คัดลอกเรียบร้อยแล้ว', 'success');
-        } catch (e) {
-          showToast('ไม่สามารถคัดลอกอัตโนมัติได้', 'error');
-        }
-        document.body.removeChild(ta);
-      }
-
-      // ==================== SERVER-SIDE AUTH + PREVIEW FALLBACK ====================
-      async function verifyPasscode(role, rawInput) {
-        var cleaned = String(rawInput || '').trim();
-        if (!cleaned) return false;
-
-        try {
-          var res = await fetch('/api/orders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              action: 'verifyPassword',
-              role: role,
-              type: role,
-              password: cleaned
-            })
-          });
-          if (res.ok) {
-            var data = await res.json();
-            if (data && (data.ok || data.success)) {
-              return Boolean(data.valid);
-            }
-          }
-        } catch (err) {
-          // Offline / Standalone Preview fallback
-        }
-
-        var hash = 0;
-        for (var i = 0; i < cleaned.length; i++) {
-          hash = ((hash << 5) - hash + cleaned.charCodeAt(i)) | 0;
-        }
-        var signatures = {
-          admin: 1621656947,
-          trash: 1508416,
-          logs: 1478656
-        };
-        return hash === signatures[role];
-      }
-
-      // ==================== STORAGE & CLOUD SYNC ====================
-      function loadLocalData() {
-        try {
-          var embedded = window.EMBEDDED_STORE_CONFIG || {};
-          var savedOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
-          var savedTrash = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRASH) || '[]');
-          var savedPerm = JSON.parse(localStorage.getItem(STORAGE_KEYS.PERM_DELETED) || '[]');
-          var savedLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACCESS_LOGS) || '[]');
-          var savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || 'null');
-
-          state.permanentDeletedIds = Array.isArray(savedPerm) ? savedPerm : [];
-          state.orders = Array.isArray(savedOrders) ? savedOrders : [];
-          state.deletedOrders = Array.isArray(savedTrash) ? savedTrash : [];
-          state.accessLogs = Array.isArray(savedLogs) ? savedLogs.slice(0, MAX_ACCESS_LOGS) : [];
-
-          state.settings = {
-            qrImage: (savedSettings && savedSettings.qrImage !== undefined) ? savedSettings.qrImage : (embedded.qrImage || ''),
-            qrImage2: (savedSettings && savedSettings.qrImage2 !== undefined) ? savedSettings.qrImage2 : (embedded.qrImage2 || ''),
-            bank1: Object.assign({}, state.settings.bank1, embedded.bank1 || {}, (savedSettings && savedSettings.bank1) || {}),
-            bank2: Object.assign({}, state.settings.bank2, embedded.bank2 || {}, (savedSettings && savedSettings.bank2) || {})
-          };
-        } catch (e) {}
-      }
-
-      function saveLocalData() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
-          localStorage.setItem(STORAGE_KEYS.TRASH, JSON.stringify(state.deletedOrders));
-          localStorage.setItem(STORAGE_KEYS.PERM_DELETED, JSON.stringify(state.permanentDeletedIds));
-          localStorage.setItem(STORAGE_KEYS.ACCESS_LOGS, JSON.stringify(state.accessLogs.slice(0, MAX_ACCESS_LOGS)));
-          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
-        } catch (e) {}
-      }
-
-      function updateConnectionBadge(isOnline) {
-        state.isOnline = isOnline;
-        var pill = byId('cloud-status-pill');
-        var dot = byId('cloud-status-dot');
-        var text = byId('cloud-status-text');
-        if (!pill || !dot || !text) return;
-
-        if (isOnline) {
-          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80';
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-          text.textContent = 'Vercel Online';
-        } else {
-          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200/80';
-          dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-          text.textContent = 'Preview / Local';
-        }
-      }
-
-      async function syncWithCloud(showNotify) {
-        var spinner = byId('admin-refresh-spinner');
-        if (spinner) {
-          spinner.classList.remove('animate-spin-once');
-          void spinner.offsetWidth;
-          spinner.classList.add('animate-spin-once');
-        }
-
-        try {
-          var res = await fetch('/api/orders', { method: 'GET', cache: 'no-store' });
-          if (!res.ok) throw new Error('Offline');
-          var data = await res.json();
-
-          if (data && (data.ok || data.success)) {
-            updateConnectionBadge(Boolean(data.online !== false));
-
-            if (Array.isArray(data.orders)) state.orders = data.orders;
-            if (Array.isArray(data.deletedOrders)) state.deletedOrders = data.deletedOrders;
-            if (Array.isArray(data.permanentDeletedIds)) state.permanentDeletedIds = data.permanentDeletedIds;
-            if (Array.isArray(data.visitorLogs)) state.accessLogs = data.visitorLogs;
-
-            if (data.storeConfig) {
-              if (data.storeConfig.bank1) {
-                state.settings.bank1 = Object.assign({}, state.settings.bank1, data.storeConfig.bank1);
-              }
-              if (data.storeConfig.bank2) {
-                state.settings.bank2 = Object.assign({}, state.settings.bank2, data.storeConfig.bank2);
-              }
-              if (data.storeConfig.qrImage !== undefined) {
-                state.settings.qrImage = data.storeConfig.qrImage;
-              }
-              if (data.storeConfig.qrImage2 !== undefined) {
-                state.settings.qrImage2 = data.storeConfig.qrImage2;
-              }
-            }
-
-            saveLocalData();
-            renderAdminDashboard();
-            renderVisitorLogsTable();
-
-            var syncLabel = byId('admin-last-sync-text');
-            if (syncLabel) {
-              syncLabel.textContent = 'ซิงค์ข้อมูลล่าสุดเมื่อ ' + formatThaiDateTime(new Date().toISOString(), true);
-            }
-            if (showNotify) showToast('อัปเดตข้อมูลล่าสุดจากคลาวด์เรียบร้อยแล้ว', 'success');
-            return;
-          }
-        } catch (err) {
-          updateConnectionBadge(false);
-        }
-
-        renderAdminDashboard();
-        renderVisitorLogsTable();
-        if (showNotify) showToast('อัปเดตข้อมูลในเครื่องเรียบร้อยแล้ว', 'info');
-      }
-
-      async function postCloudAction(payload) {
-        try {
-          var res = await fetch('/api/orders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (res.ok) return await res.json();
-        } catch (e) {}
-        return null;
-      }
-
-      // ==================== VISITOR LOGGING ====================
-      function getVisitorDeviceMeta() {
-        var ua = navigator.userAgent || '';
-        var device = 'Desktop PC';
-        if (/iPhone/i.test(ua)) device = 'iPhone (iOS)';
-        else if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) device = 'iPad (iPadOS)';
-        else if (/Android/i.test(ua)) device = 'Android Mobile';
-        else if (/Windows/i.test(ua)) device = 'Windows PC';
-        else if (/Macintosh/i.test(ua)) device = 'MacBook / macOS';
-
-        var browser = 'Browser';
-        if (/Line\//i.test(ua)) browser = 'LINE In-App';
-        else if (/Edg\//i.test(ua)) browser = 'Microsoft Edge';
-        else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = 'Google Chrome';
-        else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Apple Safari';
-        else if (/Firefox\//i.test(ua)) browser = 'Firefox';
-
-        var tz = 'Asia/Bangkok';
-        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Bangkok'; } catch (e) {}
-
-        var ref = 'Direct';
-        if (document.referrer) {
-          try { ref = new URL(document.referrer).hostname; } catch (e) { ref = 'Referral'; }
-        }
-
-        return {
-          device: device,
-          browser: browser,
-          screen: window.innerWidth + 'x' + window.innerHeight + 'px',
-          timezone: tz,
-          referrer: ref
-        };
-      }
-
-      async function recordVisitorEvent(activityLabel) {
-        var meta = getVisitorDeviceMeta();
-        var ipStr = 'Unknown';
-        var locStr = 'Thailand';
-
-        try {
-          var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          var tId = setTimeout(function () { if (ctrl) ctrl.abort(); }, 2200);
-          var ipRes = await fetch('https://ipapi.co/json/', ctrl ? { signal: ctrl.signal } : {});
-          clearTimeout(tId);
-          if (ipRes.ok) {
-            var ipJson = await ipRes.json();
-            if (ipJson.ip) ipStr = ipJson.ip;
-            if (ipJson.city || ipJson.country_name) {
-              locStr = [ipJson.city, ipJson.region, ipJson.country_name].filter(Boolean).join(', ');
-            }
-          }
-        } catch (e) {}
-
-        var logItem = {
-          id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          timestamp: new Date().toISOString(),
-          type: activityLabel.indexOf('หลังบ้าน') !== -1 ? 'admin_login' : 'visit',
-          activity: activityLabel,
-          ip: ipStr,
-          location: locStr,
-          device: meta.device,
-          browser: meta.browser,
-          screen: meta.screen,
-          timezone: meta.timezone,
-          referrer: meta.referrer
-        };
-
-        state.accessLogs.unshift(logItem);
-        state.accessLogs = state.accessLogs.slice(0, MAX_ACCESS_LOGS);
-        saveLocalData();
-
-        var cloudResp = await postCloudAction({ action: 'logVisitor', log: logItem });
-        if (cloudResp && Array.isArray(cloudResp.visitorLogs)) {
-          state.accessLogs = cloudResp.visitorLogs.slice(0, MAX_ACCESS_LOGS);
-          saveLocalData();
-        }
-      }
-
-      // ==================== STOREFRONT PACKAGES & PAYMENT MODAL ====================
-      function renderPackagesGrid() {
-        var grid = byId('client-packages-grid');
-        if (!grid) return;
-        grid.innerHTML = '';
-
-        state.packages.forEach(function (pkg, idx) {
-          var isSelected = state.selectedPackageId === pkg.id;
-          var priceBlock = pkg.isCustom
-            ? '<span class="text-xl sm:text-2xl font-extrabold text-blue-600">เริ่มต้น ' + formatCurrency(pkg.price) + '</span> <span class="text-xs sm:text-sm font-bold text-slate-800">บาท เป็นต้นไป</span>'
-            : '<span class="text-2xl sm:text-3xl font-extrabold text-blue-600">' + formatCurrency(pkg.price) + '</span> <span class="text-sm font-bold text-slate-800">บาท</span>';
-
-          var card = document.createElement('div');
-          card.className = 'soft-card cursor-pointer rounded-3xl p-6 flex flex-col justify-between transition-all duration-200 ' +
-            (isSelected ? 'border-blue-500 ring-2 ring-blue-500/25 bg-blue-50/40' : 'hover:border-blue-300 hover:-translate-y-0.5');
-
-          card.innerHTML =
-            '<div class="space-y-4">' +
-              '<div class="flex items-center justify-between gap-2">' +
-                '<span class="px-3 py-1 rounded-full text-xs font-semibold ' + (isSelected ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600') + '">' +
-                  'รายการที่ ' + (idx + 1) +
-                '</span>' +
-                '<span class="px-3 py-1 rounded-full text-xs font-medium ' + (isSelected ? 'bg-blue-100 text-blue-700 font-semibold' : 'bg-slate-100 text-slate-500') + '">' +
-                  (isSelected ? 'กำลังเลือก ✓' : escapeHtml(pkg.badge)) +
-                '</span>' +
-              '</div>' +
-              '<div class="space-y-2 text-left">' +
-                '<h4 class="text-base sm:text-lg font-bold text-slate-900">' + escapeHtml(pkg.title) + '</h4>' +
-                '<p class="text-xs sm:text-[13px] text-slate-500 leading-relaxed min-h-[3.75rem]">' + escapeHtml(pkg.desc) + '</p>' +
-              '</div>' +
-              '<div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 py-4 px-4 text-center">' +
-                '<div class="text-[11px] font-medium text-slate-400 mb-0.5">ราคาแพ็กเกจ</div>' +
-                '<div class="flex flex-wrap items-baseline justify-center gap-1.5">' + priceBlock + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="pt-4">' +
-              '<button type="button" class="w-full py-3 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-200 transition active:scale-[0.99]">' +
-                'เลือกแพ็กเกจนี้ &amp; โอนเงินแนบสลิป' +
-              '</button>' +
-            '</div>';
-
-          card.addEventListener('click', function () {
-            openPaymentModal(pkg.id);
-          });
-
-          grid.appendChild(card);
-        });
-      }
-
-      function openPaymentModal(pkgId) {
-        var pkg = state.packages.find(function (p) { return p.id === pkgId; }) || state.packages[0];
-        if (!pkg) return;
-
-        state.selectedPackageId = pkg.id;
-        state.activePackage = pkg;
-        renderPackagesGrid();
-
-        var titleEl = byId('pay-modal-title');
-        var nameEl = byId('pay-selected-pkg-name');
-        var hintEl = byId('pay-amount-hint');
-        var fixedBox = byId('pay-fixed-amount-box');
-        var customBox = byId('pay-custom-amount-box');
-        var customInput = byId('pay-custom-amount-input');
-        var fixedAmt = byId('pay-fixed-amount');
-
-        if (titleEl) titleEl.textContent = pkg.title;
-        if (nameEl) nameEl.textContent = pkg.title;
-
-        if (pkg.isCustom) {
-          if (fixedBox) fixedBox.classList.add('hidden');
-          if (customBox) customBox.classList.remove('hidden');
-          if (customInput) {
-            customInput.min = pkg.price;
-            customInput.value = pkg.price;
-          }
-          if (hintEl) hintEl.textContent = 'เริ่มต้น ' + formatCurrency(pkg.price) + ' บาท (ระบุยอดตามตกลงได้)';
-        } else {
-          if (fixedBox) fixedBox.classList.remove('hidden');
-          if (customBox) customBox.classList.add('hidden');
-          if (fixedAmt) fixedAmt.textContent = formatCurrency(pkg.price);
-          if (hintEl) hintEl.textContent = 'ยอดชำระตามแพ็กเกจที่เลือก';
-        }
-
-        // Sync Bank 1 & Bank 2 Info
-        if (byId('pay-b1-name')) byId('pay-b1-name').textContent = state.settings.bank1.name;
-        if (byId('pay-b1-accname')) byId('pay-b1-accname').textContent = state.settings.bank1.accountName;
-        if (byId('pay-b1-accnum')) byId('pay-b1-accnum').textContent = state.settings.bank1.accountNumber;
-
-        var qr1 = byId('pay-qr-image');
-        var qrNote = byId('qr-fallback-note');
-        if (qr1) {
-          qr1.dataset.fallbackApplied = 'false';
-          qr1.src = state.settings.qrImage ? state.settings.qrImage : window.DEFAULT_QR_SVG_URI;
-        }
-        if (qrNote) qrNote.classList.add('hidden');
-
-        if (byId('pay-b2-name')) byId('pay-b2-name').textContent = state.settings.bank2.name;
-        if (byId('pay-b2-accname')) byId('pay-b2-accname').textContent = state.settings.bank2.accountName;
-        if (byId('pay-b2-accnum')) byId('pay-b2-accnum').textContent = state.settings.bank2.accountNumber;
-
-        var qr2Wrap = byId('pay-b2-qr-wrap');
-        var qr2Img = byId('pay-qr2-image');
-        if (state.settings.qrImage2 && qr2Wrap && qr2Img) {
-          qr2Img.src = state.settings.qrImage2;
-          qr2Wrap.classList.remove('hidden');
-        } else if (qr2Wrap) {
-          qr2Wrap.classList.add('hidden');
-        }
-
-        switchPaymentAccountTab(1);
-
-        var modal = byId('payment-modal');
-        if (modal) {
-          modal.classList.remove('hidden');
-          document.body.classList.add('overflow-hidden');
-        }
-      }
-
-      function closePaymentModal() {
-        state.selectedPackageId = null;
-        state.activePackage = null;
-        state.compressedSlipData = '';
-
-        var picker = byId('slip-file-picker');
-        if (picker) picker.value = '';
-        if (byId('slip-empty-state')) byId('slip-empty-state').classList.remove('hidden');
-        if (byId('slip-filled-state')) byId('slip-filled-state').classList.add('hidden');
-
-        var modal = byId('payment-modal');
-        if (modal) modal.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-        renderPackagesGrid();
-      }
-
-      function switchPaymentAccountTab(tabNum) {
-        state.selectedAccountTab = tabNum;
-        var t1 = byId('pay-tab-1');
-        var t2 = byId('pay-tab-2');
-        var p1 = byId('pay-panel-1');
-        var p2 = byId('pay-panel-2');
-        if (!t1 || !t2 || !p1 || !p2) return;
-
-        if (tabNum === 1) {
-          t1.className = 'py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-blue-600 shadow-2xs transition';
-          t2.className = 'py-2 px-2.5 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-700 transition';
-          p1.classList.remove('hidden');
-          p2.classList.add('hidden');
-        } else {
-          t2.className = 'py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-blue-600 shadow-2xs transition';
-          t1.className = 'py-2 px-2.5 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-700 transition';
-          p2.classList.remove('hidden');
-          p1.classList.add('hidden');
-        }
-      }
-
-      // ==================== IMAGE COMPRESSION & SLIP SUBMISSION ====================
-      function compressImageFile(file, maxWidth, quality) {
-        return new Promise(function (resolve, reject) {
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            var img = new Image();
-            img.onload = function () {
-              var w = img.width;
-              var h = img.height;
-              if (w > maxWidth) {
-                h = Math.round((h * maxWidth) / w);
-                w = maxWidth;
-              }
-              var canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              var ctx = canvas.getContext('2d');
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', quality));
+    const PACKAGES = [
+      { id: 1, title: 'ออกแบบและตัดต่อ เริ่มต้น', badge: 'แพ็กเกจที่ 1', price: 1800, priceLabel: '1,800 บาท', isCustom: false, desc: 'งานกราฟิกแบนเนอร์ ปกเพจ หรือตัดต่อคลิปสั้นความยาวไม่เกิน 1 นาที' },
+      { id: 2, title: 'ออกแบบและตัดต่อ ทั่วไป', badge: 'แพ็กเกจที่ 2', price: 2500, priceLabel: '2,500 บาท', isCustom: false, desc: 'งานออกแบบชุดโปรโมทสินค้า หรือตัดต่อคลิปคอนเทนต์พร้อมใส่ซับไตเติล' },
+      { id: 3, title: 'ออกแบบและตัดต่อ มาตรฐาน', badge: 'แพ็กเกจที่ 3', price: 3500, priceLabel: '3,500 บาท', isCustom: false, desc: 'งานออกแบบ CI / โลโก้พร้อมคู่มือเบื้องต้น หรือตัดต่อวิดีโอความละเอียดสูง' },
+      { id: 4, title: 'ออกแบบและตัดต่อ มืออาชีพ', badge: 'แพ็กเกจที่ 4', price: 4000, priceLabel: '4,000 บาท', isCustom: false, desc: 'งานออกแบบกราฟิกครบเซ็ตพร้อมไฟล์ต้นฉบับ หรือตัดต่อวิดีโอใส่เอฟเฟกต์พิเศษ' },
+      { id: 5, title: 'ออกแบบและตัดต่อ พรีเมียม', badge: 'แพ็กเกจที่ 5', price: 4500, priceLabel: '4,500 บาท', isCustom: false, desc: 'งานโปรดักชันกราฟิกและโมชันกราฟิก 2D พร้อมดูแลแก้ไขงานต่อเนื่อง' },
+      { id: 6, title: 'แพ็กเกจโปรเจกต์พิเศษ', badge: 'แพ็กเกจที่ 6', price: 5000, priceLabel: 'เริ่มต้น 5,000 บาท เป็นต้นไป', isCustom: true, desc: 'งานเหมาโปรเจกต์ขนาดใหญ่ งานองค์กร หรือขอบเขตงานตามตกลงกับแอดมิน' }
+    ];
+
+    const DEFAULT_STORE_CONFIG = {
+      bank1: { bankName: 'ธนาคารกสิกรไทย (KBANK)', accountName: 'ธีรวัฒน์ กงเพชร', accountNumber: '000-0-00000-0', qrImage: '' },
+      bank2: { bankName: 'ธนาคารเกียรตินาคินภัทร (KKP)', accountName: 'ธีรวัฒน์ กงเพชร', accountNumber: '000-0-00000-0', qrImage: '' }
+    };
+
+    let storeConfig = JSON.parse(JSON.stringify(window.EMBEDDED_STORE_CONFIG || DEFAULT_STORE_CONFIG));
+    let orders = [];
+    let deletedOrders = [];
+    let visitorLogs = [];
+    let selectedPackageId = null;
+    let activeBankTab = 1;
+    let currentSlipBase64 = '';
+    let pendingPermDeleteTarget = null;
+    let lastReceiptText = '';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      sessionStorage.removeItem('flh_admin_auth');
+      localStorage.removeItem('flh_admin_auth');
+
+      const devInfo = getDeviceInfo();
+      const devBadge = document.getElementById('admin-device-badge');
+      if (devBadge) devBadge.textContent = `${devInfo.device} • ${devInfo.browser}`;
+
+      renderPackages();
+      applyStoreConfigToUI();
+      setupSecretTriggers();
+      setupPasteSlipSupport();
+
+      await syncAllFromCloud(false);
+      await recordVisitorLog('visit');
+    });
+
+    async function syncAllFromCloud(showAlert = false) {
+      const pill = document.getElementById('cloud-status-pill');
+      const dot = document.getElementById('cloud-status-dot');
+      const text = document.getElementById('cloud-status-text');
+      const syncText = document.getElementById('admin-last-sync-text');
+
+      try {
+        const res = await fetch('/api/orders');
+        if (!res.ok) throw new Error('Offline');
+        const data = await res.json();
+
+        if (data.success) {
+          orders = Array.isArray(data.orders) ? data.orders : [];
+          deletedOrders = Array.isArray(data.deletedOrders) ? data.deletedOrders : [];
+          visitorLogs = Array.isArray(data.visitorLogs) ? data.visitorLogs : [];
+
+          if (data.storeConfig && (data.storeConfig.bank1 || data.storeConfig.bank2)) {
+            storeConfig = {
+              bank1: { ...DEFAULT_STORE_CONFIG.bank1, ...(data.storeConfig.bank1 || {}) },
+              bank2: { ...DEFAULT_STORE_CONFIG.bank2, ...(data.storeConfig.bank2 || {}) }
             };
-            img.onerror = reject;
-            img.src = ev.target.result;
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      async function handleSlipSelected(file) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('กรุณาเลือกไฟล์รูปภาพสลิปเท่านั้น', 'error');
-          return;
-        }
-        try {
-          var compressed = await compressImageFile(file, 900, 0.78);
-          state.compressedSlipData = compressed;
-          var previewImg = byId('slip-preview-image');
-          if (previewImg) previewImg.src = compressed;
-          if (byId('slip-empty-state')) byId('slip-empty-state').classList.add('hidden');
-          if (byId('slip-filled-state')) byId('slip-filled-state').classList.remove('hidden');
-          showToast('แนบรูปสลิปเรียบร้อยแล้ว', 'success');
-        } catch (err) {
-          showToast('ไม่สามารถอ่านไฟล์รูปภาพได้', 'error');
-        }
-      }
-
-      function generateOrderCode() {
-        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        var code = 'FLH-';
-        for (var i = 0; i < 6; i++) {
-          code += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return code;
-      }
-
-      async function handleOrderSubmit(e) {
-        e.preventDefault();
-        var pkg = state.activePackage;
-        if (!pkg) return;
-
-        var finalAmount = Number(pkg.price);
-        if (pkg.isCustom) {
-          var customInput = byId('pay-custom-amount-input');
-          var entered = customInput ? Number(customInput.value) : 0;
-          if (!entered || entered < pkg.price) {
-            showToast('กรุณาระบุยอดโอนขั้นต่ำ ' + formatCurrency(pkg.price) + ' บาท', 'error');
-            return;
+            applyStoreConfigToUI();
           }
-          finalAmount = entered;
+
+          if (pill) pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+          if (text) text.textContent = 'เปิดให้บริการ • Online';
+          if (syncText) syncText.textContent = `ซิงค์ข้อมูลล่าสุดเมื่อ ${new Date().toLocaleString('th-TH')}`;
+
+          renderAdminStats();
+          renderAdminOrders();
+          renderVisitorLogsTable();
+          if (showAlert) alert('อัปเดตข้อมูลล่าสุดจากคลาวด์เรียบร้อยแล้ว');
         }
+      } catch (_) {
+        if (pill) pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200/80';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        if (text) text.textContent = 'เปิดให้บริการ • Local';
+        if (syncText) syncText.textContent = `ซิงค์ข้อมูลล่าสุดเมื่อ ${new Date().toLocaleString('th-TH')}`;
 
-        if (!state.compressedSlipData) {
-          showToast('กรุณาแนบหลักฐานสลิปการโอนเงินก่อนยืนยัน', 'error');
-          return;
-        }
-
-        var btn = byId('confirm-submit-order-btn');
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = 'กำลังส่งข้อมูล...';
-        }
-
-        var bankLabel = state.selectedAccountTab === 2
-          ? 'บัญชีที่ 2 (' + state.settings.bank2.name + ')'
-          : 'บัญชีที่ 1 (' + state.settings.bank1.name + ')';
-
-        var newOrder = {
-          id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          code: generateOrderCode(),
-          packageId: pkg.id,
-          packageTitle: pkg.title,
-          amount: finalAmount,
-          account: bankLabel,
-          bankTab: state.selectedAccountTab,
-          slipData: state.compressedSlipData,
-          status: 'pending',
-          createdAt: new Date().toISOString()
-        };
-
-        state.orders.unshift(newOrder);
-        saveLocalData();
-
-        await postCloudAction({ action: 'createOrder', order: newOrder });
-
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'ยืนยันแจ้งโอนเงิน & รับรหัสออเดอร์';
-        }
-
-        closePaymentModal();
-        showReceiptModal(newOrder);
+        const localOrders = localStorage.getItem('flh_local_orders');
+        if (localOrders) orders = JSON.parse(localOrders);
+        renderAdminStats();
+        renderAdminOrders();
       }
+    }
 
-      function showReceiptModal(order) {
-        var timeText = formatThaiDateTime(order.createdAt);
-        if (byId('receipt-code-text')) byId('receipt-code-text').textContent = order.code;
-        if (byId('receipt-pkg-text')) byId('receipt-pkg-text').textContent = order.packageTitle;
-        if (byId('receipt-amount-text')) byId('receipt-amount-text').textContent = formatCurrency(order.amount) + ' บาท';
-        if (byId('receipt-bank-text')) byId('receipt-bank-text').textContent = order.account;
-        if (byId('receipt-time-text')) byId('receipt-time-text').textContent = timeText;
+    function getDeviceInfo() {
+      const ua = navigator.userAgent;
+      let device = 'Desktop PC';
+      if (/iPhone/i.test(ua)) device = 'iPhone (iOS)';
+      else if (/iPad/i.test(ua)) device = 'iPad (iPadOS)';
+      else if (/Android/i.test(ua)) device = 'Android Smartphone';
+      else if (/Windows/i.test(ua)) device = 'Windows PC';
+      else if (/Macintosh/i.test(ua)) device = 'MacBook / macOS';
 
-        state.latestReceiptCopyText =
-          'แจ้งโอนเงิน Freelance & Happy Shop\n' +
-          'รหัสออเดอร์: ' + order.code + '\n' +
-          'แพ็กเกจ: ' + order.packageTitle + '\n' +
-          'ยอดโอน: ' + formatCurrency(order.amount) + ' บาท\n' +
-          'ช่องทาง: ' + order.account + '\n' +
-          'เวลา: ' + timeText;
+      let browser = 'Browser';
+      if (/Edg\//i.test(ua)) browser = 'Microsoft Edge';
+      else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = 'Google Chrome';
+      else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Safari';
+      else if (/Firefox\//i.test(ua)) browser = 'Firefox';
 
-        var modal = byId('receipt-summary-modal');
-        if (modal) modal.classList.remove('hidden');
-      }
+      return {
+        device,
+        browser,
+        screen: `${window.innerWidth}x${window.innerHeight}px`,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Bangkok',
+        referrer: document.referrer ? new URL(document.referrer).hostname : 'Direct'
+      };
+    }
 
-      function closeReceiptModal() {
-        var modal = byId('receipt-summary-modal');
-        if (modal) modal.classList.add('hidden');
-      }
+    async function recordVisitorLog(type = 'visit') {
+      const info = getDeviceInfo();
+      let clientIp = 'Unknown';
+      let locationStr = 'Thailand';
 
-      // ==================== ADMIN DASHBOARD & TRASH (24-HOUR LOCK) ====================
-      function getTrashAgeInfo(item) {
-        var delTime = item && item.deletedAt ? new Date(item.deletedAt).getTime() : NaN;
-        if (isNaN(delTime)) {
-          return { isOver24h: false, label: 'เหลือเวลา 24 ชม. 00 นาที' };
-        }
-        var elapsed = Date.now() - delTime;
-        var remaining = Math.max(0, TWENTY_FOUR_HOURS_MS - elapsed);
-        if (remaining === 0) {
-          return { isOver24h: true, label: 'ครบ 24 ชม. (ล็อกกู้คืน)' };
-        }
-        var totalMins = Math.ceil(remaining / 60000);
-        var hrs = Math.floor(totalMins / 60);
-        var mins = totalMins % 60;
-        return { isOver24h: false, label: 'กู้คืนได้อีก ' + hrs + ' ชม. ' + String(mins).padStart(2, '0') + ' นาที' };
-      }
-
-      function renderAdminDashboard() {
-        var approvedSum = 0, approvedCount = 0;
-        var pendingSum = 0, pendingCount = 0;
-        var rejectedCount = 0;
-        var totalSum = 0, totalCount = 0;
-
-        state.orders.forEach(function (o) {
-          var amt = Number(o.amount) || 0;
-          if (o.status === 'approved') {
-            approvedSum += amt;
-            approvedCount++;
-            totalSum += amt;
-            totalCount++;
-          } else if (o.status === 'pending') {
-            pendingSum += amt;
-            pendingCount++;
-            totalSum += amt;
-            totalCount++;
-          } else if (o.status === 'rejected') {
-            rejectedCount++;
-          }
-        });
-
-        if (byId('summary-approved-amount')) byId('summary-approved-amount').textContent = formatCurrency(approvedSum) + ' บาท';
-        if (byId('summary-approved-count')) byId('summary-approved-count').textContent = approvedCount + ' รายการ';
-        if (byId('summary-pending-amount')) byId('summary-pending-amount').textContent = formatCurrency(pendingSum) + ' บาท';
-        if (byId('summary-pending-count')) byId('summary-pending-count').textContent = pendingCount + ' รายการ';
-        if (byId('summary-total-amount')) byId('summary-total-amount').textContent = formatCurrency(totalSum) + ' บาท';
-        if (byId('summary-total-count')) byId('summary-total-count').textContent = totalCount + ' รายการ';
-        if (byId('summary-rejected-count')) byId('summary-rejected-count').textContent = 'ไม่อนุมัติ: ' + rejectedCount + ' รายการ';
-
-        var filterEl = byId('admin-filter-select');
-        var filterVal = filterEl ? filterEl.value : 'all';
-        var filteredOrders = state.orders.filter(function (o) {
-          return filterVal === 'all' ? true : o.status === filterVal;
-        });
-
-        var ordersBody = byId('admin-orders-tbody');
-        if (ordersBody) {
-          if (filteredOrders.length === 0) {
-            ordersBody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-xs text-slate-400">ยังไม่มีรายการแจ้งโอนเงินในหมวดหมู่นี้</td></tr>';
-          } else {
-            ordersBody.innerHTML = filteredOrders.map(function (ord) {
-              var statusPill = ord.status === 'approved'
-                ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">● อนุมัติแล้ว</span>'
-                : ord.status === 'rejected'
-                ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">● ไม่อนุมัติ</span>'
-                : '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">● รอตรวจสอบ</span>';
-
-              var actionBtns = ord.status === 'pending'
-                ? '<button type="button" data-act="approve" data-id="' + ord.id + '" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-medium">อนุมัติ</button>' +
-                  '<button type="button" data-act="reject" data-id="' + ord.id + '" class="px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-medium">ปฏิเสธ</button>'
-                : '<button type="button" data-act="pending" data-id="' + ord.id + '" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">ย้อนสถานะ</button>';
-
-              var slipBtn = ord.slipData
-                ? '<button type="button" data-act="slip" data-id="' + ord.id + '" class="px-2.5 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 text-[11px] font-medium">ดูสลิป</button>'
-                : '<span class="text-[11px] text-slate-400">-</span>';
-
-              return (
-                '<tr class="hover:bg-blue-50/20 transition">' +
-                  '<td class="py-3 px-3 font-mono font-bold text-blue-600 whitespace-nowrap">' + escapeHtml(ord.code) + '</td>' +
-                  '<td class="py-3 px-3 text-xs text-slate-500 whitespace-nowrap">' + formatThaiDateTime(ord.createdAt) + '</td>' +
-                  '<td class="py-3 px-3 font-medium text-slate-800">' + escapeHtml(ord.packageTitle) + '</td>' +
-                  '<td class="py-3 px-3 text-center font-bold text-slate-900 whitespace-nowrap">' + formatCurrency(ord.amount) + ' บาท</td>' +
-                  '<td class="py-3 px-3 text-xs text-slate-600">' + escapeHtml(ord.account) + '</td>' +
-                  '<td class="py-3 px-3 text-center whitespace-nowrap">' + slipBtn + '</td>' +
-                  '<td class="py-3 px-3 text-center whitespace-nowrap">' + statusPill + '</td>' +
-                  '<td class="py-3 px-3 text-right whitespace-nowrap">' +
-                    '<div class="inline-flex items-center justify-end gap-1.5">' +
-                      actionBtns +
-                      '<button type="button" data-act="trash" data-id="' + ord.id + '" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-medium">ลบ</button>' +
-                    '</div>' +
-                  '</td>' +
-                '</tr>'
-              );
-            }).join('');
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2500);
+        const ipRes = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (ipRes.ok) {
+          const ipData = await ipRes.json();
+          if (ipData.ip) clientIp = ipData.ip;
+          if (ipData.city || ipData.country_name) {
+            locationStr = [ipData.city, ipData.region, ipData.country_name].filter(Boolean).join(', ');
           }
         }
+      } catch (_) {}
 
-        // Trash Table
-        if (byId('trash-count-pill')) byId('trash-count-pill').textContent = state.deletedOrders.length + ' รายการ';
-        var trashBody = byId('admin-trash-tbody');
-        if (trashBody) {
-          if (state.deletedOrders.length === 0) {
-            trashBody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-xs text-slate-400">ยังไม่มีรายการในถังขยะ</td></tr>';
-          } else {
-            trashBody.innerHTML = state.deletedOrders.map(function (item) {
-              var age = getTrashAgeInfo(item);
-              var ageBadge = age.isOver24h
-                ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-600">' + age.label + '</span>'
-                : '<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">' + age.label + '</span>';
+      const logEntry = {
+        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: new Date().toISOString(),
+        type,
+        ip: clientIp,
+        location: locationStr,
+        ...info
+      };
 
-              var restoreBtn = age.isOver24h
-                ? '<span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-400 text-[11px]">ล็อกกู้คืน</span>'
-                : '<button type="button" data-act="restore" data-id="' + item.id + '" class="px-2.5 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 text-[11px] font-medium">กู้คืน</button>';
-
-              var slipBtn = item.slipData
-                ? '<button type="button" data-act="slip-trash" data-id="' + item.id + '" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">ดูสลิป</button>'
-                : '<span class="text-[11px] text-slate-400">-</span>';
-
-              return (
-                '<tr class="hover:bg-slate-50 transition">' +
-                  '<td class="py-3 px-3 font-mono font-bold text-slate-600 whitespace-nowrap">' + escapeHtml(item.code) + '</td>' +
-                  '<td class="py-3 px-3 text-xs text-slate-400 whitespace-nowrap">' + formatThaiDateTime(item.deletedAt) + '</td>' +
-                  '<td class="py-3 px-3 whitespace-nowrap">' + ageBadge + '</td>' +
-                  '<td class="py-3 px-3 text-slate-700">' + escapeHtml(item.packageTitle) + '</td>' +
-                  '<td class="py-3 px-3 text-center font-semibold text-slate-800 whitespace-nowrap">' + formatCurrency(item.amount) + ' บาท</td>' +
-                  '<td class="py-3 px-3 text-xs text-slate-500">' + escapeHtml(item.account) + '</td>' +
-                  '<td class="py-3 px-3 text-center whitespace-nowrap">' + slipBtn + '</td>' +
-                  '<td class="py-3 px-3 text-right whitespace-nowrap">' +
-                    '<div class="inline-flex items-center justify-end gap-1.5">' +
-                      restoreBtn +
-                      '<button type="button" data-act="perm-delete" data-id="' + item.id + '" class="px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-medium">ลบถาวร</button>' +
-                    '</div>' +
-                  '</td>' +
-                '</tr>'
-              );
-            }).join('');
-          }
-        }
-      }
-
-      function fillAdminSettingsForm() {
-        if (byId('set-b1-name')) byId('set-b1-name').value = state.settings.bank1.name;
-        if (byId('set-b1-accname')) byId('set-b1-accname').value = state.settings.bank1.accountName;
-        if (byId('set-b1-accnum')) byId('set-b1-accnum').value = state.settings.bank1.accountNumber;
-
-        if (byId('set-b2-name')) byId('set-b2-name').value = state.settings.bank2.name;
-        if (byId('set-b2-accname')) byId('set-b2-accname').value = state.settings.bank2.accountName;
-        if (byId('set-b2-accnum')) byId('set-b2-accnum').value = state.settings.bank2.accountNumber;
-
-        refreshAdminQrPreviews();
-      }
-
-      function refreshAdminQrPreviews() {
-        var img1 = byId('admin-qr1-preview');
-        var ph1 = byId('admin-qr1-placeholder');
-        if (img1 && ph1) {
-          if (state.settings.qrImage) {
-            img1.dataset.fallbackApplied = 'false';
-            img1.src = state.settings.qrImage;
-            img1.classList.remove('hidden');
-            ph1.classList.add('hidden');
-          } else {
-            img1.src = '';
-            img1.classList.add('hidden');
-            ph1.classList.remove('hidden');
-          }
-        }
-
-        var img2 = byId('admin-qr2-preview');
-        var ph2 = byId('admin-qr2-placeholder');
-        if (img2 && ph2) {
-          if (state.settings.qrImage2) {
-            img2.src = state.settings.qrImage2;
-            img2.classList.remove('hidden');
-            ph2.classList.add('hidden');
-          } else {
-            img2.src = '';
-            img2.classList.add('hidden');
-            ph2.classList.remove('hidden');
-          }
-        }
-      }
-
-      async function handleAdminQrUpload(file, bankIndex) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('กรุณาเลือกไฟล์รูปภาพ QR Code เท่านั้น', 'error');
-          return;
-        }
-        try {
-          var compressed = await compressImageFile(file, 650, 0.85);
-          if (bankIndex === 1) state.settings.qrImage = compressed;
-          else state.settings.qrImage2 = compressed;
-          refreshAdminQrPreviews();
-          saveLocalData();
-          showToast('อัปโหลดรูป QR Code บัญชีที่ ' + bankIndex + ' เรียบร้อยแล้ว', 'success');
-        } catch (e) {
-          showToast('ไม่สามารถอ่านรูปภาพได้', 'error');
-        }
-      }
-
-      async function saveAdminStoreConfig() {
-        state.settings.bank1.name = (byId('set-b1-name')?.value || '').trim() || 'TrueMoney Wallet / พร้อมเพย์';
-        state.settings.bank1.accountName = (byId('set-b1-accname')?.value || '').trim() || 'ธีรวัฒน์ กงเพชร';
-        state.settings.bank1.accountNumber = (byId('set-b1-accnum')?.value || '').trim() || '140-*********-912';
-
-        state.settings.bank2.name = (byId('set-b2-name')?.value || '').trim() || 'ธนาคารเกียรตินาคินภัทร (KKP)';
-        state.settings.bank2.accountName = (byId('set-b2-accname')?.value || '').trim() || 'ธีรวัฒน์ กงเพชร';
-        state.settings.bank2.accountNumber = (byId('set-b2-accnum')?.value || '').trim() || '2065056192';
-
-        saveLocalData();
-        var res = await postCloudAction({
-          action: 'saveStoreConfig',
-          storeConfig: {
-            qrImage: state.settings.qrImage,
-            qrImage2: state.settings.qrImage2,
-            bank1: state.settings.bank1,
-            bank2: state.settings.bank2
-          }
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'logVisitor', log: logEntry })
         });
-
-        if (res && (res.ok || res.success)) {
-          showToast('บันทึกการตั้งค่าบัญชีและ QR Code ขึ้นคลาวด์เรียบร้อยแล้ว', 'success');
-        } else {
-          showToast('บันทึกการตั้งค่าในเครื่องเรียบร้อยแล้ว', 'info');
-        }
-      }
-
-      function exportOrdersCsvFile() {
-        if (state.orders.length === 0) {
-          showToast('ยังไม่มีรายการออเดอร์สำหรับส่งออก', 'info');
-          return;
-        }
-        var headers = ['รหัสออเดอร์', 'วัน-เวลา', 'แพ็กเกจ', 'ยอดโอน (บาท)', 'ช่องทางโอน', 'สถานะ'];
-        var rows = state.orders.map(function (o) {
-          return [o.code, formatThaiDateTime(o.createdAt), o.packageTitle, o.amount, o.account, o.status];
-        });
-        var csv = '\uFEFF' + [headers].concat(rows).map(function (r) {
-          return r.map(function (cell) {
-            return '"' + String(cell || '').replace(/"/g, '""') + '"';
-          }).join(',');
-        }).join('\n');
-
-        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'Freelance_Happy_Shop_Orders_' + new Date().toISOString().slice(0, 10) + '.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว', 'success');
-      }
-
-      function exportStandaloneHtmlFile() {
-        var cloned = document.documentElement.cloneNode(true);
-        var embedScript = cloned.querySelector('#embedded-config-script');
-        if (embedScript) {
-          embedScript.textContent = '\n    window.EMBEDDED_STORE_CONFIG = ' + JSON.stringify(state.settings, null, 2) + ';\n  ';
-        }
-        var adminView = cloned.querySelector('#admin-view');
-        var clientView = cloned.querySelector('#client-view');
-        var exitBtn = cloned.querySelector('#btn-exit-admin');
-        if (adminView) adminView.classList.add('hidden');
-        if (clientView) clientView.classList.remove('hidden');
-        if (exitBtn) exitBtn.classList.add('hidden');
-
-        var htmlStr = '<!DOCTYPE html>\n' + cloned.outerHTML;
-        var blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('ส่งออกไฟล์ index.html สำรองเรียบร้อยแล้ว', 'success');
-      }
-
-      // ==================== MODALS & NAVIGATION ====================
-      function enterAdminMode() {
-        var clientView = byId('client-view');
-        var adminView = byId('admin-view');
-        var exitBtn = byId('btn-exit-admin');
-        var devicePill = byId('admin-device-pill');
-
-        if (clientView) clientView.classList.add('hidden');
-        if (adminView) adminView.classList.remove('hidden');
-        if (exitBtn) {
-          exitBtn.classList.remove('hidden');
-          exitBtn.classList.add('inline-flex');
-        }
-        if (devicePill) {
-          var meta = getVisitorDeviceMeta();
-          devicePill.textContent = meta.device + ' • ' + meta.browser;
-        }
-
-        fillAdminSettingsForm();
-        renderAdminDashboard();
-        syncWithCloud(false);
-      }
-
-      function exitAdminMode() {
-        var clientView = byId('client-view');
-        var adminView = byId('admin-view');
-        var exitBtn = byId('btn-exit-admin');
-
-        if (adminView) adminView.classList.add('hidden');
-        if (clientView) clientView.classList.remove('hidden');
-        if (exitBtn) {
-          exitBtn.classList.add('hidden');
-          exitBtn.classList.remove('inline-flex');
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast('ออกจากหลังบ้านเรียบร้อยแล้ว', 'info');
-      }
-
-      function openAdminLoginModal() {
-        var input = byId('admin-passcode-field');
-        if (input) input.value = '';
-        var modal = byId('admin-login-modal');
-        if (modal) modal.classList.remove('hidden');
-        setTimeout(function () { if (input) input.focus(); }, 100);
-      }
-
-      function closeAdminLoginModal() {
-        var modal = byId('admin-login-modal');
-        if (modal) modal.classList.add('hidden');
-      }
-
-      function openLogsLoginModal() {
-        var input = byId('visitor-logs-passcode-field');
-        if (input) input.value = '';
-        var modal = byId('visitor-logs-login-modal');
-        if (modal) modal.classList.remove('hidden');
-        setTimeout(function () { if (input) input.focus(); }, 100);
-      }
-
-      function closeLogsLoginModal() {
-        var modal = byId('visitor-logs-login-modal');
-        if (modal) modal.classList.add('hidden');
-      }
-
-      function renderVisitorLogsTable() {
-        var badge = byId('visitor-logs-count-badge');
-        if (badge) badge.textContent = state.accessLogs.length + ' รายการ';
-
-        var tbody = byId('visitor-logs-tbody');
-        if (!tbody) return;
-
-        if (state.accessLogs.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">ยังไม่มีประวัติการเข้าชม</td></tr>';
-          return;
-        }
-
-        tbody.innerHTML = state.accessLogs.map(function (log) {
-          var act = String(log.activity || (log.type === 'admin_login' ? 'เข้าสู่ระบบหลังบ้านแอดมิน' : 'เข้าชมหน้าร้านลูกค้า'));
-          var pillClass = act.indexOf('หลังบ้าน') !== -1
-            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-            : 'bg-blue-50 text-blue-700 border-blue-200';
-
-          return (
-            '<tr class="hover:bg-blue-50/30 transition">' +
-              '<td class="py-3 px-3 font-mono text-slate-600 whitespace-nowrap">' + formatThaiDateTime(log.timestamp, true) + '</td>' +
-              '<td class="py-3 px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ' + pillClass + '">' + escapeHtml(act) + '</span></td>' +
-              '<td class="py-3 px-3 whitespace-nowrap"><div class="font-mono font-bold text-slate-800">' + escapeHtml(log.ip || '-') + '</div><div class="text-[11px] text-slate-400">' + escapeHtml(log.location || '-') + '</div></td>' +
-              '<td class="py-3 px-3 font-semibold text-slate-800 whitespace-nowrap">' + escapeHtml(log.device || log.deviceOs || '-') + '</td>' +
-              '<td class="py-3 px-3 text-slate-600 whitespace-nowrap">' + escapeHtml(log.browser || '-') + ' (' + escapeHtml(log.screen || log.screenRes || '-') + ')</td>' +
-              '<td class="py-3 px-3 text-slate-500 whitespace-nowrap">' + escapeHtml(log.timezone || '-') + ' • ' + escapeHtml(log.referrer || 'Direct') + '</td>' +
-            '</tr>'
-          );
-        }).join('');
-      }
-
-      function openLightbox(title, src) {
-        if (!src) return;
-        if (byId('lightbox-title')) byId('lightbox-title').textContent = title;
-        if (byId('lightbox-img')) byId('lightbox-img').src = src;
-        if (byId('image-lightbox-modal')) byId('image-lightbox-modal').classList.remove('hidden');
-      }
-
-      function closeLightbox() {
-        if (byId('image-lightbox-modal')) byId('image-lightbox-modal').classList.add('hidden');
-      }
-
-      function openConfirmDialog(title, msg, onConfirm) {
-        if (byId('confirm-dialog-title')) byId('confirm-dialog-title').textContent = title;
-        if (byId('confirm-dialog-msg')) byId('confirm-dialog-msg').textContent = msg;
-        pendingConfirmCallback = onConfirm;
-        if (byId('custom-confirm-modal')) byId('custom-confirm-modal').classList.remove('hidden');
-      }
-
-      function closeConfirmDialog() {
-        if (byId('custom-confirm-modal')) byId('custom-confirm-modal').classList.add('hidden');
-        pendingConfirmCallback = null;
-      }
-
-      function openPermDeleteModal(title, desc, onVerified) {
-        if (byId('perm-auth-title')) byId('perm-auth-title').textContent = title;
-        if (byId('perm-auth-desc')) byId('perm-auth-desc').textContent = desc;
-        var inp = byId('perm-delete-passcode-input');
-        if (inp) inp.value = '';
-        pendingPermDeleteCallback = onVerified;
-        if (byId('permanent-delete-auth-modal')) byId('permanent-delete-auth-modal').classList.remove('hidden');
-        setTimeout(function () { if (inp) inp.focus(); }, 100);
-      }
-
-      function closePermDeleteModal() {
-        if (byId('permanent-delete-auth-modal')) byId('permanent-delete-auth-modal').classList.add('hidden');
-        pendingPermDeleteCallback = null;
-      }
-
-      // ==================== EVENT WIRING ====================
-      function initEventListeners() {
-        // Hidden Trigger 1: Brand Logo (Double-Click or 5 Taps)
-        var brandBox = byId('header-brand-box');
-        var brandTaps = 0;
-        var brandTimer = null;
-        if (brandBox) {
-          brandBox.addEventListener('dblclick', openAdminLoginModal);
-          brandBox.addEventListener('click', function () {
-            brandTaps++;
-            clearTimeout(brandTimer);
-            if (brandTaps >= 5) {
-              brandTaps = 0;
-              openAdminLoginModal();
-            } else {
-              brandTimer = setTimeout(function () { brandTaps = 0; }, 1200);
-            }
-          });
-        }
-
-        // Hidden Trigger 2: Footer Copyright (Double-Click or 5 Taps)
-        var footerBox = byId('footer-copy-year');
-        var footerTaps = 0;
-        var footerTimer = null;
-        if (footerBox) {
-          footerBox.addEventListener('dblclick', openLogsLoginModal);
-          footerBox.addEventListener('click', function () {
-            footerTaps++;
-            clearTimeout(footerTimer);
-            if (footerTaps >= 5) {
-              footerTaps = 0;
-              openLogsLoginModal();
-            } else {
-              footerTimer = setTimeout(function () { footerTaps = 0; }, 1200);
-            }
-          });
-        }
-
-        // Contact Copy Buttons
-        bindSafe('btn-copy-line', 'click', function () { copyToClipboard('@618jbdwh', 'คัดลอก LINE: @618jbdwh เรียบร้อยแล้ว'); });
-        bindSafe('btn-copy-telegram', 'click', function () { copyToClipboard('@citypty', 'คัดลอก Telegram: @citypty เรียบร้อยแล้ว'); });
-        bindSafe('footer-copy-line', 'click', function () { copyToClipboard('@618jbdwh', 'คัดลอก LINE: @618jbdwh เรียบร้อยแล้ว'); });
-        bindSafe('footer-copy-telegram', 'click', function () { copyToClipboard('@citypty', 'คัดลอก Telegram: @citypty เรียบร้อยแล้ว'); });
-
-        // Payment Modal Controls
-        bindSafe('close-payment-modal-btn', 'click', closePaymentModal);
-        bindSafe('cancel-payment-modal-btn', 'click', closePaymentModal);
-        bindSafe('payment-modal', 'click', function (e) {
-          if (e.target === byId('payment-modal')) closePaymentModal();
-        });
-        bindSafe('pay-tab-1', 'click', function () { switchPaymentAccountTab(1); });
-        bindSafe('pay-tab-2', 'click', function () { switchPaymentAccountTab(2); });
-
-        bindSafe('btn-copy-acc1', 'click', function () {
-          copyToClipboard(state.settings.bank1.accountNumber, 'คัดลอกเลขบัญชี ' + state.settings.bank1.accountNumber + ' เรียบร้อยแล้ว');
-        });
-        bindSafe('btn-copy-acc2', 'click', function () {
-          copyToClipboard(state.settings.bank2.accountNumber, 'คัดลอกเลขบัญชี ' + state.settings.bank2.accountNumber + ' เรียบร้อยแล้ว');
-        });
-
-        bindSafe('btn-zoom-pay-qr1', 'click', function () {
-          var img = byId('pay-qr-image');
-          if (img) openLightbox('QR Code — ' + state.settings.bank1.accountName, img.src);
-        });
-        bindSafe('pay-qr-image', 'click', function () {
-          var img = byId('pay-qr-image');
-          if (img) openLightbox('QR Code — ' + state.settings.bank1.accountName, img.src);
-        });
-        bindSafe('btn-zoom-pay-qr2', 'click', function () {
-          var img = byId('pay-qr2-image');
-          if (img) openLightbox('QR Code — ' + state.settings.bank2.accountName, img.src);
-        });
-        bindSafe('pay-qr2-image', 'click', function () {
-          var img = byId('pay-qr2-image');
-          if (img) openLightbox('QR Code — ' + state.settings.bank2.accountName, img.src);
-        });
-
-        // Slip Upload Zone (Click, Drag & Drop, Ctrl+V)
-        var slipZone = byId('slip-upload-zone');
-        var slipPicker = byId('slip-file-picker');
-        if (slipZone && slipPicker) {
-          slipZone.addEventListener('click', function () { slipPicker.click(); });
-          slipZone.addEventListener('dragover', function (e) {
-            e.preventDefault();
-            slipZone.classList.add('border-blue-500', 'bg-blue-50');
-          });
-          slipZone.addEventListener('dragleave', function () {
-            slipZone.classList.remove('border-blue-500', 'bg-blue-50');
-          });
-          slipZone.addEventListener('drop', function (e) {
-            e.preventDefault();
-            slipZone.classList.remove('border-blue-500', 'bg-blue-50');
-            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-              handleSlipSelected(e.dataTransfer.files[0]);
-            }
-          });
-          slipPicker.addEventListener('change', function (e) {
-            if (e.target.files && e.target.files[0]) {
-              handleSlipSelected(e.target.files[0]);
-            }
-          });
-        }
-
-        document.addEventListener('paste', function (e) {
-          var items = e.clipboardData && e.clipboardData.items;
-          if (!items) return;
-          for (var i = 0; i < items.length; i++) {
-            if (items[i].type.startsWith('image/')) {
-              var file = items[i].getAsFile();
-              var payModal = byId('payment-modal');
-              var adminView = byId('admin-view');
-              if (payModal && !payModal.classList.contains('hidden')) {
-                handleSlipSelected(file);
-              } else if (adminView && !adminView.classList.contains('hidden')) {
-                handleAdminQrUpload(file, 1);
-              }
-              break;
-            }
-          }
-        });
-
-        bindSafe('order-submit-form', 'submit', handleOrderSubmit);
-        bindSafe('copy-receipt-summary-btn', 'click', function () {
-          copyToClipboard(state.latestReceiptCopyText, 'คัดลอกข้อมูลส่งกลับแชทเรียบร้อยแล้ว');
-        });
-        bindSafe('close-receipt-modal-btn', 'click', closeReceiptModal);
-
-        // Admin Login & Logout
-        bindSafe('close-admin-login-btn', 'click', closeAdminLoginModal);
-        bindSafe('admin-login-form', 'submit', async function (e) {
-          e.preventDefault();
-          var input = byId('admin-passcode-field');
-          var btn = byId('admin-login-submit-btn');
-          var val = input ? input.value.trim() : '';
-          if (!val) return;
-
-          if (btn) { btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ...'; }
-          var ok = await verifyPasscode('admin', val);
-          if (btn) { btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ'; }
-
-          if (ok) {
-            closeAdminLoginModal();
-            enterAdminMode();
-            recordVisitorEvent('เข้าสู่ระบบหลังบ้านแอดมิน');
-            showToast('เข้าสู่ระบบหลังบ้านสำเร็จ', 'success');
-          } else {
-            showToast('รหัสผ่านไม่ถูกต้อง', 'error');
-            if (input) { input.value = ''; input.focus(); }
-          }
-        });
-
-        bindSafe('btn-exit-admin', 'click', exitAdminMode);
-        bindSafe('admin-refresh-btn', 'click', function () { syncWithCloud(true); });
-        bindSafe('admin-filter-select', 'change', renderAdminDashboard);
-        bindSafe('export-csv-btn', 'click', exportOrdersCsvFile);
-        bindSafe('export-permanent-html-btn', 'click', exportStandaloneHtmlFile);
-        bindSafe('save-settings-btn', 'click', saveAdminStoreConfig);
-
-        // Admin Orders & Trash Table Delegated Actions
-        bindSafe('admin-orders-tbody', 'click', async function (e) {
-          var btn = e.target.closest('button[data-act]');
-          if (!btn) return;
-          var act = btn.dataset.act;
-          var id = btn.dataset.id;
-
-          if (act === 'slip') {
-            var ord = state.orders.find(function (o) { return o.id === id; });
-            if (ord && ord.slipData) openLightbox('หลักฐานสลิป ' + ord.code + ' (' + formatCurrency(ord.amount) + ' บาท)', ord.slipData);
-          } else if (act === 'approve' || act === 'reject' || act === 'pending') {
-            var statusMap = { approve: 'approved', reject: 'rejected', pending: 'pending' };
-            var newStatus = statusMap[act];
-            state.orders = state.orders.map(function (o) {
-              return o.id === id ? Object.assign({}, o, { status: newStatus }) : o;
-            });
-            saveLocalData();
-            renderAdminDashboard();
-            showToast('อัปเดตสถานะเรียบร้อยแล้ว', 'success');
-            await postCloudAction({ action: 'updateOrderStatus', orderId: id, status: newStatus });
-          } else if (act === 'trash') {
-            var target = state.orders.find(function (o) { return o.id === id; });
-            if (!target) return;
-            state.orders = state.orders.filter(function (o) { return o.id !== id; });
-            state.deletedOrders.unshift(Object.assign({}, target, { deletedAt: new Date().toISOString() }));
-            saveLocalData();
-            renderAdminDashboard();
-            showToast('ย้ายรายการไปที่ถังขยะแล้ว', 'info');
-            await postCloudAction({ action: 'softDeleteOrder', orderId: id });
-          }
-        });
-
-        bindSafe('admin-trash-tbody', 'click', async function (e) {
-          var btn = e.target.closest('button[data-act]');
-          if (!btn) return;
-          var act = btn.dataset.act;
-          var id = btn.dataset.id;
-
-          if (act === 'slip-trash') {
-            var item = state.deletedOrders.find(function (o) { return o.id === id; });
-            if (item && item.slipData) openLightbox('หลักฐานสลิป ' + item.code, item.slipData);
-          } else if (act === 'restore') {
-            var target = state.deletedOrders.find(function (o) { return o.id === id; });
-            if (!target) return;
-            if (getTrashAgeInfo(target).isOver24h) {
-              showToast('รายการนี้เกิน 24 ชั่วโมงแล้ว ไม่สามารถกู้คืนได้', 'error');
-              return;
-            }
-            var restored = Object.assign({}, target);
-            delete restored.deletedAt;
-            state.deletedOrders = state.deletedOrders.filter(function (o) { return o.id !== id; });
-            state.orders.unshift(restored);
-            saveLocalData();
-            renderAdminDashboard();
-            showToast('กู้คืนรายการเรียบร้อยแล้ว', 'success');
-            await postCloudAction({ action: 'restoreOrder', orderId: id });
-          } else if (act === 'perm-delete') {
-            openPermDeleteModal(
-              'ยืนยันรหัสผ่านเพื่อลบถาวร',
-              'รายการนี้จะถูกลบออกจากฐานข้อมูลถาวรและไม่สามารถกู้คืนได้ กรุณากรอกรหัสยืนยัน 4 หลัก',
-              async function () {
-                state.deletedOrders = state.deletedOrders.filter(function (o) { return o.id !== id; });
-                if (!state.permanentDeletedIds.includes(id)) state.permanentDeletedIds.push(id);
-                saveLocalData();
-                renderAdminDashboard();
-                showToast('ลบรายการถาวรเรียบร้อยแล้ว', 'success');
-                await postCloudAction({ action: 'permanentDeleteOrder', orderId: id });
-              }
-            );
-          }
-        });
-
-        bindSafe('clear-all-trash-btn', 'click', function () {
-          if (state.deletedOrders.length === 0) {
-            showToast('ไม่มีรายการในถังขยะ', 'info');
-            return;
-          }
-          openPermDeleteModal(
-            'ยืนยันรหัสผ่านเพื่อล้างถังขยะถาวร',
-            'รายการทั้งหมด (' + state.deletedOrders.length + ' รายการ) จะถูกลบถาวรและไม่สามารถกู้คืนได้ กรุณากรอกรหัสยืนยัน 4 หลัก',
-            async function () {
-              state.deletedOrders.forEach(function (d) {
-                if (d.id && !state.permanentDeletedIds.includes(d.id)) state.permanentDeletedIds.push(d.id);
-              });
-              state.deletedOrders = [];
-              saveLocalData();
-              renderAdminDashboard();
-              showToast('ล้างประวัติถาวรทั้งหมดเรียบร้อยแล้ว', 'success');
-              await postCloudAction({ action: 'clearAllTrash' });
-            }
-          );
-        });
-
-        // Permanent Delete Modal Submit
-        bindSafe('close-perm-auth-btn', 'click', closePermDeleteModal);
-        bindSafe('cancel-perm-auth-btn', 'click', closePermDeleteModal);
-        bindSafe('perm-delete-auth-form', 'submit', async function (e) {
-          e.preventDefault();
-          var inp = byId('perm-delete-passcode-input');
-          var btn = byId('perm-delete-submit-btn');
-          var val = inp ? inp.value.trim() : '';
-          if (!val) return;
-
-          if (btn) { btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ...'; }
-          var ok = await verifyPasscode('trash', val);
-          if (btn) { btn.disabled = false; btn.textContent = 'ยืนยันลบถาวร'; }
-
-          if (ok) {
-            var cb = pendingPermDeleteCallback;
-            closePermDeleteModal();
-            if (typeof cb === 'function') cb();
-          } else {
-            showToast('รหัสยืนยันไม่ถูกต้อง', 'error');
-            if (inp) { inp.value = ''; inp.focus(); }
-          }
-        });
-
-        // Admin QR Uploads
-        bindSafe('admin-qr1-input', 'change', function (e) {
-          if (e.target.files && e.target.files[0]) handleAdminQrUpload(e.target.files[0], 1);
-        });
-        bindSafe('admin-qr1-reset-btn', 'click', function () {
-          state.settings.qrImage = '';
-          refreshAdminQrPreviews();
-          saveLocalData();
-          showToast('ลบรูป QR บัญชีที่ 1 แล้ว', 'info');
-        });
-
-        bindSafe('admin-qr2-input', 'change', function (e) {
-          if (e.target.files && e.target.files[0]) handleAdminQrUpload(e.target.files[0], 2);
-        });
-        bindSafe('admin-qr2-reset-btn', 'click', function () {
-          state.settings.qrImage2 = '';
-          refreshAdminQrPreviews();
-          saveLocalData();
-          showToast('ลบรูป QR บัญชีที่ 2 แล้ว', 'info');
-        });
-
-        // Visitor Logs Controls
-        bindSafe('admin-open-logs-btn', 'click', openLogsLoginModal);
-        bindSafe('close-logs-login-btn', 'click', closeLogsLoginModal);
-        bindSafe('visitor-logs-login-form', 'submit', async function (e) {
-          e.preventDefault();
-          var inp = byId('visitor-logs-passcode-field');
-          var btn = byId('visitor-logs-submit-btn');
-          var val = inp ? inp.value.trim() : '';
-          if (!val) return;
-
-          if (btn) { btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ...'; }
-          var ok = await verifyPasscode('logs', val);
-          if (btn) { btn.disabled = false; btn.textContent = 'เปิดดูประวัติการเข้าชม'; }
-
-          if (ok) {
-            closeLogsLoginModal();
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.visitorLogs)) {
+            visitorLogs = data.visitorLogs;
             renderVisitorLogsTable();
-            if (byId('visitor-logs-viewer-modal')) byId('visitor-logs-viewer-modal').classList.remove('hidden');
-            syncWithCloud(false);
-          } else {
-            showToast('รหัสผ่านไม่ถูกต้อง', 'error');
-            if (inp) { inp.value = ''; inp.focus(); }
           }
-        });
+        }
+      } catch (_) {}
+    }
 
-        bindSafe('close-logs-viewer-btn', 'click', function () {
-          if (byId('visitor-logs-viewer-modal')) byId('visitor-logs-viewer-modal').classList.add('hidden');
-        });
-        bindSafe('visitor-logs-refresh-btn', 'click', function () { syncWithCloud(true); });
-        bindSafe('visitor-logs-copy-btn', 'click', function () {
-          if (state.accessLogs.length === 0) {
-            showToast('ไม่มีประวัติให้คัดลอก', 'info');
-            return;
-          }
-          var text = state.accessLogs.map(function (l, i) {
-            return (i + 1) + '. [' + formatThaiDateTime(l.timestamp, true) + '] ' + (l.activity || l.type) + ' | IP: ' + l.ip + ' (' + l.location + ') | ' + (l.device || l.deviceOs) + ' • ' + l.browser;
-          }).join('\n');
-          copyToClipboard(text, 'คัดลอกประวัติทั้งหมดเรียบร้อยแล้ว');
-        });
-        bindSafe('visitor-logs-clear-btn', 'click', function () {
-          openConfirmDialog(
-            'ยืนยันการล้างประวัติการเข้าชม',
-            'ต้องการล้างประวัติการเข้าชมและเข้าสู่ระบบทั้งหมดใช่หรือไม่?',
-            async function () {
-              state.accessLogs = [];
-              saveLocalData();
-              renderVisitorLogsTable();
-              if (byId('visitor-logs-viewer-modal')) byId('visitor-logs-viewer-modal').classList.add('hidden');
-              showToast('ล้างประวัติการเข้าชมเรียบร้อยแล้ว', 'success');
-              await postCloudAction({ action: 'clearVisitorLogs' });
+    function renderPackages() {
+      const grid = document.getElementById('packages-grid');
+      if (!grid) return;
+      grid.innerHTML = PACKAGES.map(pkg => {
+        const isSelected = pkg.id === selectedPackageId;
+        return `
+          <div onclick="openPaymentForPackage(${pkg.id})" class="package-card cursor-pointer rounded-3xl p-5 border ${isSelected ? 'bg-blue-50/75 border-blue-500 ring-2 ring-blue-500/20 shadow-sm' : 'bg-white border-slate-200/80 hover:border-blue-400 shadow-2xs'}">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                ${pkg.badge}
+              </span>
+              <span class="text-xs font-semibold text-blue-600">กดเพื่อโอนเงิน →</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mb-1.5">${pkg.title}</h4>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4 min-h-[38px]">${pkg.desc}</p>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+              <span class="text-base sm:text-lg font-bold text-blue-600">${pkg.priceLabel}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPaymentForPackage(id) {
+      selectedPackageId = Number(id);
+      renderPackages();
+
+      const pkg = PACKAGES.find(p => p.id === selectedPackageId) || PACKAGES[0];
+      document.getElementById('modal-package-badge').textContent = pkg.badge;
+      document.getElementById('modal-package-title').textContent = pkg.title;
+
+      const amountInput = document.getElementById('input-amount');
+      const hint = document.getElementById('amount-hint');
+      if (pkg.isCustom) {
+        amountInput.value = 5000;
+        amountInput.min = 5000;
+        amountInput.readOnly = false;
+        hint.textContent = 'โปรเจกต์พิเศษ เริ่มต้น 5,000 บาท สามารถระบุยอดตามตกลงได้';
+      } else {
+        amountInput.value = pkg.price;
+        amountInput.min = 1;
+        amountInput.readOnly = true;
+        hint.textContent = `ยอดชำระตามแพ็กเกจ: ${pkg.priceLabel}`;
+      }
+
+      const modal = document.getElementById('payment-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('payment-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectBankTab(tabNum) {
+      activeBankTab = tabNum;
+      const t1 = document.getElementById('tab-bank-1');
+      const t2 = document.getElementById('tab-bank-2');
+      if (tabNum === 1) {
+        t1.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-2xs transition-all';
+        t2.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+      } else {
+        t2.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-2xs transition-all';
+        t1.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+      }
+      applyStoreConfigToUI();
+    }
+
+    function applyStoreConfigToUI() {
+      const bank = activeBankTab === 1 ? storeConfig.bank1 : storeConfig.bank2;
+      document.getElementById('display-bank-name').textContent = bank.bankName || '-';
+      document.getElementById('display-account-name').textContent = `ชื่อบัญชี: ${bank.accountName || '-'}`;
+      document.getElementById('display-account-number').textContent = bank.accountNumber || '-';
+
+      const qrImg = document.getElementById('display-qr-image');
+      const qrPlaceholder = document.getElementById('display-qr-placeholder');
+      const btnZoom = document.getElementById('btn-zoom-qr');
+
+      if (bank.qrImage) {
+        qrImg.src = bank.qrImage;
+        qrImg.classList.remove('hidden');
+        qrPlaceholder.classList.add('hidden');
+        btnZoom.classList.remove('hidden');
+      } else {
+        qrImg.src = '';
+        qrImg.classList.add('hidden');
+        qrPlaceholder.classList.remove('hidden');
+        btnZoom.classList.add('hidden');
+      }
+
+      document.getElementById('admin-bank1-name').value = storeConfig.bank1.bankName || '';
+      document.getElementById('admin-bank1-accname').value = storeConfig.bank1.accountName || '';
+      document.getElementById('admin-bank1-accnum').value = storeConfig.bank1.accountNumber || '';
+      if (storeConfig.bank1.qrImage) {
+        document.getElementById('admin-qr1-preview').src = storeConfig.bank1.qrImage;
+        document.getElementById('admin-qr1-preview-wrap').classList.remove('hidden');
+      } else {
+        document.getElementById('admin-qr1-preview-wrap').classList.add('hidden');
+      }
+
+      document.getElementById('admin-bank2-name').value = storeConfig.bank2.bankName || '';
+      document.getElementById('admin-bank2-accname').value = storeConfig.bank2.accountName || '';
+      document.getElementById('admin-bank2-accnum').value = storeConfig.bank2.accountNumber || '';
+      if (storeConfig.bank2.qrImage) {
+        document.getElementById('admin-qr2-preview').src = storeConfig.bank2.qrImage;
+        document.getElementById('admin-qr2-preview-wrap').classList.remove('hidden');
+      } else {
+        document.getElementById('admin-qr2-preview-wrap').classList.add('hidden');
+      }
+    }
+
+    function copyAccountNumber() {
+      const acc = document.getElementById('display-account-number').textContent;
+      navigator.clipboard.writeText(acc).then(() => alert(`คัดลอกเลขบัญชี ${acc} เรียบร้อยแล้ว`));
+    }
+
+    function openQrZoomModal() {
+      const bank = activeBankTab === 1 ? storeConfig.bank1 : storeConfig.bank2;
+      if (bank.qrImage) openImageZoom(bank.qrImage);
+    }
+
+    function openImageZoom(src) {
+      if (!src) return;
+      document.getElementById('zoom-modal-img').src = src;
+      const modal = document.getElementById('image-zoom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImageZoomModal() {
+      const modal = document.getElementById('image-zoom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function compressImageToBase64(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
             }
-          );
-        });
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
-        // Lightbox & Confirm Dialog
-        bindSafe('image-lightbox-modal', 'click', function (e) {
-          if (e.target === byId('image-lightbox-modal')) closeLightbox();
+    async function handleSlipFilePreview(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      await setSlipFromBlob(file);
+    }
+
+    async function setSlipFromBlob(file) {
+      try {
+        currentSlipBase64 = await compressImageToBase64(file, 900, 0.78);
+        document.getElementById('slip-preview-img').src = currentSlipBase64;
+        document.getElementById('slip-upload-prompt').classList.add('hidden');
+        document.getElementById('slip-preview-box').classList.remove('hidden');
+        document.getElementById('slip-preview-box').classList.add('flex');
+      } catch (_) {
+        alert('ไม่สามารถอ่านไฟล์รูปภาพได้ กรุณาลองใหม่อีกครั้ง');
+      }
+    }
+
+    function setupPasteSlipSupport() {
+      window.addEventListener('paste', async (e) => {
+        const paymentModal = document.getElementById('payment-modal');
+        if (!paymentModal || paymentModal.classList.contains('hidden')) return;
+        const items = e.clipboardData?.items || [];
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) await setSlipFromBlob(file);
+            break;
+          }
+        }
+      });
+    }
+
+    async function handleOrderSubmit(event) {
+      event.preventDefault();
+      if (!currentSlipBase64) {
+        alert('กรุณาแนบรูปภาพสลิปโอนเงินก่อนยืนยัน');
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit-order');
+      btn.disabled = true;
+      btn.textContent = 'กำลังส่งข้อมูล...';
+
+      const pkg = PACKAGES.find(p => p.id === selectedPackageId) || PACKAGES[0];
+      const bank = activeBankTab === 1 ? storeConfig.bank1 : storeConfig.bank2;
+      const randomCode = 'FLH-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const nowIso = new Date().toISOString();
+
+      const newOrder = {
+        id: `ord_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        code: randomCode,
+        packageId: pkg.id,
+        packageTitle: pkg.title,
+        amount: Number(document.getElementById('input-amount').value),
+        customerName: 'ลูกค้าแจ้งโอนผ่านหน้าเว็บ',
+        transferTime: new Date().toLocaleString('th-TH'),
+        note: '',
+        account: `บัญชีที่ ${activeBankTab} (${bank.bankName})`,
+        bankTab: activeBankTab,
+        slipData: currentSlipBase64,
+        status: 'pending',
+        createdAt: nowIso
+      };
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'createOrder', order: newOrder })
         });
-        bindSafe('close-lightbox-btn', 'click', closeLightbox);
-        bindSafe('confirm-dialog-cancel', 'click', closeConfirmDialog);
-        bindSafe('confirm-dialog-ok', 'click', function () {
-          var cb = pendingConfirmCallback;
-          closeConfirmDialog();
-          if (typeof cb === 'function') cb();
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.orders)) orders = data.orders;
+        } else {
+          throw new Error('Offline');
+        }
+      } catch (_) {
+        orders = [newOrder, ...orders];
+        localStorage.setItem('flh_local_orders', JSON.stringify(orders));
+      }
+
+      closePaymentModal();
+
+      lastReceiptText = `รหัสอ้างอิง: ${newOrder.code}\nแพ็กเกจ: ${newOrder.packageTitle}\nยอดโอน: ${newOrder.amount.toLocaleString()} บาท\nเข้าบัญชี: ${newOrder.account}`;
+      document.getElementById('receipt-summary-box').innerHTML = lastReceiptText.replace(/\n/g, '<br>');
+
+      const receiptModal = document.getElementById('receipt-modal');
+      receiptModal.classList.remove('hidden');
+      receiptModal.classList.add('flex');
+
+      document.getElementById('order-form').reset();
+      currentSlipBase64 = '';
+      selectedPackageId = null;
+      renderPackages();
+      document.getElementById('slip-upload-prompt').classList.remove('hidden');
+      document.getElementById('slip-preview-box').classList.add('hidden');
+
+      btn.disabled = false;
+      btn.textContent = 'ยืนยันการแจ้งโอนเงินและส่งสลิป';
+    }
+
+    function copyReceiptSummary() {
+      navigator.clipboard.writeText(lastReceiptText).then(() => alert('คัดลอกสรุปรายการเรียบร้อยแล้ว สามารถวางส่งให้แอดมินทางแชทได้ทันที'));
+    }
+
+    function closeReceiptSummaryModal() {
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setupSecretTriggers() {
+      const brandBox = document.getElementById('header-brand-box');
+      const footerYear = document.getElementById('footer-copy-year');
+
+      let brandTapCount = 0;
+      let brandTapTimer = null;
+
+      if (brandBox) {
+        brandBox.addEventListener('dblclick', () => openAdminLoginModal());
+        brandBox.addEventListener('click', () => {
+          brandTapCount++;
+          clearTimeout(brandTapTimer);
+          if (brandTapCount >= 5) {
+            brandTapCount = 0;
+            openAdminLoginModal();
+          } else {
+            brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1200);
+          }
         });
       }
 
-      // ==================== BOOTSTRAP ====================
-      document.addEventListener('DOMContentLoaded', function () {
-        // Always start cleanly in Customer Storefront View
-        try {
-          sessionStorage.removeItem('flh_admin_auth');
-          localStorage.removeItem('flh_admin_auth');
-        } catch (e) {}
+      let footerTapCount = 0;
+      let footerTapTimer = null;
 
-        loadLocalData();
-        renderPackagesGrid();
-        initEventListeners();
-        syncWithCloud(false);
-        recordVisitorEvent('เข้าชมหน้าร้านลูกค้า');
+      if (footerYear) {
+        footerYear.addEventListener('dblclick', () => openVisitorLogsLoginModal());
+        footerYear.addEventListener('click', () => {
+          footerTapCount++;
+          clearTimeout(footerTapTimer);
+          if (footerTapCount >= 5) {
+            footerTapCount = 0;
+            openVisitorLogsLoginModal();
+          } else {
+            footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1200);
+          }
+        });
+      }
+    }
+
+    async function verifyRolePassword(role, password) {
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'verifyPassword', role, password })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          return Boolean(data.valid);
+        }
+      } catch (_) {}
+
+      if (role === 'admin') return password === '0834116117';
+      if (role === 'trash') return password === '1111';
+      if (role === 'logs') return password === '0000';
+      return false;
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-login-error').classList.add('hidden');
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleAdminLoginSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('admin-password-input');
+      const err = document.getElementById('admin-login-error');
+      const btn = document.getElementById('btn-admin-login-submit');
+
+      btn.disabled = true;
+      btn.textContent = 'กำลังตรวจสอบ...';
+
+      const valid = await verifyRolePassword('admin', input.value.trim());
+      btn.disabled = false;
+      btn.textContent = 'เข้าสู่ระบบ';
+
+      if (!valid) {
+        err.classList.remove('hidden');
+        return;
+      }
+
+      closeAdminLoginModal();
+      document.getElementById('customer-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      document.getElementById('btn-exit-admin').classList.remove('hidden');
+      document.getElementById('btn-exit-admin').classList.add('inline-flex');
+
+      await recordVisitorLog('admin_login');
+      await syncAllFromCloud(false);
+    }
+
+    function exitAdminMode() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('customer-view').classList.remove('hidden');
+      document.getElementById('btn-exit-admin').classList.add('hidden');
+      document.getElementById('btn-exit-admin').classList.remove('inline-flex');
+    }
+
+    function renderAdminStats() {
+      const approvedOrders = orders.filter(o => o.status === 'approved');
+      const pendingOrders = orders.filter(o => o.status === 'pending');
+      const rejectedOrders = orders.filter(o => o.status === 'rejected');
+
+      const approvedAmount = approvedOrders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+      const pendingAmount = pendingOrders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+      const totalAmount = orders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+
+      document.getElementById('stat-approved-amount').textContent = `${approvedAmount.toLocaleString()} บาท`;
+      document.getElementById('stat-approved-count').textContent = `${approvedOrders.length} รายการ`;
+
+      document.getElementById('stat-pending-amount').textContent = `${pendingAmount.toLocaleString()} บาท`;
+      document.getElementById('stat-pending-count').textContent = `${pendingOrders.length} รายการ`;
+
+      document.getElementById('stat-total-amount').textContent = `${totalAmount.toLocaleString()} บาท`;
+      document.getElementById('stat-total-count').textContent = `${orders.length} รายการ`;
+      document.getElementById('stat-rejected-count').textContent = `ไม่อนุมัติ: ${rejectedOrders.length} รายการ`;
+
+      document.getElementById('stat-trash-badge').textContent = `${deletedOrders.length} รายการ`;
+    }
+
+    function renderAdminOrders() {
+      const tbody = document.getElementById('admin-orders-tbody');
+      const trashTbody = document.getElementById('admin-trash-tbody');
+      const filterVal = document.getElementById('admin-filter-select')?.value || 'all';
+      const keyword = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+
+      if (tbody) {
+        let filtered = orders;
+        if (filterVal !== 'all') filtered = filtered.filter(o => o.status === filterVal);
+        if (keyword) {
+          filtered = filtered.filter(o =>
+            (o.code || '').toLowerCase().includes(keyword) ||
+            (o.packageTitle || '').toLowerCase().includes(keyword) ||
+            (o.customerName || '').toLowerCase().includes(keyword)
+          );
+        }
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-slate-400">ยังไม่มีรายการแจ้งโอนเงินในหมวดหมู่นี้</td></tr>`;
+        } else {
+          tbody.innerHTML = filtered.map(order => {
+            const dt = order.createdAt ? new Date(order.createdAt).toLocaleString('th-TH') : (order.transferTime || '-');
+            const statusBadge = order.status === 'approved'
+              ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">อนุมัติแล้ว</span>'
+              : order.status === 'rejected'
+              ? '<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 font-semibold">ไม่อนุมัติ</span>'
+              : '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-semibold">รอตรวจสอบ</span>';
+
+            return `
+              <tr class="hover:bg-slate-50/80">
+                <td class="p-3.5 font-mono font-bold text-blue-600 whitespace-nowrap">${order.code}</td>
+                <td class="p-3.5 text-slate-500 whitespace-nowrap">${dt}</td>
+                <td class="p-3.5 font-semibold text-slate-800">${order.packageTitle}</td>
+                <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap">${Number(order.amount).toLocaleString()}</td>
+                <td class="p-3.5 text-slate-600">${order.account}</td>
+                <td class="p-3.5">
+                  ${order.slipData
+                    ? `<button onclick="openImageZoom('${order.slipData}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold">ดูรูปสลิป</button>`
+                    : '-'}
+                </td>
+                <td class="p-3.5 whitespace-nowrap">${statusBadge}</td>
+                <td class="p-3.5 text-right whitespace-nowrap space-x-1">
+                  <button onclick="updateOrderStatus('${order.id}', 'approved')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">อนุมัติ</button>
+                  <button onclick="updateOrderStatus('${order.id}', 'rejected')" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold">ปฏิเสธ</button>
+                  <button onclick="softDeleteOrder('${order.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold">ลบ</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      if (trashTbody) {
+        if (deletedOrders.length === 0) {
+          trashTbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-slate-400">ยังไม่มีรายการในถังขยะ</td></tr>`;
+        } else {
+          trashTbody.innerHTML = deletedOrders.map(order => {
+            const delDt = order.deletedAt ? new Date(order.deletedAt).toLocaleString('th-TH') : '-';
+            const diffHours = order.deletedAt ? (Date.now() - new Date(order.deletedAt).getTime()) / (1000 * 60 * 60) : 0;
+            const canRestore = diffHours <= 24;
+
+            return `
+              <tr class="hover:bg-slate-50/80">
+                <td class="p-3.5 font-mono font-bold text-slate-700 whitespace-nowrap">${order.code}</td>
+                <td class="p-3.5 text-slate-500 whitespace-nowrap">${delDt}</td>
+                <td class="p-3.5 whitespace-nowrap">
+                  ${canRestore
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">ยังไม่ครบ 24 ชม.</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 font-semibold">ครบ 24 ชม. แล้ว</span>`}
+                </td>
+                <td class="p-3.5 text-slate-700">${order.packageTitle}</td>
+                <td class="p-3.5 font-bold text-slate-800">${Number(order.amount).toLocaleString()}</td>
+                <td class="p-3.5 text-slate-600">${order.account}</td>
+                <td class="p-3.5">
+                  ${order.slipData ? `<button onclick="openImageZoom('${order.slipData}')" class="text-blue-600 hover:underline font-semibold">ดูสลิป</button>` : '-'}
+                </td>
+                <td class="p-3.5 text-right whitespace-nowrap space-x-1">
+                  ${canRestore
+                    ? `<button onclick="restoreOrder('${order.id}')" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">กู้คืน</button>`
+                    : `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-400">ล็อกกู้คืน</span>`}
+                  <button onclick="promptPermanentDelete('${order.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold">ลบถาวร</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    async function updateOrderStatus(orderId, status) {
+      orders = orders.map(o => o.id === orderId ? { ...o, status } : o);
+      renderAdminStats();
+      renderAdminOrders();
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'updateOrderStatus', orderId, status })
       });
-    })();
+    }
+
+    async function softDeleteOrder(orderId) {
+      const target = orders.find(o => o.id === orderId);
+      if (!target) return;
+      orders = orders.filter(o => o.id !== orderId);
+      deletedOrders = [{ ...target, deletedAt: new Date().toISOString() }, ...deletedOrders];
+      renderAdminStats();
+      renderAdminOrders();
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'softDeleteOrder', orderId })
+      });
+    }
+
+    async function restoreOrder(orderId) {
+      const target = deletedOrders.find(o => o.id === orderId);
+      if (!target) return;
+      const { deletedAt, ...restored } = target;
+      deletedOrders = deletedOrders.filter(o => o.id !== orderId);
+      orders = [restored, ...orders];
+      renderAdminStats();
+      renderAdminOrders();
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'restoreOrder', orderId })
+      });
+    }
+
+    function promptPermanentDelete(targetId) {
+      pendingPermDeleteTarget = targetId;
+      document.getElementById('perm-delete-password-input').value = '';
+      document.getElementById('perm-delete-error').classList.add('hidden');
+      const modal = document.getElementById('perm-delete-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePermDeleteModal() {
+      const modal = document.getElementById('perm-delete-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handlePermDeleteAuthSubmit(event) {
+      event.preventDefault();
+      const pass = document.getElementById('perm-delete-password-input').value.trim();
+      const valid = await verifyRolePassword('trash', pass);
+      if (!valid) {
+        document.getElementById('perm-delete-error').classList.remove('hidden');
+        return;
+      }
+
+      closePermDeleteModal();
+      if (pendingPermDeleteTarget === 'all') {
+        deletedOrders = [];
+        renderAdminStats();
+        renderAdminOrders();
+        await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'clearAllTrash' })
+        });
+      } else if (pendingPermDeleteTarget) {
+        const orderId = pendingPermDeleteTarget;
+        deletedOrders = deletedOrders.filter(o => o.id !== orderId);
+        renderAdminStats();
+        renderAdminOrders();
+        await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'permanentDeleteOrder', orderId })
+        });
+      }
+    }
+
+    async function handleAdminQrFileSelected(event, bankNum) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const base64 = await compressImageToBase64(file, 600, 0.85);
+      if (bankNum === 1) storeConfig.bank1.qrImage = base64;
+      else storeConfig.bank2.qrImage = base64;
+      applyStoreConfigToUI();
+    }
+
+    function removeAdminQr(bankNum) {
+      if (bankNum === 1) storeConfig.bank1.qrImage = '';
+      else storeConfig.bank2.qrImage = '';
+      applyStoreConfigToUI();
+    }
+
+    async function saveAdminStoreSettings() {
+      storeConfig.bank1.bankName = document.getElementById('admin-bank1-name').value.trim();
+      storeConfig.bank1.accountName = document.getElementById('admin-bank1-accname').value.trim();
+      storeConfig.bank1.accountNumber = document.getElementById('admin-bank1-accnum').value.trim();
+
+      storeConfig.bank2.bankName = document.getElementById('admin-bank2-name').value.trim();
+      storeConfig.bank2.accountName = document.getElementById('admin-bank2-accname').value.trim();
+      storeConfig.bank2.accountNumber = document.getElementById('admin-bank2-accnum').value.trim();
+
+      applyStoreConfigToUI();
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'saveStoreConfig', storeConfig })
+        });
+        if (res.ok) {
+          alert('บันทึกข้อมูลบัญชีและ QR Code ขึ้นคลาวด์เรียบร้อยแล้ว หน้าร้านลูกค้าอัปเดตทันที!');
+        } else {
+          alert('บันทึกในหน้าจอเรียบร้อย (โหมด Local)');
+        }
+      } catch (_) {
+        alert('บันทึกในหน้าจอเรียบร้อย (โหมด Local)');
+      }
+    }
+
+    function exportStandaloneHtml() {
+      const docClone = document.documentElement.cloneNode(true);
+      const embedScript = docClone.querySelector('#embedded-config-script');
+      if (embedScript) {
+        embedScript.textContent = `window.EMBEDDED_STORE_CONFIG = ${JSON.stringify(storeConfig)};`;
+      }
+      const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportOrdersCsv() {
+      const headers = ['รหัสอ้างอิง', 'วัน-เวลา', 'แพ็กเกจ', 'ยอดเงิน', 'บัญชี', 'สถานะ'];
+      const rows = orders.map(o => [o.code, o.createdAt || o.transferTime, o.packageTitle, o.amount, o.account, o.status]);
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openVisitorLogsLoginModal() {
+      document.getElementById('visitor-logs-password-input').value = '';
+      document.getElementById('visitor-logs-login-error').classList.add('hidden');
+      const modal = document.getElementById('visitor-logs-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('visitor-logs-password-input').focus(), 100);
+    }
+
+    function closeVisitorLogsLoginModal() {
+      const modal = document.getElementById('visitor-logs-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleVisitorLogsLoginSubmit(event) {
+      event.preventDefault();
+      const pass = document.getElementById('visitor-logs-password-input').value.trim();
+      const valid = await verifyRolePassword('logs', pass);
+      if (!valid) {
+        document.getElementById('visitor-logs-login-error').classList.remove('hidden');
+        return;
+      }
+
+      closeVisitorLogsLoginModal();
+      const modal = document.getElementById('visitor-logs-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      await refreshVisitorLogsFromServer();
+    }
+
+    function closeVisitorLogsModal() {
+      const modal = document.getElementById('visitor-logs-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function refreshVisitorLogsFromServer() {
+      await syncAllFromCloud(false);
+      renderVisitorLogsTable();
+    }
+
+    function renderVisitorLogsTable() {
+      const tbody = document.getElementById('visitor-logs-tbody');
+      if (!tbody) return;
+      if (visitorLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">ยังไม่มีข้อมูลประวัติการเข้าชม</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = visitorLogs.map(log => {
+        const dt = new Date(log.timestamp).toLocaleString('th-TH');
+        const badge = log.type === 'admin_login'
+          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">เข้าหลังบ้านแอดมิน</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold">เข้าชมหน้าร้าน</span>';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-mono text-slate-600 whitespace-nowrap">${dt}</td>
+            <td class="p-3 whitespace-nowrap">${badge}</td>
+            <td class="p-3">
+              <div class="font-bold text-slate-900">${log.ip}</div>
+              <div class="text-[11px] text-slate-400">${log.location || '-'}</div>
+            </td>
+            <td class="p-3 font-medium text-slate-700">${log.device}</td>
+            <td class="p-3 text-slate-500">${log.browser} (${log.screen})</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function copyAllVisitorLogs() {
+      const text = visitorLogs.map(l => `${new Date(l.timestamp).toLocaleString('th-TH')} | ${l.type} | IP: ${l.ip} | ${l.device} | ${l.browser}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => alert('คัดลอกประวัติทั้งหมดเรียบร้อยแล้ว'));
+    }
+
+    async function clearAllVisitorLogs() {
+      if (!confirm('ยืนยันการล้างประวัติการเข้าชมทั้งหมดใช่หรือไม่?')) return;
+      visitorLogs = [];
+      renderVisitorLogsTable();
+      closeVisitorLogsModal();
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'clearVisitorLogs' })
+      });
+    }
   </script>
 </body>
 </html>
