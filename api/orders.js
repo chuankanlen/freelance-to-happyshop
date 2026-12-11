@@ -1,80 +1,5 @@
-const DB_KEY = 'flh_shop_persistent_db_v1';
-const MAX_VISITOR_LOGS = 200;
-
-function getUpstashConfig() {
-  const url =
-    process.env.UPSTASH_REDIS_REST_URL ||
-    process.env.KV_REST_API_URL ||
-    process.env.REDIS_URL;
-  const token =
-    process.env.UPSTASH_REDIS_REST_TOKEN ||
-    process.env.KV_REST_API_TOKEN ||
-    process.env.REDIS_TOKEN;
-
-  if (!url || !token) {
-    throw new Error('Missing Upstash Redis environment variables');
-  }
-  return { url: url.replace(/\/$/, ''), token };
-}
-
-async function redisCommand(commandArgs) {
-  const { url, token } = getUpstashConfig();
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(commandArgs)
-  });
-
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Upstash HTTP ${response.status}: ${errText}`);
-  }
-
-  const json = await response.json();
-  if (json.error) {
-    throw new Error(json.error);
-  }
-  return json.result;
-}
-
-async function getDatabase() {
-  const raw = await redisCommand(['GET', DB_KEY]);
-  let data = null;
-  if (typeof raw === 'string' && raw.trim()) {
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      data = null;
-    }
-  } else if (raw && typeof raw === 'object') {
-    data = raw;
-  }
-
-  if (!data || typeof data !== 'object') {
-    data = {
-      orders: [],
-      deletedOrders: [],
-      permanentDeletedIds: [],
-      visitorLogs: []
-    };
-  }
-
-  return {
-    orders: Array.isArray(data.orders) ? data.orders : [],
-    deletedOrders: Array.isArray(data.deletedOrders) ? data.deletedOrders : [],
-    permanentDeletedIds: Array.isArray(data.permanentDeletedIds) ? data.permanentDeletedIds : [],
-    visitorLogs: Array.isArray(data.visitorLogs) ? data.visitorLogs : []
-  };
-}
-
-async function saveDatabase(db) {
-  await redisCommand(['SET', DB_KEY, JSON.stringify(db)]);
-}
-
 export default async function handler(req, res) {
+  // CORS Headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -83,147 +8,204 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  try {
-    const db = await getDatabase();
+  const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL;
+  const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const DB_KEY = 'flh_shop_persistent_db_v1';
 
-    if (req.method === 'GET') {
-      return res.status(200).json({
-        ok: true,
-        connected: true,
-        orders: db.orders,
-        deletedOrders: db.deletedOrders,
-        permanentDeletedIds: db.permanentDeletedIds,
-        visitorLogs: db.visitorLogs
+  // รหัสผ่านฝั่ง Server (ตั้งค่าผ่าน Vercel Environment Variables ได้)
+  const ADMIN_PASS = process.env.ADMIN_PASSWORD || '0834116117';
+  const TRASH_PASS = process.env.TRASH_PASSWORD || '1111';
+  const LOGS_PASS = process.env.LOGS_PASSWORD || '0000';
+
+  const defaultData = {
+    orders: [],
+    deletedOrders: [],
+    permanentDeletedIds: [],
+    visitorLogs: [],
+    storeConfig: null
+  };
+
+  async function getDbData() {
+    if (!UPSTASH_URL || !UPSTASH_TOKEN) return { ...defaultData };
+    try {
+      const response = await fetch(`${UPSTASH_URL}/get/${DB_KEY}`, {
+        headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` }
       });
+      const json = await response.json();
+      if (!json.result) return { ...defaultData };
+      const parsed = typeof json.result === 'string' ? JSON.parse(json.result) : json.result;
+      return {
+        orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+        deletedOrders: Array.isArray(parsed.deletedOrders) ? parsed.deletedOrders : [],
+        permanentDeletedIds: Array.isArray(parsed.permanentDeletedIds) ? parsed.permanentDeletedIds : [],
+        visitorLogs: Array.isArray(parsed.visitorLogs) ? parsed.visitorLogs : [],
+        storeConfig: parsed.storeConfig || null
+      };
+    } catch (err) {
+      console.error('Upstash GET error:', err);
+      return { ...defaultData };
     }
+  }
 
-    if (req.method === 'POST') {
-      const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-      const { action } = body;
-
-      if (action === 'create' && body.order) {
-        const exists = db.orders.some(o => o.id === body.order.id);
-        if (!exists && !db.permanentDeletedIds.includes(body.order.id)) {
-          db.orders.unshift(body.order);
-          await saveDatabase(db);
-        }
-        return res.status(200).json({ ok: true, connected: true, orders: db.orders });
-      }
-
-      if (action === 'updateStatus' && body.id && body.status) {
-        db.orders = db.orders.map(o =>
-          o.id === body.id ? { ...o, status: body.status, updatedAt: new Date().toISOString() } : o
-        );
-        await saveDatabase(db);
-        return res.status(200).json({ ok: true, connected: true, orders: db.orders });
-      }
-
-      if (action === 'softDelete' && body.id) {
-        const target = db.orders.find(o => o.id === body.id);
-        if (target) {
-          db.orders = db.orders.filter(o => o.id !== body.id);
-          const deletedItem = {
-            ...target,
-            deletedAt: body.deletedAt || new Date().toISOString()
-          };
-          db.deletedOrders = [deletedItem, ...db.deletedOrders.filter(d => d.id !== body.id)];
-          await saveDatabase(db);
-        }
-        return res.status(200).json({
-          ok: true,
-          connected: true,
-          orders: db.orders,
-          deletedOrders: db.deletedOrders
-        });
-      }
-
-      if (action === 'restore' && body.id) {
-        const target = db.deletedOrders.find(d => d.id === body.id);
-        if (target) {
-          db.deletedOrders = db.deletedOrders.filter(d => d.id !== body.id);
-          const { deletedAt, ...restoredOrder } = target;
-          db.orders = [restoredOrder, ...db.orders.filter(o => o.id !== body.id)];
-          await saveDatabase(db);
-        }
-        return res.status(200).json({
-          ok: true,
-          connected: true,
-          orders: db.orders,
-          deletedOrders: db.deletedOrders
-        });
-      }
-
-      if (action === 'permanentDelete' && body.id) {
-        db.orders = db.orders.filter(o => o.id !== body.id);
-        db.deletedOrders = db.deletedOrders.filter(d => d.id !== body.id);
-        if (!db.permanentDeletedIds.includes(body.id)) {
-          db.permanentDeletedIds.push(body.id);
-        }
-        await saveDatabase(db);
-        return res.status(200).json({
-          ok: true,
-          connected: true,
-          orders: db.orders,
-          deletedOrders: db.deletedOrders,
-          permanentDeletedIds: db.permanentDeletedIds
-        });
-      }
-
-      if (action === 'clearTrash') {
-        const trashIds = db.deletedOrders.map(d => d.id);
-        db.permanentDeletedIds = Array.from(new Set([...db.permanentDeletedIds, ...trashIds]));
-        db.deletedOrders = [];
-        await saveDatabase(db);
-        return res.status(200).json({
-          ok: true,
-          connected: true,
-          deletedOrders: [],
-          permanentDeletedIds: db.permanentDeletedIds
-        });
-      }
-
-      if (action === 'logVisitor' && body.log) {
-        const forwardedIp = req.headers['x-forwarded-for']
-          ? String(req.headers['x-forwarded-for']).split(',')[0].trim()
-          : (req.headers['x-real-ip'] || '');
-
-        const newLog = {
-          ...body.log,
-          ip: (!body.log.ip || body.log.ip === 'ไม่ทราบ IP') && forwardedIp ? forwardedIp : (body.log.ip || 'ไม่ทราบ IP')
-        };
-
-        const exists = db.visitorLogs.some(item => item.id === newLog.id);
-        if (!exists) {
-          db.visitorLogs = [newLog, ...db.visitorLogs].slice(0, MAX_VISITOR_LOGS);
-          await saveDatabase(db);
-        }
-        return res.status(200).json({
-          ok: true,
-          connected: true,
-          visitorLogs: db.visitorLogs
-        });
-      }
-
-      if (action === 'clearVisitorLogs') {
-        db.visitorLogs = [];
-        await saveDatabase(db);
-        return res.status(200).json({
-          ok: true,
-          connected: true,
-          visitorLogs: []
-        });
-      }
-
-      return res.status(400).json({ ok: false, error: 'Invalid action' });
+  async function saveDbData(data) {
+    if (!UPSTASH_URL || !UPSTASH_TOKEN) return false;
+    try {
+      const response = await fetch(`${UPSTASH_URL}/set/${DB_KEY}`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${UPSTASH_TOKEN}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+      const json = await response.json();
+      return json.result === 'OK';
+    } catch (err) {
+      console.error('Upstash SET error:', err);
+      return false;
     }
+  }
 
-    return res.status(405).json({ ok: false, error: 'Method not allowed' });
-  } catch (error) {
-    console.error('Upstash Redis API Error:', error);
-    return res.status(500).json({
-      ok: false,
-      connected: false,
-      error: error.message || 'Internal Server Error'
+  // ดึง IP จริงจาก Header ของ Vercel
+  function getClientIp(request) {
+    const forwarded = request.headers['x-forwarded-for'];
+    if (forwarded) {
+      return forwarded.split(',')[0].trim();
+    }
+    return request.headers['x-real-ip'] || request.socket?.remoteAddress || 'Unknown';
+  }
+
+  if (req.method === 'GET') {
+    const data = await getDbData();
+    return res.status(200).json({
+      success: true,
+      online: Boolean(UPSTASH_URL && UPSTASH_TOKEN),
+      ...data
     });
   }
+
+  if (req.method === 'POST') {
+    const body = req.body || {};
+    const { action } = body;
+
+    // 1. ตรวจสอบรหัสผ่านฝั่ง Server (Zero-Exposure)
+    if (action === 'verifyPassword') {
+      const { role, password } = body;
+      let isValid = false;
+      if (role === 'admin' && password === ADMIN_PASS) isValid = true;
+      if (role === 'trash' && password === TRASH_PASS) isValid = true;
+      if (role === 'logs' && password === LOGS_PASS) isValid = true;
+      return res.status(200).json({ success: true, valid: isValid });
+    }
+
+    const db = await getDbData();
+
+    // 2. บันทึกประวัติการเข้าชมและเข้าหลังบ้าน (ซิงค์ข้ามเครื่อง)
+    if (action === 'logVisitor') {
+      const serverIp = getClientIp(req);
+      const entry = body.log || {};
+      const finalIp = (entry.ip && entry.ip !== 'กำลังตรวจสอบ...' && entry.ip !== 'Unknown')
+        ? entry.ip
+        : serverIp;
+
+      const newLog = {
+        id: entry.id || `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: entry.timestamp || new Date().toISOString(),
+        type: entry.type || 'visit',
+        ip: finalIp,
+        location: entry.location || 'Thailand',
+        device: entry.device || 'Unknown Device',
+        browser: entry.browser || 'Unknown Browser',
+        screen: entry.screen || '-',
+        timezone: entry.timezone || 'Asia/Bangkok',
+        referrer: entry.referrer || 'Direct'
+      };
+
+      db.visitorLogs = [newLog, ...db.visitorLogs].slice(0, 150);
+      await saveDbData(db);
+      return res.status(200).json({ success: true, visitorLogs: db.visitorLogs });
+    }
+
+    // 3. ล้างประวัติการเข้าชม
+    if (action === 'clearVisitorLogs') {
+      db.visitorLogs = [];
+      await saveDbData(db);
+      return res.status(200).json({ success: true, visitorLogs: [] });
+    }
+
+    // 4. บันทึกการตั้งค่าบัญชีและ QR Code ลงคลาวด์
+    if (action === 'saveStoreConfig') {
+      db.storeConfig = body.storeConfig || null;
+      await saveDbData(db);
+      return res.status(200).json({ success: true, storeConfig: db.storeConfig });
+    }
+
+    // 5. เพิ่มออเดอร์ใหม่
+    if (action === 'createOrder') {
+      const order = body.order;
+      if (order && !db.permanentDeletedIds.includes(order.id)) {
+        db.orders = [order, ...db.orders.filter(o => o.id !== order.id)];
+        await saveDbData(db);
+      }
+      return res.status(200).json({ success: true, ...db });
+    }
+
+    // 6. อัปเดตสถานะออเดอร์ (อนุมัติ / ปฏิเสธ / รอตรวจ)
+    if (action === 'updateOrderStatus') {
+      const { orderId, status } = body;
+      db.orders = db.orders.map(o => o.id === orderId ? { ...o, status } : o);
+      await saveDbData(db);
+      return res.status(200).json({ success: true, ...db });
+    }
+
+    // 7. ย้ายลงถังขยะ (Soft Delete)
+    if (action === 'softDeleteOrder') {
+      const { orderId } = body;
+      const target = db.orders.find(o => o.id === orderId);
+      if (target) {
+        db.orders = db.orders.filter(o => o.id !== orderId);
+        db.deletedOrders = [{ ...target, deletedAt: new Date().toISOString() }, ...db.deletedOrders];
+        await saveDbData(db);
+      }
+      return res.status(200).json({ success: true, ...db });
+    }
+
+    // 8. กู้คืนจากถังขยะ
+    if (action === 'restoreOrder') {
+      const { orderId } = body;
+      const target = db.deletedOrders.find(o => o.id === orderId);
+      if (target) {
+        const { deletedAt, ...restored } = target;
+        db.deletedOrders = db.deletedOrders.filter(o => o.id !== orderId);
+        db.orders = [restored, ...db.orders];
+        await saveDbData(db);
+      }
+      return res.status(200).json({ success: true, ...db });
+    }
+
+    // 9. ลบถาวรรายรายการ
+    if (action === 'permanentDeleteOrder') {
+      const { orderId } = body;
+      db.orders = db.orders.filter(o => o.id !== orderId);
+      db.deletedOrders = db.deletedOrders.filter(o => o.id !== orderId);
+      if (!db.permanentDeletedIds.includes(orderId)) {
+        db.permanentDeletedIds.push(orderId);
+      }
+      await saveDbData(db);
+      return res.status(200).json({ success: true, ...db });
+    }
+
+    // 10. ล้างถังขยะทั้งหมด
+    if (action === 'clearAllTrash') {
+      const ids = db.deletedOrders.map(o => o.id);
+      db.permanentDeletedIds = Array.from(new Set([...db.permanentDeletedIds, ...ids]));
+      db.deletedOrders = [];
+      await saveDbData(db);
+      return res.status(200).json({ success: true, ...db });
+    }
+
+    return res.status(400).json({ success: false, message: 'Unknown action' });
+  }
+
+  return res.status(405).json({ success: false, message: 'Method Not Allowed' });
 }
