@@ -123,9 +123,7 @@
         </span>
       </div>
 
-      <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="col-span-full text-center py-12 text-slate-400 text-sm">กำลังโหลดข้อมูลแพ็กเกจ...</div>
-      </div>
+      <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
     <!-- ช่องทางติดต่อแอดมิน -->
@@ -603,6 +601,20 @@
   </div>
 
   <script>
+    const FALLBACK_PACKAGES = [
+      { id: 1, name: 'ออกแบบและตัดต่อ เริ่มต้น', price: 1800, isStartingPrice: false, desc: 'เหมาะสำหรับงานด่วนหรืองานชิ้นเดียวที่ต้องการความคมชัดระดับมืออาชีพ เช่น ป้ายแบนเนอร์โฆษณา ภาพโปรโมตสินค้า รีทัชปรับแสงสี หรือตัดต่อคลิปสั้นความยาวไม่เกิน 1 นาที พร้อมใส่ข้อความและซาวด์เอฟเฟกต์พื้นฐาน' },
+      { id: 2, name: 'ออกแบบและตัดต่อ ทั่วไป', price: 2500, isStartingPrice: false, desc: 'ยกระดับงานกราฟิกและวิดีโอให้โดดเด่นสะดุดตายิ่งขึ้น รองรับการจัดวางเลย์เอาต์ภาพโฆษณาชุดย่อย ภาพปกคอนเทนต์ หรือตัดต่อคลิปวิดีโอคอนเทนต์ทั่วไป (1–3 นาที) พร้อมซับไตเติล กราฟิกประกอบ และปรับจังหวะการตัดต่อให้ลื่นไหล' },
+      { id: 3, name: 'ออกแบบและตัดต่อ มาตรฐาน', price: 3500, isStartingPrice: false, desc: 'ครอบคลุมงานออกแบบและตัดต่อเชิงลึกที่มีรายละเอียดซับซ้อน เช่น อาร์ตเวิร์กแคมเปญการตลาด อินโฟกราฟิก หรือตัดต่อวิดีโอรีวิว/พรีเซนเทชันที่ต้องการคัดเลือกฟุตเทจ ใส่โมชันกราฟิก ทรานซิชัน และมิกซ์เสียงอย่างพิถีพิถัน' },
+      { id: 4, name: 'ออกแบบและตัดต่อ พรีเมียม', price: 4000, isStartingPrice: false, desc: 'งานคุณภาพระดับ High-End เน้นดีไซน์เฉพาะตัวและงานตัดต่อขั้นสูง ใส่ลูกเล่นวิชวลเอฟเฟกต์ คัลเลอร์เกรดดิ้ง (Color Grading) ปรับโทนสีและเสียงระดับโปรดักชัน เพื่อสร้างภาพลักษณ์ที่ดูน่าเชื่อถือและแตกต่างให้แบรนด์' },
+      { id: 5, name: 'แพ็กเกจเหมางานรายชุด', price: 4500, isStartingPrice: false, desc: 'คุ้มค่าสำหรับลูกค้าที่มีปริมาณงานต่อเนื่องหรือต้องการสั่งทำเป็นเซต (เช่น เซตภาพโฆษณาหลายขนาด หรือคลิปสั้นลงโซเชียลรายสัปดาห์/รายเดือน) คุมโทนดีไซน์และสไตล์การตัดต่อให้เป็นไปในทิศทางเดียวกันทั้งชุด' },
+      { id: 6, name: 'แพ็กเกจกำหนดราคาตามตกลง', price: 5000, isStartingPrice: true, desc: 'บริการออกแบบและตัดต่อโปรเจกต์ขนาดใหญ่หรืองานสั่งทำพิเศษตามขอบเขตที่ตกลงร่วมกันในแชท (เช่น วิดีโอโปรโมตองค์กร งานกราฟิกครบวงจร หรืองานเร่งด่วนพิเศษ) ลูกค้าสามารถระบุยอดโอนตามที่ตกลงไว้ได้ตั้งแต่ 5,000 บาทขึ้นไป' }
+    ];
+
+    const FALLBACK_ACCOUNTS = {
+      acc1: { channel: 'TrueMoney Wallet / พร้อมเพย์', name: 'ธีรวัฒน์ กงเพชร', number: '140-**********-912', qrImage: '' },
+      acc2: { bank: 'ธนาคารเกียรตินาคินภัทร (KKP)', name: 'ธีรวัฒน์ กงเพชร', number: '2065056192' }
+    };
+
     let storePackages = [];
     let storeAccounts = {};
     let selectedPackage = null;
@@ -621,6 +633,7 @@
     let adminPackages = [];
     let adminAccounts = {};
     let pendingConfirmAction = null;
+    const slipCache = {}; // เก็บรูปสลิปที่กดดูแล้วไว้ในหน่วยความจำชั่วคราว
 
     // ==================== TOAST NOTIFICATION (เด้งทางขวาล่าง) ====================
     function showToast(message, type = 'success') {
@@ -673,15 +686,36 @@
       }
     });
 
+    // โหลดหน้าร้านค้าทันทีจาก Local Cache ก่อน แล้วซิงก์ข้อมูลล่าสุดจากคลาวด์เบื้องหลัง
     async function initStorefront() {
+      try {
+        const cached = JSON.parse(localStorage.getItem('fhs_store_cache') || 'null');
+        if (cached && cached.packages?.length) {
+          storePackages = cached.packages;
+          storeAccounts = cached.accounts || FALLBACK_ACCOUNTS;
+        } else {
+          storePackages = FALLBACK_PACKAGES;
+          storeAccounts = FALLBACK_ACCOUNTS;
+        }
+      } catch {
+        storePackages = FALLBACK_PACKAGES;
+        storeAccounts = FALLBACK_ACCOUNTS;
+      }
+      renderStorePackages();
+
       try {
         const res = await fetch('/api/data');
         const data = await res.json();
-        storePackages = data.packages || [];
-        storeAccounts = data.accounts || {};
-        renderStorePackages();
+        if (data.packages) {
+          storePackages = data.packages;
+          storeAccounts = data.accounts || storeAccounts;
+          renderStorePackages();
+          try {
+            localStorage.setItem('fhs_store_cache', JSON.stringify({ packages: storePackages, accounts: storeAccounts }));
+          } catch {}
+        }
       } catch (err) {
-        document.getElementById('packagesGrid').innerHTML = '<div class="col-span-full text-center py-8 text-rose-500 text-sm">ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบการตั้งค่า Upstash Redis</div>';
+        // ใช้ข้อมูลที่แสดงอยู่แล้วได้ทันที
       }
     }
 
@@ -1141,7 +1175,7 @@
             <td class="py-3.5 px-3 text-xs font-bold text-slate-900">${Number(o.amount).toLocaleString()} บาท</td>
             <td class="py-3.5 px-3 text-xs text-slate-500 max-w-[160px]">${o.accountUsed || '-'}</td>
             <td class="py-3.5 px-3">
-              <button onclick="viewOrderSlip('${o.id}')" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ดูสลิป</button>
+              <button onclick="viewSlipLazy('${o.id}', false, this)" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ดูสลิป</button>
             </td>
             <td class="py-3.5 px-3 whitespace-nowrap">${statusBadge}</td>
             <td class="py-3.5 px-3 text-right space-x-1 whitespace-nowrap">
@@ -1176,7 +1210,7 @@
             <td class="py-3 px-3 text-xs text-slate-700">${t.packageName}</td>
             <td class="py-3 px-3 text-xs font-bold">${Number(t.amount).toLocaleString()} บาท</td>
             <td class="py-3 px-3 text-xs text-slate-500">${t.accountUsed || '-'}</td>
-            <td class="py-3 px-3"><button onclick="viewTrashSlip('${t.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">ดูสลิป</button></td>
+            <td class="py-3 px-3"><button onclick="viewSlipLazy('${t.id}', true, this)" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">ดูสลิป</button></td>
             <td class="py-3 px-3 text-right space-x-1.5">
               <button onclick="restoreFromTrash('${t.id}')" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">กู้คืน</button>
               <button onclick="requestPasswordConfirm('deleteSingle', '${t.id}')" class="bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs px-2.5 py-1 rounded-lg transition cursor-pointer">ลบถาวร</button>
@@ -1230,7 +1264,6 @@
       document.getElementById('acc2Name').value = a2.name || '';
       document.getElementById('acc2Number').value = a2.number || '';
 
-      // ล้างช่องรหัสผ่านให้ว่างเสมอเพื่อไม่ให้มีตัวเลขแสดง
       document.getElementById('passAdminInput').value = '';
       document.getElementById('passTrashInput').value = '';
       document.getElementById('passLogsInput').value = '';
@@ -1282,7 +1315,6 @@
       callAdminAPI('restoreTrash', { orderId });
     }
 
-    // ==================== จุดที่ 2: ยืนยันรหัสผ่านแยกสำหรับล้างประวัติถาวร ====================
     function requestPasswordConfirm(type, orderId = null) {
       pendingConfirmAction = { type, orderId };
       const input = document.getElementById('confirmActionInput');
@@ -1332,6 +1364,7 @@
       adminPackages = updated;
       showToast('บันทึกข้อมูลแพ็กเกจขึ้นคลาวด์แล้ว', 'success');
       await callAdminAPI('savePackages', { packages: updated });
+      try { localStorage.removeItem('fhs_store_cache'); } catch {}
     }
 
     async function handleQrUpload(e) {
@@ -1355,7 +1388,6 @@
       const newTrashPassword = document.getElementById('passTrashInput').value.trim();
       const newLogsPassword = document.getElementById('passLogsInput').value.trim();
 
-      // ตรวจสอบเฉพาะช่องที่มีการพิมพ์รหัสผ่านใหม่เข้ามา
       if (newAdminPassword && !/^\d{10}$/.test(newAdminPassword)) {
         return showToast('รหัสผ่านใหม่เข้าหลังบ้านต้องเป็นตัวเลข 10 หลัก', 'warning');
       }
@@ -1389,8 +1421,8 @@
       });
 
       if (newAdminPassword) adminSessionPassword = newAdminPassword;
+      try { localStorage.removeItem('fhs_store_cache'); } catch {}
 
-      // เคลียร์ช่องรหัสผ่านให้ว่างหลังบันทึกเสร็จ
       document.getElementById('passAdminInput').value = '';
       document.getElementById('passTrashInput').value = '';
       document.getElementById('passLogsInput').value = '';
@@ -1398,20 +1430,26 @@
       showToast('บันทึกการตั้งค่าเรียบร้อยแล้ว', 'success');
     }
 
-    function viewOrderSlip(orderId) {
-      const order = adminOrders.find(o => o.id === orderId);
-      if (order?.slip) {
-        document.getElementById('fullSlipImg').src = order.slip;
+    // โหลดสลิปเฉพาะรายการที่กดดู และเก็บลง slipCache
+    async function viewSlipLazy(orderId, isTrash, btnEl) {
+      if (slipCache[orderId]) {
+        document.getElementById('fullSlipImg').src = slipCache[orderId];
         document.getElementById('slipViewerModal').classList.remove('hidden');
-      } else {
-        showToast('ไม่พบไฟล์ภาพสลิปในรายการนี้', 'warning');
+        return;
       }
-    }
 
-    function viewTrashSlip(orderId) {
-      const order = adminTrash.find(t => t.id === orderId);
-      if (order?.slip) {
-        document.getElementById('fullSlipImg').src = order.slip;
+      const oldText = btnEl.innerText;
+      btnEl.disabled = true;
+      btnEl.innerText = 'กำลังโหลด...';
+
+      const data = await callAdminAPI('getSlip', { orderId, isTrash });
+
+      btnEl.disabled = false;
+      btnEl.innerText = oldText;
+
+      if (data?.slip) {
+        slipCache[orderId] = data.slip;
+        document.getElementById('fullSlipImg').src = data.slip;
         document.getElementById('slipViewerModal').classList.remove('hidden');
       } else {
         showToast('ไม่พบไฟล์ภาพสลิปในรายการนี้', 'warning');
