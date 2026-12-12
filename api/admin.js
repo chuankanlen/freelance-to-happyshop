@@ -10,94 +10,9 @@ async function getAllPasswords() {
   ]);
   return {
     adminPassword: String(adminPass || process.env.ADMIN_PASSWORD || '0834116117'),
-    trashPassword: String(trashPass || '1234567890'),
-    logsPassword: String(logsPass || '1234567890')
+    trashPassword: String(trashPass || '1122334455'),
+    logsPassword: String(logsPass || '9988776655')
   };
-}
-
-function tryParseJSON(item) {
-  if (typeof item === 'string') {
-    try { return JSON.parse(item); } catch { return item; }
-  }
-  return item;
-}
-
-// ฟังก์ชัน Deep Scan ดึงข้อมูลเก่าทุก Type (String, Hash, List, Set) จาก FL-HS
-async function deepScanLegacyOrders(forceRescan = false) {
-  let currentOrders = await redis.get('fhs_orders');
-  if (!Array.isArray(currentOrders)) currentOrders = [];
-
-  if (!forceRescan && currentOrders.length > 0) {
-    return { orders: currentOrders, scannedKeys: [] };
-  }
-
-  const allKeys = await redis.keys('*');
-  const systemKeys = new Set([
-    'fhs_packages', 'fhs_accounts', 'fhs_trash',
-    'fhs_visitor_logs', 'fhs_access_logs',
-    'fhs_admin_password', 'fhs_trash_password', 'fhs_logs_password'
-  ]);
-
-  let extractedItems = [...currentOrders];
-  let foundKeys = [];
-
-  for (const key of allKeys) {
-    if (systemKeys.has(key)) continue;
-    try {
-      const keyType = await redis.type(key);
-      let rawRecords = [];
-
-      if (keyType === 'string') {
-        const val = tryParseJSON(await redis.get(key));
-        if (Array.isArray(val)) rawRecords = val;
-        else if (val && typeof val === 'object') {
-          if (Array.isArray(val.orders)) rawRecords = val.orders;
-          else if (val.id || val.amount || val.packageName) rawRecords = [val];
-          else rawRecords = Object.values(val);
-        }
-      } else if (keyType === 'hash') {
-        const hashObj = await redis.hgetall(key);
-        if (hashObj) rawRecords = Object.values(hashObj);
-      } else if (keyType === 'list') {
-        rawRecords = await redis.lrange(key, 0, -1);
-      } else if (keyType === 'set') {
-        rawRecords = await redis.smembers(key);
-      }
-
-      let matchedInThisKey = 0;
-      for (const raw of rawRecords) {
-        const item = tryParseJSON(raw);
-        if (item && typeof item === 'object' && (item.amount !== undefined || item.packageName || item.slip || item.orderId)) {
-          extractedItems.push({
-            id: item.id || item.orderId || `FLH-${Math.floor(100000 + Math.random() * 900000)}`,
-            createdAt: item.createdAt || item.time || item.date || '-',
-            packageName: item.packageName || item.package || item.title || 'รายการสั่งซื้อเดิม',
-            amount: Number(item.amount || item.price || 0),
-            accountUsed: item.accountUsed || item.account || '-',
-            slip: item.slip || item.slipBase64 || item.slipImage || '',
-            status: item.status || 'pending'
-          });
-          matchedInThisKey++;
-        }
-      }
-      if (matchedInThisKey > 0) foundKeys.push(`${key} (${matchedInThisKey})`);
-    } catch (e) {
-      // ข้ามคีย์ที่ไม่สามารถแปลงข้อมูลได้
-    }
-  }
-
-  // กรองรายการซ้ำตาม ID
-  const uniqueMap = new Map();
-  extractedItems.forEach(order => {
-    if (order && order.id) uniqueMap.set(String(order.id), order);
-  });
-  const mergedOrders = Array.from(uniqueMap.values());
-
-  if (mergedOrders.length > currentOrders.length) {
-    await redis.set('fhs_orders', mergedOrders);
-  }
-
-  return { orders: mergedOrders, scannedKeys: allKeys, foundKeys };
 }
 
 export default async function handler(req, res) {
@@ -130,15 +45,17 @@ export default async function handler(req, res) {
       await redis.set('fhs_access_logs', accessLogs.slice(0, 50));
     }
 
-    if (action === 'login' || action === 'getAll' || action === 'rescanLegacy') {
-      const [{ orders, scannedKeys, foundKeys }, rawTrash, packages, accounts] = await Promise.all([
-        deepScanLegacyOrders(action === 'rescanLegacy'),
+    if (action === 'login' || action === 'getAll') {
+      const [rawOrders, rawTrash, packages, accounts] = await Promise.all([
+        redis.get('fhs_orders'),
         redis.get('fhs_trash'),
         redis.get('fhs_packages'),
         redis.get('fhs_accounts')
       ]);
 
+      const orders = Array.isArray(rawOrders) ? rawOrders : [];
       let trash = Array.isArray(rawTrash) ? rawTrash : [];
+
       const now = Date.now();
       const filteredTrash = trash.filter(item => (now - (item.deletedTimestamp || now)) < 24 * 60 * 60 * 1000);
       if (filteredTrash.length !== trash.length) {
@@ -146,20 +63,20 @@ export default async function handler(req, res) {
         await redis.set('fhs_trash', trash);
       }
 
+      // ไม่ส่ง passwords กลับไปยังหน้าบ้านเพื่อความปลอดภัยสูงสุด
       return res.status(200).json({
         success: true,
         orders,
         trash,
         packages: packages || [],
-        accounts: accounts || {},
-        passwords,
-        scanReport: { totalKeys: scannedKeys?.length || 0, foundKeys: foundKeys || [] }
+        accounts: accounts || {}
       });
     }
 
     if (action === 'toggleStatus') {
       const { orderId, status } = payload;
-      const { orders } = await deepScanLegacyOrders(false);
+      const rawOrders = await redis.get('fhs_orders');
+      const orders = Array.isArray(rawOrders) ? rawOrders : [];
       const updated = orders.map(o => o.id === orderId ? { ...o, status } : o);
       await redis.set('fhs_orders', updated);
       return res.status(200).json({ success: true });
@@ -167,10 +84,11 @@ export default async function handler(req, res) {
 
     if (action === 'moveToTrash') {
       const { orderId } = payload;
-      const [{ orders }, rawTrash] = await Promise.all([
-        deepScanLegacyOrders(false),
+      const [rawOrders, rawTrash] = await Promise.all([
+        redis.get('fhs_orders'),
         redis.get('fhs_trash')
       ]);
+      const orders = Array.isArray(rawOrders) ? rawOrders : [];
       const trash = Array.isArray(rawTrash) ? rawTrash : [];
 
       const target = orders.find(o => o.id === orderId);
@@ -197,10 +115,11 @@ export default async function handler(req, res) {
 
     if (action === 'restoreTrash') {
       const { orderId } = payload;
-      const [{ orders }, rawTrash] = await Promise.all([
-        deepScanLegacyOrders(false),
+      const [rawOrders, rawTrash] = await Promise.all([
+        redis.get('fhs_orders'),
         redis.get('fhs_trash')
       ]);
+      const orders = Array.isArray(rawOrders) ? rawOrders : [];
       const trash = Array.isArray(rawTrash) ? rawTrash : [];
 
       const target = trash.find(t => t.id === orderId);
