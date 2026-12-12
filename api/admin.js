@@ -26,48 +26,63 @@ export default async function handler(req, res) {
   }
 
   try {
-    if (action === 'login') {
-      const accessLogs = (await redis.get('fhs_access_logs')) || [];
-      const forwarded = req.headers['x-forwarded-for'];
-      const ip = forwarded ? forwarded.split(',')[0].trim() : (req.socket?.remoteAddress || 'Unknown IP');
-      const nowStr = new Date().toLocaleString('th-TH', {
-        timeZone: 'Asia/Bangkok',
-        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
-      }) + ' น.';
-
-      accessLogs.unshift({
-        id: Date.now() + Math.floor(Math.random() * 1000),
-        device: payload?.deviceInfo || 'Unknown Device',
-        ip,
-        time: nowStr
-      });
-
-      await redis.set('fhs_access_logs', accessLogs.slice(0, 50));
+    // ดึงรูปสลิปเฉพาะรายการที่แอดมินกดดู (Lazy Load)
+    if (action === 'getSlip') {
+      const { orderId, isTrash } = payload || {};
+      const key = isTrash ? 'fhs_trash' : 'fhs_orders';
+      const list = (await redis.get(key)) || [];
+      const found = Array.isArray(list) ? list.find(item => item.id === orderId) : null;
+      return res.status(200).json({ success: true, slip: found?.slip || '' });
     }
 
     if (action === 'login' || action === 'getAll') {
-      const [rawOrders, rawTrash, packages, accounts] = await Promise.all([
+      const [rawOrders, rawTrash, packages, accounts, rawAccessLogs] = await Promise.all([
         redis.get('fhs_orders'),
         redis.get('fhs_trash'),
         redis.get('fhs_packages'),
-        redis.get('fhs_accounts')
+        redis.get('fhs_accounts'),
+        action === 'login' ? redis.get('fhs_access_logs') : Promise.resolve(null)
       ]);
 
       const orders = Array.isArray(rawOrders) ? rawOrders : [];
       let trash = Array.isArray(rawTrash) ? rawTrash : [];
+      const writeTasks = [];
+
+      if (action === 'login') {
+        const accessLogs = Array.isArray(rawAccessLogs) ? rawAccessLogs : [];
+        const forwarded = req.headers['x-forwarded-for'];
+        const ip = forwarded ? forwarded.split(',')[0].trim() : (req.socket?.remoteAddress || 'Unknown IP');
+        const nowStr = new Date().toLocaleString('th-TH', {
+          timeZone: 'Asia/Bangkok',
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
+        }) + ' น.';
+
+        accessLogs.unshift({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          device: payload?.deviceInfo || 'Unknown Device',
+          ip,
+          time: nowStr
+        });
+        writeTasks.push(redis.set('fhs_access_logs', accessLogs.slice(0, 50)));
+      }
 
       const now = Date.now();
       const filteredTrash = trash.filter(item => (now - (item.deletedTimestamp || now)) < 24 * 60 * 60 * 1000);
       if (filteredTrash.length !== trash.length) {
         trash = filteredTrash;
-        await redis.set('fhs_trash', trash);
+        writeTasks.push(redis.set('fhs_trash', trash));
       }
 
-      // ไม่ส่ง passwords กลับไปยังหน้าบ้านเพื่อความปลอดภัยสูงสุด
+      if (writeTasks.length > 0) await Promise.all(writeTasks);
+
+      // ตัดรูปสลิปขนาดใหญ่ออกตอนโหลดตารางหลัก เพื่อให้หน้าหลังบ้านเปิดติดทันที
+      const lightOrders = orders.map(({ slip, ...rest }) => ({ ...rest, hasSlip: Boolean(slip) }));
+      const lightTrash = trash.map(({ slip, ...rest }) => ({ ...rest, hasSlip: Boolean(slip) }));
+
       return res.status(200).json({
         success: true,
-        orders,
-        trash,
+        orders: lightOrders,
+        trash: lightTrash,
         packages: packages || [],
         accounts: accounts || {}
       });
