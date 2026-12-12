@@ -53,7 +53,6 @@ export default async function handler(req, res) {
         return res.status(401).json({ error: 'รหัสผ่านดูประวัติการเข้าชมไม่ถูกต้อง' });
       }
 
-      // ดึงประวัติการเข้าชม
       if (action === 'getLogs') {
         const [visitorLogs, adminLogs] = await Promise.all([
           redis.get('fhs_visitor_logs'),
@@ -67,7 +66,6 @@ export default async function handler(req, res) {
         });
       }
 
-      // ลบประวัติการเข้าชม (รายรายการ หรือ ล้างทั้งหมดในแท็บ)
       if (action === 'deleteLog') {
         const key = logType === 'admin' ? 'fhs_access_logs' : 'fhs_visitor_logs';
         if (logId === 'ALL') {
@@ -83,21 +81,6 @@ export default async function handler(req, res) {
 
     if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-    let [packages, accounts] = await Promise.all([
-      redis.get('fhs_packages'),
-      redis.get('fhs_accounts')
-    ]);
-
-    if (!packages) {
-      packages = DEFAULT_PACKAGES;
-      await redis.set('fhs_packages', packages);
-    }
-    if (!accounts) {
-      accounts = DEFAULT_ACCOUNTS;
-      await redis.set('fhs_accounts', accounts);
-    }
-
-    // บันทึกประวัติเครื่องและ IP ที่เข้ามาเปิดหน้าเว็บ
     const ua = req.headers['user-agent'] || '';
     const forwarded = req.headers['x-forwarded-for'];
     const ip = forwarded ? forwarded.split(',')[0].trim() : (req.socket?.remoteAddress || 'Unknown IP');
@@ -106,14 +89,33 @@ export default async function handler(req, res) {
       day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
     }) + ' น.';
 
-    const visitorLogs = (await redis.get('fhs_visitor_logs')) || [];
+    // ดึงข้อมูลทั้งหมดพร้อมกันในรอบเดียว (Parallel)
+    let [packages, accounts, rawVisitorLogs] = await Promise.all([
+      redis.get('fhs_packages'),
+      redis.get('fhs_accounts'),
+      redis.get('fhs_visitor_logs')
+    ]);
+
+    const writeTasks = [];
+    if (!packages) {
+      packages = DEFAULT_PACKAGES;
+      writeTasks.push(redis.set('fhs_packages', packages));
+    }
+    if (!accounts) {
+      accounts = DEFAULT_ACCOUNTS;
+      writeTasks.push(redis.set('fhs_accounts', accounts));
+    }
+
+    const visitorLogs = Array.isArray(rawVisitorLogs) ? rawVisitorLogs : [];
     visitorLogs.unshift({
       id: Date.now() + Math.floor(Math.random() * 1000),
       device: parseUserAgent(ua),
       ip,
       time: nowStr
     });
-    await redis.set('fhs_visitor_logs', visitorLogs.slice(0, 50));
+    writeTasks.push(redis.set('fhs_visitor_logs', visitorLogs.slice(0, 50)));
+
+    await Promise.all(writeTasks);
 
     return res.status(200).json({ packages, accounts });
   } catch (error) {
