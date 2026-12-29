@@ -172,7 +172,7 @@
     <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <div class="card-minimal card-hover rounded-3xl p-6">
         <div class="flex items-center justify-between mb-3">
-          <span class="bg-emerald-50 text-emerald-600 text-xs font-medium px-3 py-1 rounded-full">ยอดเงินที่อนุมัติแล้วทั้งหมด</span>
+          <span id="approvedLabel" class="bg-emerald-50 text-emerald-600 text-xs font-medium px-3 py-1 rounded-full">ยอดเงินที่อนุมัติแล้วทั้งหมด</span>
           <span id="approvedCount" class="text-xs text-slate-400">0 รายการ</span>
         </div>
         <div id="approvedTotal" class="text-3xl font-bold text-emerald-600 text-center py-2">0 บาท</div>
@@ -180,7 +180,7 @@
 
       <div class="card-minimal card-hover rounded-3xl p-6">
         <div class="flex items-center justify-between mb-3">
-          <span class="bg-amber-50 text-amber-600 text-xs font-medium px-3 py-1 rounded-full">ยอดรอตรวจสอบ</span>
+          <span id="pendingLabel" class="bg-amber-50 text-amber-600 text-xs font-medium px-3 py-1 rounded-full">ยอดรอตรวจสอบ</span>
           <span id="pendingCount" class="text-xs text-slate-400">0 รายการ</span>
         </div>
         <div id="pendingTotal" class="text-3xl font-bold text-amber-500 text-center py-2">0 บาท</div>
@@ -188,7 +188,7 @@
 
       <div class="card-minimal card-hover rounded-3xl p-6">
         <div class="flex items-center justify-between mb-3">
-          <span class="bg-blue-50 text-blue-600 text-xs font-medium px-3 py-1 rounded-full">ยอดรวมทั้งหมดทุกรายการ</span>
+          <span id="allLabel" class="bg-blue-50 text-blue-600 text-xs font-medium px-3 py-1 rounded-full">ยอดรวมทั้งหมดทุกรายการ</span>
           <span id="allCount" class="text-xs text-slate-400">0 รายการ</span>
         </div>
         <div id="allTotal" class="text-3xl font-bold text-blue-600 text-center pt-2">0 บาท</div>
@@ -196,17 +196,20 @@
       </div>
     </section>
 
-    <!-- ตารางรายการแจ้งโอนเงินของลูกค้า -->
+    <!-- ตารางรายการแจ้งโอนเงินของลูกค้า (แบ่งตามเดือน) -->
     <section class="card-minimal rounded-3xl p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="font-bold text-slate-900 text-lg">รายการแจ้งโอนเงินของลูกค้า</h3>
-          <p class="text-xs text-slate-500">ตรวจสอบสลิป กดอนุมัติ / ไม่อนุมัติ และส่งออกรายการไปยัง Google Sheets</p>
+          <p class="text-xs text-slate-500">แบ่งกลุ่มตามรายเดือน • ตรวจสอบสลิป กดอนุมัติ / ไม่อนุมัติ และส่งออกไปยัง Google Sheets</p>
         </div>
-        <div class="flex items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5">
           <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
             📄 ส่งออก Google Sheets
           </button>
+          <select id="monthFilter" onchange="onMonthFilterChange()" class="bg-blue-50/70 border border-blue-200 hover:border-blue-400 text-blue-700 text-xs font-medium px-3.5 py-2.5 rounded-xl outline-none cursor-pointer transition">
+            <option value="all">ทุกเดือน</option>
+          </select>
           <select id="statusFilter" onchange="renderOrdersTable()" class="bg-slate-50 border border-slate-200 hover:border-blue-300 text-slate-700 text-xs font-medium px-3.5 py-2.5 rounded-xl outline-none cursor-pointer transition">
             <option value="all">แสดงทั้งหมด</option>
             <option value="pending">รอตรวจสอบ</option>
@@ -380,7 +383,7 @@
 
   </main>
 
-  <!-- FOOTER (คลิกเพื่อดู/ลบประวัติเครื่องและ IP เข้าชมเว็บและหลังบ้าน ไม่เกี่ยวกับเข้าหลังบ้าน) -->
+  <!-- FOOTER (คลิกเพื่อดู/ลบประวัติเครื่องและ IP เข้าชมหน้าบ้าน-หลังบ้าน) -->
   <footer class="bg-white border-t border-slate-200/80 py-5 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
       <div id="secretLogsTrigger" class="cursor-pointer select-none hover:text-slate-600 transition-colors" title="คลิกเพื่อตรวจสอบประวัติการเข้าชม">
@@ -615,6 +618,33 @@
       acc2: { bank: 'ธนาคารเกียรตินาคินภัทร (KKP)', name: 'ธีรวัฒน์ กงเพชร', number: '2065056192' }
     };
 
+    const THAI_MONTH_FULL = {
+      'ม.ค.': 'มกราคม', 'ก.พ.': 'กุมภาพันธ์', 'มี.ค.': 'มีนาคม', 'เม.ย.': 'เมษายน',
+      'พ.ค.': 'พฤษภาคม', 'มิ.ย.': 'มิถุนายน', 'ก.ค.': 'กรกฎาคม', 'ส.ค.': 'สิงหาคม',
+      'ก.ย.': 'กันยายน', 'ต.ค.': 'ตุลาคม', 'พ.ย.': 'พฤศจิกายน', 'ธ.ค.': 'ธันวาคม'
+    };
+
+    const THAI_MONTH_INDEX = {
+      'ม.ค.': 1, 'มกราคม': 1, 'ก.พ.': 2, 'กุมภาพันธ์': 2, 'มี.ค.': 3, 'มีนาคม': 3,
+      'เม.ย.': 4, 'เมษายน': 4, 'พ.ค.': 5, 'พฤษภาคม': 5, 'มิ.ย.': 6, 'มิถุนายน': 6,
+      'ก.ค.': 7, 'กรกฎาคม': 7, 'ส.ค.': 8, 'สิงหาคม': 8, 'ก.ย.': 9, 'กันยายน': 9,
+      'ต.ค.': 10, 'ตุลาคม': 10, 'พ.ย.': 11, 'พฤศจิกายน': 11, 'ธ.ค.': 12, 'ธันวาคม': 12
+    };
+
+    function getOrderMonthInfo(order) {
+      const str = String(order.createdAt || '');
+      const match = str.match(/(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.|มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s+(\d{4})/);
+      if (match) {
+        const mRaw = match[1];
+        const yRaw = match[2];
+        const mNum = THAI_MONTH_INDEX[mRaw] || 0;
+        const mFull = THAI_MONTH_FULL[mRaw] || mRaw;
+        const key = `${yRaw}-${String(mNum).padStart(2, '0')}`;
+        return { key, label: `${mFull} ${yRaw}` };
+      }
+      return { key: '0000-00', label: 'ไม่ระบุเดือน' };
+    }
+
     let storePackages = [];
     let storeAccounts = {};
     let selectedPackage = null;
@@ -633,7 +663,7 @@
     let adminPackages = [];
     let adminAccounts = {};
     let pendingConfirmAction = null;
-    const slipCache = {}; // เก็บรูปสลิปที่กดดูแล้วไว้ในหน่วยความจำชั่วคราว
+    const slipCache = {};
 
     // ==================== TOAST NOTIFICATION (เด้งทางขวาล่าง) ====================
     function showToast(message, type = 'success') {
@@ -686,7 +716,6 @@
       }
     });
 
-    // โหลดหน้าร้านค้าทันทีจาก Local Cache ก่อน แล้วซิงก์ข้อมูลล่าสุดจากคลาวด์เบื้องหลัง
     async function initStorefront() {
       try {
         const cached = JSON.parse(localStorage.getItem('fhs_store_cache') || 'null');
@@ -714,9 +743,7 @@
             localStorage.setItem('fhs_store_cache', JSON.stringify({ packages: storePackages, accounts: storeAccounts }));
           } catch {}
         }
-      } catch (err) {
-        // ใช้ข้อมูลที่แสดงอยู่แล้วได้ทันที
-      }
+      } catch (err) {}
     }
 
     function renderStorePackages() {
@@ -1118,6 +1145,7 @@
       document.getElementById('lastUpdatedTime').innerText = nowTime;
       document.getElementById('deviceInfoBadge').innerText = `🖥 ${deviceInfo} • ${shortTime}`;
 
+      populateMonthFilter();
       updateSummaryCards();
       renderOrdersTable();
       renderTrashTable();
@@ -1128,12 +1156,54 @@
       return data;
     }
 
+    function populateMonthFilter() {
+      const select = document.getElementById('monthFilter');
+      const previousVal = select.value || 'all';
+      const monthMap = new Map();
+
+      adminOrders.forEach(o => {
+        const { key, label } = getOrderMonthInfo(o);
+        if (!monthMap.has(key)) monthMap.set(key, label);
+      });
+
+      const sortedKeys = Array.from(monthMap.keys()).sort((a, b) => b.localeCompare(a));
+      select.innerHTML = `<option value="all">ทุกเดือน (${adminOrders.length})</option>` +
+        sortedKeys.map(k => {
+          const count = adminOrders.filter(o => getOrderMonthInfo(o).key === k).length;
+          return `<option value="${k}">${monthMap.get(k)} (${count})</option>`;
+        }).join('');
+
+      if (previousVal !== 'all' && monthMap.has(previousVal)) {
+        select.value = previousVal;
+      } else {
+        select.value = 'all';
+      }
+    }
+
+    function onMonthFilterChange() {
+      updateSummaryCards();
+      renderOrdersTable();
+    }
+
     function updateSummaryCards() {
+      const selectedMonth = document.getElementById('monthFilter')?.value || 'all';
+      const targetOrders = selectedMonth === 'all'
+        ? adminOrders
+        : adminOrders.filter(o => getOrderMonthInfo(o).key === selectedMonth);
+
+      const monthText = selectedMonth === 'all'
+        ? 'ทั้งหมด'
+        : document.getElementById('monthFilter').selectedOptions[0]?.text.replace(/\s*\(\d+\)$/, '') || '';
+
+      document.getElementById('approvedLabel').innerText = selectedMonth === 'all' ? 'ยอดเงินที่อนุมัติแล้วทั้งหมด' : `อนุมัติแล้ว (${monthText})`;
+      document.getElementById('pendingLabel').innerText = selectedMonth === 'all' ? 'ยอดรอตรวจสอบ' : `รอตรวจสอบ (${monthText})`;
+      document.getElementById('allLabel').innerText = selectedMonth === 'all' ? 'ยอดรวมทั้งหมดทุกรายการ' : `ยอดรวม (${monthText})`;
+
       let approvedSum = 0, approvedCnt = 0;
       let pendingSum = 0, pendingCnt = 0;
       let rejectedCnt = 0;
 
-      adminOrders.forEach(o => {
+      targetOrders.forEach(o => {
         const amt = Number(o.amount) || 0;
         if (o.status === 'approved') { approvedSum += amt; approvedCnt++; }
         else if (o.status === 'rejected') { rejectedCnt++; }
@@ -1145,51 +1215,87 @@
       document.getElementById('pendingTotal').innerText = `${pendingSum.toLocaleString()} บาท`;
       document.getElementById('pendingCount').innerText = `${pendingCnt} รายการ`;
       document.getElementById('allTotal').innerText = `${(approvedSum + pendingSum).toLocaleString()} บาท`;
-      document.getElementById('allCount').innerText = `${adminOrders.length} รายการ`;
+      document.getElementById('allCount').innerText = `${targetOrders.length} รายการ`;
       document.getElementById('rejectedCount').innerText = `ไม่อนุมัติ: ${rejectedCnt} รายการ`;
     }
 
     function renderOrdersTable() {
-      const filter = document.getElementById('statusFilter').value;
-      const filtered = adminOrders.filter(o => filter === 'all' || o.status === filter);
-      const tbody = document.getElementById('ordersTableBody');
+      const monthFilter = document.getElementById('monthFilter')?.value || 'all';
+      const statusFilter = document.getElementById('statusFilter').value;
 
+      const filtered = adminOrders.filter(o => {
+        const matchMonth = monthFilter === 'all' || getOrderMonthInfo(o).key === monthFilter;
+        const matchStatus = statusFilter === 'all' || o.status === statusFilter;
+        return matchMonth && matchStatus;
+      });
+
+      const tbody = document.getElementById('ordersTableBody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-xs text-slate-400">ไม่มีรายการแจ้งโอนเงิน</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-xs text-slate-400">ไม่มีรายการแจ้งโอนเงินในเดือน/สถานะที่เลือก</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(o => {
-        let statusBadge = '<span class="bg-amber-50 text-amber-600 text-xs px-2.5 py-1 rounded-full font-medium">● รอตรวจสอบ</span>';
-        if (o.status === 'approved') {
-          statusBadge = '<span class="bg-emerald-50 text-emerald-600 text-xs px-2.5 py-1 rounded-full font-medium">● อนุมัติแล้ว</span>';
-        } else if (o.status === 'rejected') {
-          statusBadge = '<span class="bg-rose-50 text-rose-600 text-xs px-2.5 py-1 rounded-full font-medium">● ไม่อนุมัติ</span>';
-        }
+      const groups = new Map();
+      filtered.forEach(o => {
+        const { key, label } = getOrderMonthInfo(o);
+        if (!groups.has(key)) groups.set(key, { label, items: [] });
+        groups.get(key).items.push(o);
+      });
 
-        return `
-          <tr class="hover:bg-blue-50/30 transition-colors">
-            <td class="py-3.5 px-3 font-semibold text-blue-600 text-xs">${o.id}</td>
-            <td class="py-3.5 px-3 text-xs text-slate-500">${o.createdAt || '-'}</td>
-            <td class="py-3.5 px-3 text-xs font-medium text-slate-800 max-w-[160px]">${o.packageName}</td>
-            <td class="py-3.5 px-3 text-xs font-bold text-slate-900">${Number(o.amount).toLocaleString()} บาท</td>
-            <td class="py-3.5 px-3 text-xs text-slate-500 max-w-[160px]">${o.accountUsed || '-'}</td>
-            <td class="py-3.5 px-3">
-              <button onclick="viewSlipLazy('${o.id}', false, this)" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ดูสลิป</button>
-            </td>
-            <td class="py-3.5 px-3 whitespace-nowrap">${statusBadge}</td>
-            <td class="py-3.5 px-3 text-right space-x-1 whitespace-nowrap">
-              ${o.status !== 'approved'
-                ? `<button onclick="changeOrderStatus('${o.id}', 'approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">อนุมัติ</button>`
-                : `<button onclick="changeOrderStatus('${o.id}', 'pending')" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-600 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">รอตรวจ</button>`}
-              ${o.status !== 'rejected'
-                ? `<button onclick="changeOrderStatus('${o.id}', 'rejected')" class="bg-orange-50 hover:bg-orange-500 hover:text-white text-orange-600 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">ไม่อนุมัติ</button>`
-                : ''}
-              <button onclick="moveOrderToTrash('${o.id}')" class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-500 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">ลบ</button>
+      const sortedGroupKeys = Array.from(groups.keys()).sort((a, b) => b.localeCompare(a));
+
+      let html = '';
+      sortedGroupKeys.forEach(key => {
+        const group = groups.get(key);
+        const approvedSum = group.items
+          .filter(i => i.status === 'approved')
+          .reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+
+        html += `
+          <tr class="bg-blue-50/70 border-y border-blue-100">
+            <td colspan="8" class="py-2.5 px-3 text-xs font-bold text-blue-700">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span>📅 ${group.label}</span>
+                <span class="font-medium text-blue-600">${group.items.length} รายการ • ยอดอนุมัติในเดือนนี้ ${approvedSum.toLocaleString()} บาท</span>
+              </div>
             </td>
           </tr>
         `;
-      }).join('');
+
+        html += group.items.map(o => {
+          let statusBadge = '<span class="bg-amber-50 text-amber-600 text-xs px-2.5 py-1 rounded-full font-medium">● รอตรวจสอบ</span>';
+          if (o.status === 'approved') {
+            statusBadge = '<span class="bg-emerald-50 text-emerald-600 text-xs px-2.5 py-1 rounded-full font-medium">● อนุมัติแล้ว</span>';
+          } else if (o.status === 'rejected') {
+            statusBadge = '<span class="bg-rose-50 text-rose-600 text-xs px-2.5 py-1 rounded-full font-medium">● ไม่อนุมัติ</span>';
+          }
+
+          return `
+            <tr class="hover:bg-blue-50/30 transition-colors">
+              <td class="py-3.5 px-3 font-semibold text-blue-600 text-xs">${o.id}</td>
+              <td class="py-3.5 px-3 text-xs text-slate-500">${o.createdAt || '-'}</td>
+              <td class="py-3.5 px-3 text-xs font-medium text-slate-800 max-w-[160px]">${o.packageName}</td>
+              <td class="py-3.5 px-3 text-xs font-bold text-slate-900">${Number(o.amount).toLocaleString()} บาท</td>
+              <td class="py-3.5 px-3 text-xs text-slate-500 max-w-[160px]">${o.accountUsed || '-'}</td>
+              <td class="py-3.5 px-3">
+                <button onclick="viewSlipLazy('${o.id}', false, this)" class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 text-xs px-3 py-1 rounded-lg font-medium transition cursor-pointer">ดูสลิป</button>
+              </td>
+              <td class="py-3.5 px-3 whitespace-nowrap">${statusBadge}</td>
+              <td class="py-3.5 px-3 text-right space-x-1 whitespace-nowrap">
+                ${o.status !== 'approved'
+                  ? `<button onclick="changeOrderStatus('${o.id}', 'approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">อนุมัติ</button>`
+                  : `<button onclick="changeOrderStatus('${o.id}', 'pending')" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-600 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">รอตรวจ</button>`}
+                ${o.status !== 'rejected'
+                  ? `<button onclick="changeOrderStatus('${o.id}', 'rejected')" class="bg-orange-50 hover:bg-orange-500 hover:text-white text-orange-600 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">ไม่อนุมัติ</button>`
+                  : ''}
+                <button onclick="moveOrderToTrash('${o.id}')" class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-500 text-xs px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">ลบ</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      });
+
+      tbody.innerHTML = html;
     }
 
     function renderTrashTable() {
@@ -1293,6 +1399,7 @@
         deletedTimestamp: Date.now()
       });
 
+      populateMonthFilter();
       updateSummaryCards();
       renderOrdersTable();
       renderTrashTable();
@@ -1308,6 +1415,7 @@
       const { deletedAt, deletedTimestamp, ...restored } = target;
       adminOrders.unshift(restored);
 
+      populateMonthFilter();
       updateSummaryCards();
       renderOrdersTable();
       renderTrashTable();
@@ -1430,7 +1538,6 @@
       showToast('บันทึกการตั้งค่าเรียบร้อยแล้ว', 'success');
     }
 
-    // โหลดสลิปเฉพาะรายการที่กดดู และเก็บลง slipCache
     async function viewSlipLazy(orderId, isTrash, btnEl) {
       if (slipCache[orderId]) {
         document.getElementById('fullSlipImg').src = slipCache[orderId];
@@ -1457,16 +1564,23 @@
     }
 
     function exportCSV() {
-      let csv = '\uFEFFรหัสออเดอร์,วัน-เวลา,รายการแพ็กเกจ,ยอดโอน (บาท),บัญชีที่โอน,สถานะ\n';
-      adminOrders.forEach(o => {
+      const monthFilter = document.getElementById('monthFilter')?.value || 'all';
+      const targetOrders = monthFilter === 'all'
+        ? adminOrders
+        : adminOrders.filter(o => getOrderMonthInfo(o).key === monthFilter);
+
+      let csv = '\uFEFFเดือน,รหัสออเดอร์,วัน-เวลา,รายการแพ็กเกจ,ยอดโอน (บาท),บัญชีที่โอน,สถานะ\n';
+      targetOrders.forEach(o => {
+        const { label } = getOrderMonthInfo(o);
         const statusTh = o.status === 'approved' ? 'อนุมัติแล้ว' : (o.status === 'rejected' ? 'ไม่อนุมัติ' : 'รอตรวจสอบ');
-        csv += `"${o.id}","${o.createdAt}","${o.packageName}","${o.amount}","${o.accountUsed}","${statusTh}"\n`;
+        csv += `"${label}","${o.id}","${o.createdAt}","${o.packageName}","${o.amount}","${o.accountUsed}","${statusTh}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Freelance_Happy_Shop_Orders_${new Date().toISOString().slice(0,10)}.csv`;
+      const suffix = monthFilter === 'all' ? 'All_Months' : monthFilter;
+      a.download = `Freelance_Happy_Shop_Orders_${suffix}.csv`;
       a.click();
       showToast('ส่งออกไฟล์สำหรับ Google Sheets เรียบร้อยแล้ว', 'success');
     }
